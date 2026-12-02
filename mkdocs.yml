@@ -88,10 +88,12 @@ nav:
   - Home: index.md
   - EZ Start: ez-start.md
   - Absolute Zero: absolute-zero.md
+  - No Root Zero Trust: no-root-zero-trust.md
   - Top 10 Controls: top10.md
   - Resources:
     - Overview: products/index.md
     - EZ Start: ez-start.md
+    - No Root Zero Trust: no-root-zero-trust.md
     - Frameworks: frameworks.md
     - Control Platform: products/control-platform.md
     - Device Agent: products/device-agent.md
@@ -114,6 +116,7 @@ nav:
   - About:
     - About: about.md
     - Absolute Zero: absolute-zero.md
+    - No Root Zero Trust: no-root-zero-trust.md
     - Contact: contact.md
     - Community: community.md
     - Privacy: privacy.md

@@ -1,5 +1,5 @@
 ---
-date: 2026-12-02
+date: 2026-05-20
 slug: no-root-zero-trust
 authors:
   - oztp
@@ -62,7 +62,7 @@ NRZT asserts that an architecture cannot credibly pursue Zero Trust if it tolera
 
 ## The On-Ramp: Grounding NRZT in the OZTP Top 10
 
-Zero Trust fails when it feels unreachable. Large government frameworks can overwhelm resource-constrained engineering and IT teams. That is why NRZT does not demand a greenfield rebuild; it begins directly on the foundation of the [OZTP Top 10 Zero Trust Controls](/top10/).
+Zero Trust fails when it feels unreachable. Large government frameworks can overwhelm resource-constrained engineering and IT teams. That is why NRZT does not demand a greenfield rebuild; it begins directly on the foundation of the [EZ Start Zero Trust Framework](/ez-start/) and the [OZTP Top 10 Zero Trust Controls](/top10/).
 
 Here is how NRZT is operationalized through the three practical phases:
 
@@ -190,6 +190,8 @@ By refusing to exempt root from the discipline of Zero Trust, **No Root Zero Tru
 
 *Explore our open source tooling and community resources:*
 
+- [Get Started: EZ Start Zero Trust Framework →](/ez-start/){ .md-button .md-button--primary }
+- [Architectural Doctrine: No Root Zero Trust (NRZT) →](/no-root-zero-trust/){ .md-button }
 - [OZTP Top 10 Zero Trust Controls →](/top10/){ .md-button }
 - [Understanding Absolute Zero →](/absolute-zero/){ .md-button }
 - [Zero Trust Frameworks Alignment →](/frameworks/){ .md-button }

@@ -89,6 +89,10 @@ hide:
     <h3>EZ Start</h3>
     <p>A practical, low-friction rollout guide, baseline temperature assessment, native No Root tooling catalog, and SOC 2 compliance bridge.</p>
   </a>
+  <a href="no-root-zero-trust/" class="product-card">
+    <h3>No Root Zero Trust</h3>
+    <p>Eliminate the single greatest SPOF in enterprise computing: standing administrative privilege and unchecked superuser access.</p>
+  </a>
   <a href="/blog/2026/05/09/stop-the-spof/" class="product-card">
     <h3>Stop the SPOF</h3>
     <p>Every major breach had a single point of failure. See how real incidents unfolded, identify the patterns in your own environment, and learn how Zero Trust eliminates them.</p>

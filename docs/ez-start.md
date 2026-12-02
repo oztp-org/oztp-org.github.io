@@ -309,6 +309,7 @@ Pragmatic Zero Trust rejects vendor theater and invasive agent bloat in favor of
 *Explore related tooling and references:*
 
 - [OZTP Top 10 Zero Trust Controls Reference →](/top10/){ .md-button }
+- [No Root Zero Trust (NRZT) Architecture →](/no-root-zero-trust/){ .md-button }
 - [Understanding No Root Zero Trust (NRZT) →](/blog/2026/05/20/no-root-zero-trust/){ .md-button }
 - [OZTP Control Platform →](/products/control-platform/){ .md-button }
 - [Agent Zeta Advisory Assistant →](/products/agent-zeta/){ .md-button }
