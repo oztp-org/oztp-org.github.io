@@ -1,107 +1,170 @@
 ---
-title: EZ Start Zero Trust Assessment
-description: A phase-based, temperature-scored assessment to help you start your Zero Trust journey.
+title: EZ Start Zero Trust Framework
+description: A practical, low-friction rollout guide, baseline assessment, native tooling catalog, and SOC 2 bridge built on the OZTP Top 10.
 ---
 
 <style>
   .ez-btn { font-size: 16px; cursor: pointer; padding: 2px 6px; border: 1px solid #ccc; border-radius: 4px; background: #fff; margin: 0 2px; }
-  .assessment-container { font-size: 14px; line-height: 1.6; }
+  .assessment-container { font-size: 14px; line-height: 1.6; margin-top: 1rem; }
+  .question-row { margin: 6px 0 14px; }
 </style>
 
-# EZ Start Zero Trust Assessment
+# EZ Start Zero Trust Framework
 
-Welcome to the **EZ Start Assessment**. This check focuses on the **Top 10 Zero Trust Controls** to get you out of the "Traditional" zone and into "Cool Blue" security.
+*A practical on-ramp to Zero Trust: low-friction rollout, baseline temperature check, native No Root tooling, and a direct bridge to SOC 2 compliance.*
 
-## How it works
-For each control, rate your current posture:
-* **🔴 Not Cool:** No control in place.
-* **🟠 Started Cooling:** Planning or partial implementation.
-* **🟡 Cooling Down:** Implemented across most of the environment.
-* **🔵 Cool Blue:** Fully implemented, monitored, and automated.
+Zero Trust fails when it feels unreachable or demands heavy enterprise bloat. Most organizations stall when confronted with hundreds of abstract requirements from massive federal frameworks. 
+
+The **EZ Start Framework** provides an accessible, high-impact path grounded in **No Root Zero Trust (NRZT)**. It focuses on dismantling single points of failure, eliminating standing superuser privileges, and establishing continuous verification using tools you already own.
+
+---
+
+## 1. Quick Implementation Guide
+
+This low-friction sequence operationalizes the [OZTP Top 10 Zero Trust Controls](/top10/) in three manageable phases. From day one, the invariant is simple: **prevent standing root/admin privileges, eliminate shared credentials, and enforce non-root operations.**
+
+```
++------------------------------------------------------------------------+
+|                   EZ START IMPLEMENTATION PROGRESSION                  |
++------------------------------------------------------------------------+
+| Phase 1: Foundational Hygiene (Day 1 – Week 2)                         |
+|   * #1: MFA on IdP, cloud consoles, and privilege elevation gates      |
+|   * #2: Cryptographically verifiable device inventory & blocking unmanaged|
+|   * #3: Admin separation (no standing root, zero shared accounts)      |
+|   * #4: Hardware-backed full disk encryption (TPM) & enforced TLS 1.3  |
++------------------------------------------------------------------------+
+| Phase 2: System Hardening (Week 3 – Month 2)                           |
+|   * #5: Application control & code integrity (WDAC / AppArmor)         |
+|   * #6: Zero Standing Privilege (ZSP) & rootless container execution   |
+|   * #7: Centralized, append-only, tamper-resistant log forwarding       |
++------------------------------------------------------------------------+
+| Phase 3: Zero Trust Architecture (Month 3 – Month 6)                   |
+|   * #8: Workload micro-segmentation & host firewall isolation          |
+|   * #9: Identity-aware, per-session reverse proxies (ZTNA)             |
+|   * #10: Workload identity federation (OIDC) & automated secret audit  |
++------------------------------------------------------------------------+
+```
+
+### Phase 1: Foundational Hygiene (Day 1 – Week 2)
+Focus on low-effort, high-leverage controls that eliminate 90% of opportunistic attacks immediately:
+
+* **Control #1 — Multi-Factor Authentication on Everything:** Enforce phishing-resistant MFA (FIDO2 passkeys, WebAuthn, or authenticator apps) across primary identity providers (Google Workspace, Microsoft Entra, Okta) and cloud infrastructure consoles. Mandate MFA re-authentication for all sensitive administrative actions.
+* **Control #2 — Know Every Device on Your Network:** Inventory all workstations and servers. Bind access to verified corporate assets and configure your identity provider to deny access to unmanaged personal devices by default.
+* **Control #3 — Protect Admin Accounts Like the Crown Jewels:** Revoke standing Domain Admin, cloud Global Admin, and direct root SSH logins. Provision separate `admin-*` accounts strictly for maintenance tasks; never permit daily web browsing or email on privileged accounts. Eradicate shared admin passwords across teams.
+* **Control #4 — Encrypt What Matters, Everywhere It Lives:** Enforce hardware-bound full-disk encryption (BitLocker with TPM, LUKS2 with TPM, FileVault) across all endpoints. Ensure all web and internal APIs require TLS 1.3.
+
+### Phase 2: System Hardening (Week 3 – Month 2)
+Constrain execution environments so that even elevated processes cannot compromise the entire domain:
+
+* **Control #5 — Control What Software Can Run:** Deploy OS-native application control (Windows Defender Application Control / App Control for Business on Windows; AppArmor/SELinux on Linux) starting in audit mode. Transition to enforcing signed binaries so attackers cannot execute unsigned tools or malicious scripts.
+* **Control #6 — Give Everyone the Minimum Access They Need:** Remove local administrative rights from all standard workstations. Adopt Just-In-Time (JIT) elevation with peer approval for production infrastructure. Require containers and background daemons to execute as unprivileged users (`USER nonroot`).
+* **Control #7 — Log Everything (Tamper-Resistant):** Ship system logs (`auditd`, Windows Event Forwarding, cloud audit logs) asynchronously to a remote, write-only logging target or SIEM. Local superusers must have zero ability to modify, alter, or purge centralized logs.
+
+### Phase 3: Zero Trust Architecture (Month 3 – Month 6)
+Decouple trust from the physical network and eliminate static machine secrets:
+
+* **Control #8 — Divide Your Network:** Isolate production databases, development environments, and user tiers into separate VLANs and host firewall policies (`nftables`, Windows Defender Firewall). Enforce default-deny inbound and outbound rules between workloads.
+* **Control #9 — Replace "Connected = Trusted" with Identity-Based Access:** Phase out legacy full-tunnel VPNs. Route application traffic through identity-aware reverse proxies (ZTNA) where access decisions evaluate user identity, device health, and context per session.
+* **Control #10 — Machines Have Identities Too. Secure Them:** Replace long-lived API tokens, static service account keys, and hardcoded secrets with short-lived OpenID Connect (OIDC) workload federation (e.g., GitHub Actions OIDC to AWS/GCP). Implement automated secret scanning across all repositories.
+
+---
+
+## 2. Interactive Baseline Assessment
+
+Rate your current posture across the 10 controls using the 4-tier temperature scale below to identify immediate gaps and track your progress toward **Cool Blue**:
+
+* **🔴 Not Cool (0 pts):** No control in place; implicit trust or standing superuser access.
+* **🟠 Started Cooling (1 pt):** Partial implementation or planning in progress.
+* **🟡 Cooling Down (2 pts):** Implemented and enforced across the majority of the environment.
+* **🔵 Cool Blue (3 pts):** Fully implemented, hardware-attested, automated, and continuously monitored.
 
 <div class="assessment-container">
 
-<b>## Phase 1: Foundational Hygiene</b>
-<!-- Replace each question's button area with this structure --><br>
-1. **#1 — Multi-Factor Authentication:** How is MFA enforced?
+<b>### Phase 1: Foundational Hygiene</b><br>
+
+1. **#1 — Multi-Factor Authentication:** How is MFA enforced across systems and privilege elevation?
    <div class="question-row">
      <button class="ez-btn" onclick="updateScore(this, 0, 'q1')">🔴</button>
      <button class="ez-btn" onclick="updateScore(this, 1, 'q1')">🟠</button>
      <button class="ez-btn" onclick="updateScore(this, 2, 'q1')">🟡</button>
      <button class="ez-btn" onclick="updateScore(this, 3, 'q1')">🔵</button>
-   </div> <br>
+   </div>
 
-2. **#2 — Device Inventory:** Do you know every device on your network?
+2. **#2 — Device Inventory:** Do you know every device on your network and block unmanaged endpoints?
    <div class="question-row">
      <button class="ez-btn" onclick="updateScore(this, 0, 'q2')">🔴</button>
      <button class="ez-btn" onclick="updateScore(this, 1, 'q2')">🟠</button>
      <button class="ez-btn" onclick="updateScore(this, 2, 'q2')">🟡</button>
      <button class="ez-btn" onclick="updateScore(this, 3, 'q2')">🔵</button>
-   </div> <br>
+   </div>
 
-
-
-3. **#3 — Admin Separation:** Are admin accounts segregated?
-    <div class="question-row">
-   <button class="ez-btn" onclick="updateScore(this, 0, 'q3')">🔴</button>
-   <button class="ez-btn" onclick="updateScore(this, 1, 'q3')">🟠</button>
-   <button class="ez-btn" onclick="updateScore(this, 2, 'q3')">🟡</button>
-   <button class="ez-btn" onclick="updateScore(this, 3, 'q3')">🔵</button>
-   </div> <br>
-
-4. **#4 — Encryption:** Is data encrypted at rest and in transit?
+3. **#3 — Admin Separation:** Are admin accounts segregated with zero standing root and no shared credentials?
    <div class="question-row">
-   <button class="ez-btn" onclick="updateScore(this, 0, 'q4')">🔴</button>
-   <button class="ez-btn" onclick="updateScore(this, 1, 'q4')">🟠</button>
-   <button class="ez-btn" onclick="updateScore(this, 2, 'q4')">🟡</button>
-   <button class="ez-btn" onclick="updateScore(this, 3, 'q4')">🔵</button>
-    </div> <br>
-<b>## Phase 2: System Hardening<br></b>
+     <button class="ez-btn" onclick="updateScore(this, 0, 'q3')">🔴</button>
+     <button class="ez-btn" onclick="updateScore(this, 1, 'q3')">🟠</button>
+     <button class="ez-btn" onclick="updateScore(this, 2, 'q3')">🟡</button>
+     <button class="ez-btn" onclick="updateScore(this, 3, 'q3')">🔵</button>
+   </div>
 
-5. **#5 — Application Control:** Restricting what software can run?
+4. **#4 — Encryption Everywhere:** Is data encrypted with hardware-bound keys at rest and enforced in transit?
    <div class="question-row">
-   <button class="ez-btn" onclick="updateScore(this, 0, 'q5')">🔴</button>
-   <button class="ez-btn" onclick="updateScore(this, 1, 'q5')">🟠</button>
-   <button class="ez-btn" onclick="updateScore(this, 2, 'q5')">🟡</button>
-   <button class="ez-btn" onclick="updateScore(this, 3, 'q5')">🔵</button>
-   </div> <br>
-6. **#6 — Least Privilege:** Is access limited to the necessary?
-   <div class="question-row">
-   <button class="ez-btn" onclick="updateScore(this, 0, 'q6')">🔴</button>
-   <button class="ez-btn" onclick="updateScore(this, 1, 'q6')">🟠</button>
-   <button class="ez-btn" onclick="updateScore(this, 2, 'q6')">🟡</button>
-   <button class="ez-btn" onclick="updateScore(this, 3, 'q6')">🔵</button>
-   </div> <br>
-7. **#7 — Logging:** Do you centralize and monitor logs?
-    <div class="question-row">
-   <button class="ez-btn" onclick="updateScore(this, 0, 'q7')">🔴</button>
-   <button class="ez-btn" onclick="updateScore(this, 1, 'q7')">🟠</button>
-   <button class="ez-btn" onclick="updateScore(this, 2, 'q7')">🟡</button>
-   <button class="ez-btn" onclick="updateScore(this, 3, 'q7')">🔵</button>
-   </div> <br>
-<b>## Phase 3: Zero Trust Architecture<br></b>
+     <button class="ez-btn" onclick="updateScore(this, 0, 'q4')">🔴</button>
+     <button class="ez-btn" onclick="updateScore(this, 1, 'q4')">🟠</button>
+     <button class="ez-btn" onclick="updateScore(this, 2, 'q4')">🟡</button>
+     <button class="ez-btn" onclick="updateScore(this, 3, 'q4')">🔵</button>
+   </div>
 
-8. **#8 — Network Segmentation:** Are systems isolated?
+<b>### Phase 2: System Hardening</b><br>
+
+5. **#5 — Application Control:** Are policies enforcing signed binaries and restricting arbitrary execution?
    <div class="question-row">
-   <button class="ez-btn" onclick="updateScore(this, 0, 'q8')">🔴</button>
-   <button class="ez-btn" onclick="updateScore(this, 1, 'q8')">🟠</button>
-   <button class="ez-btn" onclick="updateScore(this, 2, 'q8')">🟡</button>
-   <button class="ez-btn" onclick="updateScore(this, 3, 'q8')">🔵</button>
-   </div> <br>
-9. **#9 — Identity-Based Access:** Replaced broad VPN access?
+     <button class="ez-btn" onclick="updateScore(this, 0, 'q5')">🔴</button>
+     <button class="ez-btn" onclick="updateScore(this, 1, 'q5')">🟠</button>
+     <button class="ez-btn" onclick="updateScore(this, 2, 'q5')">🟡</button>
+     <button class="ez-btn" onclick="updateScore(this, 3, 'q5')">🔵</button>
+   </div>
+
+6. **#6 — Least Privilege:** Is access limited to JIT needs, and do workloads run non-root by default?
+   <div class="question-row">
+     <button class="ez-btn" onclick="updateScore(this, 0, 'q6')">🔴</button>
+     <button class="ez-btn" onclick="updateScore(this, 1, 'q6')">🟠</button>
+     <button class="ez-btn" onclick="updateScore(this, 2, 'q6')">🟡</button>
+     <button class="ez-btn" onclick="updateScore(this, 3, 'q6')">🔵</button>
+   </div>
+
+7. **#7 — Logging & Monitoring:** Are logs shipped to a centralized, tamper-resistant location root cannot wipe?
+   <div class="question-row">
+     <button class="ez-btn" onclick="updateScore(this, 0, 'q7')">🔴</button>
+     <button class="ez-btn" onclick="updateScore(this, 1, 'q7')">🟠</button>
+     <button class="ez-btn" onclick="updateScore(this, 2, 'q7')">🟡</button>
+     <button class="ez-btn" onclick="updateScore(this, 3, 'q7')">🔵</button>
+   </div>
+
+<b>### Phase 3: Zero Trust Architecture</b><br>
+
+8. **#8 — Network Segmentation:** Are internal workloads isolated by default-deny micro-segmentation?
+   <div class="question-row">
+     <button class="ez-btn" onclick="updateScore(this, 0, 'q8')">🔴</button>
+     <button class="ez-btn" onclick="updateScore(this, 1, 'q8')">🟠</button>
+     <button class="ez-btn" onclick="updateScore(this, 2, 'q8')">🟡</button>
+     <button class="ez-btn" onclick="updateScore(this, 3, 'q8')">🔵</button>
+   </div>
+
+9. **#9 — Identity-Based Access:** Have you replaced broad, full-tunnel VPNs with per-session ZTNA?
+   <div class="question-row">
+     <button class="ez-btn" onclick="updateScore(this, 0, 'q9')">🔴</button>
+     <button class="ez-btn" onclick="updateScore(this, 1, 'q9')">🟠</button>
+     <button class="ez-btn" onclick="updateScore(this, 2, 'q9')">🟡</button>
+     <button class="ez-btn" onclick="updateScore(this, 3, 'q9')">🔵</button>
+   </div>
+
+10. **#10 — Machine Identities:** Are API tokens, service accounts, and CI/CD pipelines secured with OIDC?
     <div class="question-row">
-   <button class="ez-btn" onclick="updateScore(this, 0, 'q9')">🔴</button>
-   <button class="ez-btn" onclick="updateScore(this, 1, 'q9')">🟠</button>
-   <button class="ez-btn" onclick="updateScore(this, 2, 'q9')">🟡</button>
-   <button class="ez-btn" onclick="updateScore(this, 3, 'q9')">🔵</button>
-   </div> <br>
-10. **#10 — Machine Identities:** Are APIs/services secured?
-    <div class="question-row">
-    <button class="ez-btn" onclick="updateScore(this, 0, 'q10')">🔴</button>
-    <button class="ez-btn" onclick="updateScore(this, 1, 'q10')">🟠</button>
-    <button class="ez-btn" onclick="updateScore(this, 2, 'q10')">🟡</button>
-    <button class="ez-btn" onclick="updateScore(this, 3, 'q10')">🔵</button>
-    </div><br>
+      <button class="ez-btn" onclick="updateScore(this, 0, 'q10')">🔴</button>
+      <button class="ez-btn" onclick="updateScore(this, 1, 'q10')">🟠</button>
+      <button class="ez-btn" onclick="updateScore(this, 2, 'q10')">🟡</button>
+      <button class="ez-btn" onclick="updateScore(this, 3, 'q10')">🔵</button>
+    </div>
 
 ---
 
@@ -109,14 +172,22 @@ For each control, rate your current posture:
 <div style="height: 20px; background: #ddd; border-radius: 10px; overflow: hidden; margin-bottom: 20px;">
   <div id="progress-bar" style="width: 0%; height: 100%; background: #3366ff; transition: width 0.3s;"></div>
 </div>
-<br><br>
-  <div style="text-align: center;">
+
+<div style="display: flex; justify-content: space-between; font-size: 0.85rem; color: #666; margin-bottom: 1.5rem;">
+  <span>🔴 Not Cool (0–9)</span>
+  <span>🟠 Started Cooling (10–19)</span>
+  <span>🟡 Cooling Down (20–27)</span>
+  <span>🔵 Cool Blue (28–30)</span>
+</div>
+
+  <div style="text-align: center; margin-bottom: 1rem;">
     <a href="https://oztp-control-platform-651946913194.us-east1.run.app/assessments" 
-       style="padding: 10px 20px; background: #3366ff; color: white; text-decoration: none; border-radius: 5px;">
-       Return to Dashboard
+       style="padding: 10px 20px; background: #3366ff; color: white; text-decoration: none; border-radius: 5px; font-weight: 600;">
+       Save to Control Platform Dashboard
     </a>
   </div>
 </div>
+
 <script>
   let scores = {};
   function updateScore(btn, value, id) {
@@ -137,3 +208,105 @@ For each control, rate your current posture:
     btn.style.borderColor = "#2e7d32";
   }
 </script>
+
+---
+
+## 3. Recommended OS & 3rd-Party Apps (No Root ZT)
+
+The No Root Zero Trust (NRZT) philosophy prioritizes built-in OS security controls and lightweight, non-invasive open-source utilities over bloated third-party kernel agents. Invasive third-party agents often run with unconstrained superuser rights, introduce kernel stability hazards, and create single points of failure.
+
+The table below outlines recommended native capabilities, vetted open-source/lightweight options, and anti-patterns to eliminate across all 10 controls:
+
+| Control | Built-in OS Controls | Lightweight / Open-Source Tools | Avoid |
+| :--- | :--- | :--- | :--- |
+| **#1 — Multi-Factor Authentication** | Windows Hello for Business (TPM/FIDO2), macOS Touch ID / Secure Enclave, Linux PAM (`pam_u2f`). | FIDO2 / WebAuthn hardware passkeys (YubiKey), Aegis Authenticator, Bitwarden, Step-CA (SSH/mTLS). | SMS/voice OTP, push notifications without number matching, exempting admins from MFA. |
+| **#2 — Device Inventory & Health** | TPM 2.0 attestation, Secure Boot / Measured Boot, Windows Health Attestation, Linux `systemd-creds` / dm-verity. | `osquery` (read-only SQL queries of OS state), OZTP Device Agent, Fleet, Git-tracked asset inventory. | Monolithic third-party endpoint agents requiring broad kernel hooks; unmanaged rogue devices on corporate Wi-Fi. |
+| **#3 — Admin Separation** | Secondary unprivileged administrative accounts, Windows UAC (max setting), Linux `sudo` with strict `sudoers.d` restrictions. | Ephemeral JIT elevation tooling, Teleport Community Edition, Smallstep SSH certificates, Git PR approvals for infra. | Daily web browsing/email using Domain Admin or root accounts; standing superuser rights; shared credentials. |
+| **#4 — Encryption Everywhere** | BitLocker with TPM PIN (Windows), LUKS2 with TPM2 via `systemd-cryptenroll` (Linux), FileVault (macOS), OS TLS 1.3. | Let's Encrypt / Certbot, Caddy (automatic TLS reverse proxy), WireGuard, Mozilla SOPS + age for repo secrets. | Software disk encryption without hardware TPM; plaintext internal HTTP traffic; unencrypted database backups. |
+| **#5 — Application Control** | App Control for Business / WDAC (Windows), AppLocker, Linux AppArmor / SELinux (enforcing mode), macOS Gatekeeper. | Sigstore / Cosign (cryptographic container/binary signing), SLSA provenance checks, Open Policy Agent (OPA). | Invasive antivirus hooking into every user-space process; allowlisting entire directories (e.g. `C:\Temp\*`); unsigned scripts as root. |
+| **#6 — Least Privilege Access** | Standard (non-admin) OS user accounts by default, POSIX ACLs, Linux unprivileged user namespaces, Windows Restricted Groups. | Rootless containers (Podman, Docker Rootless, `USER nonroot`), Kubernetes Pod Security (Restricted), ephemeral cloud IAM roles. | Running daemon services as `root`/`SYSTEM`; static permanent cloud `Owner`/`Editor` roles; bypassing PR controls with personal tokens. |
+| **#7 — Logging & Monitoring** | Windows Event Forwarding (WEF) over TLS, Linux `auditd` / `journald`, macOS Unified Logging (`log stream`). | Wazuh agent (lightweight user-space), Vector / Fluent Bit for append-only log shipping, OpenSearch / Grafana Loki. | Storing audit logs only on local endpoints where superusers can erase `/var/log`; unmonitored log tampering; unindexed log dumps. |
+| **#8 — Network Segmentation** | Windows Defender Firewall with Advanced Security (IPsec rules), Linux `nftables` / `ufw`, macOS `pf`, 802.1Q switch VLANs. | Tailscale ACLs, Slack Nebula (peer-to-peer encrypted mesh), Cilium (eBPF network policies without kernel patching). | Flat internal networks where any machine can communicate with any other; trusting all traffic behind the perimeter firewall. |
+| **#9 — Identity-Based Access (ZTNA)** | OS-native WireGuard tunnels, PKI client certificate authentication (mTLS) in standard web browsers. | Cloudflare Zero Trust (free tier), Tailscale ZTNA, Pomerium (identity-aware open-source reverse proxy), oauth2-proxy. | Full-tunnel legacy VPNs exposing entire subnets to remote endpoints; static pre-shared keys (PSK); persistent network tunnels. |
+| **#10 — Machine & Workload Identities** | Windows Group Managed Service Accounts (gMSA), Linux `systemd` dynamic users (`DynamicUser=yes`), Cloud IMDSv2. | SPIFFE/SPIRE for cryptographic workload identity, GitHub Actions OIDC federation, HashiCorp Vault, TruffleHog / GitGuardian. | Long-lived static API keys and secrets stored in Git or `.env` files; shared database passwords; running CI/CD runners as root. |
+
+---
+
+## 4. Quick Bridge Guide to SOC 2
+
+When your EZ Start posture reaches **"Cooling Down" (20+ points)** or **"Cool Blue" (28+ points)**, you have already implemented the hardest technical safeguards required for SOC 2 compliance.
+
+SOC 2 audits evaluate the American Institute of Certified Public Accountants (AICPA) **Trust Services Criteria (TSC)**—chiefly the Security (Common Criteria / CC series), Availability, and Confidentiality categories. Auditors do not require expensive compliance platforms; they look for defined policies, enforced operational controls, and immutable evidence trails.
+
+Here is the 4-step transition to translate your EZ Start controls into audit-ready SOC 2 compliance:
+
+```
++------------------------------------------------------------------------+
+|                     EZ START TO SOC 2 BRIDGE MATRIX                    |
++------------------------------------------------------------------------+
+| EZ Start Controls                    | SOC 2 Trust Services Criteria   |
++--------------------------------------+---------------------------------+
+| #1 MFA + #3 Admin Separation         | CC6.1, CC6.2, CC6.3 (Access)    |
+| #2 Device Inventory + #4 Encryption  | CC6.6, CC6.7 (Boundary & Data)  |
+| #5 App Control + #6 Least Privilege  | CC6.8, CC8.1 (Change & Malcode) |
+| #7 Centralized Append-Only Logging   | CC7.1, CC7.2, CC7.3 (Monitoring)|
+| #8 Segmentation + #9 ZTNA            | CC6.6 (Logical Perimeter)       |
+| #10 Machine / Workload Identity      | CC6.1, CC6.3 (Credentials)      |
++------------------------------------------------------------------------+
+```
+
+### Step 1: Formalize Written Policies & Living Runbooks
+*SOC 2 Criteria: CC1.2, CC2.1, CC5.1–CC5.3*
+
+Auditors require written proof of organizational intent before evaluating technical controls. Transform your existing EZ Start practices into four core documents:
+1. **Access Control & Least Privilege Policy:** Formalize that all users operate as standard users, standing admin access is barred, and administrative tasks require dedicated `admin-*` accounts with phishing-resistant MFA.
+2. **Information Security & Encryption Policy:** Mandate hardware-enforced full-disk encryption (BitLocker/LUKS) on all corporate hardware and TLS 1.3 across external and internal services.
+3. **Change Management Policy:** Require that all production infrastructure and software changes occur via Git pull requests with required peer review and automated CI checks.
+4. **Incident Response & Logging Runbook:** Document the centralized log retention process, alert thresholds, and the response procedure for compromised credentials or unmanaged device alerts.
+
+Store these policies as Markdown files in your corporate Git repository, review them annually, and track acknowledgment from every employee.
+
+### Step 2: Establish No Root Access & Change Records
+*SOC 2 Criteria: CC6.1–CC6.3, CC6.8, CC8.1*
+
+SOC 2 auditors test whether access is granted solely on business need and whether changes are authorized:
+* **Zero Standing Privilege (ZSP):** Eliminate persistent cloud admin roles. Maintain ephemeral JIT elevation logs (e.g., ticket requests, peer approvals, and timestamped expiration) to prove that production access is exceptional and time-limited.
+* **Audit-Proof Change Trails:** Disallow manual changes in production consoles. All configuration modifications must pass through Infrastructure-as-Code (Terraform, OpenTofu, Kubernetes) with branch protection preventing direct commits. Pull request approval timestamps serve as primary auditor evidence.
+* **Quarterly Access Reviews:** Conduct and document quarterly audits reviewing active accounts, Git permissions, and cloud IAM roles. Any orphaned accounts must be flagged and deprovisioned immediately.
+
+### Step 3: Centralize Log Retention & Alert Verification
+*SOC 2 Criteria: CC7.1–CC7.4*
+
+A core requirement for SOC 2 Type 2 is proving continuous monitoring and incident detection over a 3- to 12-month audit window:
+* **365-Day Immutable Retention:** Forward system and audit logs (Control #7) to an immutable, append-only destination (e.g., AWS S3 with Object Lock in Compliance Mode, GCP Cloud Storage Bucket Lock, or an append-only SIEM). Prove to auditors that root users cannot delete audit trails.
+* **Actionable Alerting:** Configure automated alerts for critical events: failed MFA attempts, new admin account creation, root login attempts, and application control bypass violations.
+* **Periodic Review Logs:** Document a monthly review of security telemetry and incident alerts signed off by your engineering lead.
+
+### Step 4: Automate Audit Evidence Collection
+*SOC 2 Criteria: CC4.1–CC4.2, CC7.5*
+
+Save weeks of manual auditor screenshots by pulling automated evidence directly from your native OS configurations and developer platforms:
+* **Device Compliance Evidence:** Use `osquery` or the [OZTP Device Agent](/products/device-agent/) to generate a timestamped JSON/CSV report proving 100% of fleet devices have active disk encryption, secure boot, and healthy OS patching.
+* **MFA & Access Reports:** Export the IdP user roster demonstrating that 100% of active accounts have enforced MFA and no accounts hold unmanaged administrative rights.
+* **Code Integrity Evidence:** Export Git branch protection settings, pull request peer approvals, and container signing logs (Sigstore/Cosign) demonstrating that unvetted code cannot reach production.
+
+---
+
+## Collaborative Note (HI + AI)
+
+<div class="hai-attribution">
+  <span class="hai-badge" title="This content is created through collaboration between human expertise and AI research tools."><img src="/assets/badges/hi-plus-ai.svg" alt="Made with Human + AI" class="hai-icon"> Made with Human + AI</span>
+</div>
+
+The **EZ Start Framework** was authored through active collaboration between veteran cybersecurity practitioners and defensive AI research systems (**HI + AI**). Human intelligence directs the threat modeling, architectural doctrine, and pragmatic prioritization; AI models assist by synthesizing compliance cross-walks across NIST SP 800-207, CISA ZTMM v2, CIS Controls v8, and SOC 2 Trust Services Criteria.
+
+Pragmatic Zero Trust rejects vendor theater and invasive agent bloat in favor of verifiable, low-friction engineering controls.
+
+---
+
+*Explore related tooling and references:*
+
+- [OZTP Top 10 Zero Trust Controls Reference →](/top10/){ .md-button }
+- [Understanding No Root Zero Trust (NRZT) →](/blog/2026/05/20/no-root-zero-trust/){ .md-button }
+- [OZTP Control Platform →](/products/control-platform/){ .md-button }
+- [Agent Zeta Advisory Assistant →](/products/agent-zeta/){ .md-button }
