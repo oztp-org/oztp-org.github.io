@@ -86,10 +86,12 @@ plugins:
 
 nav:
   - Home: index.md
+  - EZ Start: ez-start.md
   - Absolute Zero: absolute-zero.md
   - Top 10 Controls: top10.md
   - Resources:
     - Overview: products/index.md
+    - EZ Start: ez-start.md
     - Frameworks: frameworks.md
     - Control Platform: products/control-platform.md
     - Device Agent: products/device-agent.md

@@ -19,7 +19,8 @@ hide:
   </div>
 
   <div class="cta-row">
-    <a href="products/" class="md-button md-button--primary">Explore Products</a>
+    <a href="ez-start/" class="md-button md-button--primary">EZ Start</a>
+    <a href="products/" class="md-button">Explore Products</a>
     <a href="https://github.com/oztp-org" class="md-button btn-orange">View on GitHub</a>
     <a href="#cyber-news-journal" class="md-button btn-wintergreen">Cyber News Journal &darr;</a>
   </div>
@@ -84,6 +85,10 @@ hide:
 <p class="section-label">Concepts</p>
 
 <div class="product-grid">
+  <a href="ez-start/" class="product-card">
+    <h3>EZ Start</h3>
+    <p>A practical, low-friction rollout guide, baseline temperature assessment, native No Root tooling catalog, and SOC 2 compliance bridge.</p>
+  </a>
   <a href="/blog/2026/05/09/stop-the-spof/" class="product-card">
     <h3>Stop the SPOF</h3>
     <p>Every major breach had a single point of failure. See how real incidents unfolded, identify the patterns in your own environment, and learn how Zero Trust eliminates them.</p>
