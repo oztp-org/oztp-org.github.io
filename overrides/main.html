@@ -3,3 +3,42 @@
 {% block announce %}
   This site is under active development. Content is subject to change and does not constitute legal, compliance, or security advice.
 {% endblock %}
+
+{% block extrahead %}
+  {{ super() }}
+  {% if page and (page.file.src_path == "index.md" or (page.meta and (page.meta.page_type == "home" or page.meta.layout == "home"))) %}
+    <style>
+      /* Scoped homepage full-bleed styling */
+      .md-main__inner {
+        max-width: 100% !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+      }
+      .md-content--homepage,
+      .md-content--homepage .md-content__inner {
+        max-width: 100% !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+      }
+    </style>
+  {% endif %}
+{% endblock %}
+
+{% block container %}
+  {% if page and (page.file.src_path == "index.md" or (page.meta and (page.meta.page_type == "home" or page.meta.layout == "home"))) %}
+    <div class="md-content md-content--homepage" data-md-component="content">
+      <article class="md-content__inner md-typeset">
+        {% block content %}
+          {% include "partials/content.html" %}
+        {% endblock %}
+      </article>
+    </div>
+  {% else %}
+    {{ super() }}
+  {% endif %}
+{% endblock %}
+

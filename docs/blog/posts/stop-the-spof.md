@@ -161,4 +161,22 @@ Every incident above fits one or more of these patterns. If any of these exist i
 
 ---
 
+<div class="oztp-next-step">
+  <div class="oztp-next-step__eyebrow">GO DEEPER &bull; DEEP TECHNICAL STUDY</div>
+  <h3 class="oztp-next-step__title">Eliminate Architectural SPOFs with the Control Platform &amp; Academy</h3>
+  <p class="oztp-next-step__desc">
+    Incident autopsies prove that implicit trust inevitably breaks down. Transition from reactive post-mortems to proactive Zero Trust engineering by deploying the OZTP Control Platform for continuous device posture attestation or mastering framework-certified resilience in the Absolute Zero Academy.
+  </p>
+  <div class="oztp-next-step__actions">
+    <a href="/products/control-platform/" class="oztp-btn oztp-btn--primary">
+      Control Platform Architecture &rarr;
+    </a>
+    <a href="/absolute-zero-academy/" class="oztp-btn oztp-btn--secondary">
+      Absolute Zero Academy Curriculum &rarr;
+    </a>
+  </div>
+</div>
+
+---
+
 *New incidents are added as significant SPOF-driven breaches occur. [Suggest an addition →](/community/)*

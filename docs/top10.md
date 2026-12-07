@@ -97,6 +97,24 @@ This list cuts through that. Ten controls, reorganized into a maturity-based pro
 
 ---
 
+<div class="oztp-next-step">
+  <div class="oztp-next-step__eyebrow">GO DEEPER &bull; DEEP TECHNICAL STUDY</div>
+  <h3 class="oztp-next-step__title">Operationalize the Top 10 with the OZTP Control Platform</h3>
+  <p class="oztp-next-step__desc">
+    Ready to scale beyond manual checklists? Deploy the open-source OZTP Control Platform to automate fleet device check-ins, ingest WDAC application control posture, and maintain real-time visibility across all 10 Zero Trust controls.
+  </p>
+  <div class="oztp-next-step__actions">
+    <a href="/products/control-platform/" class="oztp-btn oztp-btn--primary">
+      Control Platform Architecture &amp; Deployment &rarr;
+    </a>
+    <a href="/absolute-zero-academy/" class="oztp-btn oztp-btn--secondary">
+      Absolute Zero Academy Blueprint &rarr;
+    </a>
+  </div>
+</div>
+
+---
+
 ## Ask Agent Zeta
 
 Not sure where your organization stands, or where to begin? Agent Zeta can assess your current posture, map your gaps to the controls above, and suggest a prioritized starting point.

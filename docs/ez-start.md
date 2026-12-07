@@ -306,6 +306,24 @@ Pragmatic Zero Trust rejects vendor theater and invasive agent bloat in favor of
 
 ---
 
+<div class="oztp-next-step">
+  <div class="oztp-next-step__eyebrow">GO DEEPER &bull; DEEP TECHNICAL STUDY</div>
+  <h3 class="oztp-next-step__title">Scale Your EZ Start Baseline to Full Absolute Zero Maturity</h3>
+  <p class="oztp-next-step__desc">
+    Once you achieve Cool Blue on foundational hygiene, explore the comprehensive Absolute Zero framework. Review the technical mapping across NIST SP 800-207, CISA ZTMM v2, and CIS Controls v8, or prepare your engineering team through the Absolute Zero Academy.
+  </p>
+  <div class="oztp-next-step__actions">
+    <a href="/absolute-zero/" class="oztp-btn oztp-btn--primary">
+      Absolute Zero Architecture Framework &rarr;
+    </a>
+    <a href="/absolute-zero-academy/" class="oztp-btn oztp-btn--secondary">
+      View Academy Objectives &rarr;
+    </a>
+  </div>
+</div>
+
+---
+
 *Explore related tooling and references:*
 
 - [OZTP Top 10 Zero Trust Controls Reference →](/top10/){ .md-button }

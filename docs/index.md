@@ -1,136 +1,278 @@
 ---
+title: Open Zero Trust Project — Free, Open Source Zero Trust Security
+description: Free, open source Zero Trust security tools, architectural doctrine, and hands-on guidance for organizations of every size.
 hide:
   - navigation
   - toc
+page_type: home
 ---
 
-<div class="hero">
-  <h1>Zero Trust.<br>For Every Organization.</h1>
-  <p class="tagline">
-    OZTP builds free, open source tools that help organizations pursue Zero Trust security — 
-    practical controls, clear guidance, no vendor lock-in.
-  </p>
+<!-- Hero Section Band -->
+<section class="oztp-band oztp-band--hero">
+  <div class="oztp-container">
+    <div class="hero">
+      <h1>Zero Trust.<br>For Every Organization.</h1>
+      <p class="tagline">
+        OZTP builds free, open source tools and architectural doctrine that help organizations pursue Zero Trust security — practical controls, clear guidance, no vendor lock-in.
+      </p>
 
-  <div class="framework-strip" style="justify-content:center;">
-    <a class="framework-badge" href="frameworks/#nist-sp-800-207">NIST SP 800-207</a>
-    <a class="framework-badge" href="frameworks/#cisa-ztmm-v2">CISA ZTMM v2</a>
-    <a class="framework-badge" href="frameworks/#cis-controls-v8">CIS Controls v8</a>
-    <a class="framework-badge" href="frameworks/#iso-27001">ISO/IEC 27001</a>
+      <div class="framework-strip" style="justify-content:center;">
+        <a class="framework-badge" href="frameworks/#nist-sp-800-207">NIST SP 800-207</a>
+        <a class="framework-badge" href="frameworks/#cisa-ztmm-v2">CISA ZTMM v2</a>
+        <a class="framework-badge" href="frameworks/#cis-controls-v8">CIS Controls v8</a>
+        <a class="framework-badge" href="frameworks/#iso-27001">ISO/IEC 27001</a>
+      </div>
+
+      <div class="cta-row">
+        <a href="#basics-track" class="md-button btn-wintergreen">Start with the Basics &darr;</a>
+        <a href="#deep-study-track" class="md-button md-button--primary">Deep Technical Study &darr;</a>
+        <a href="https://github.com/oztp-org" class="md-button btn-orange">View on GitHub</a>
+        <a href="#cyber-news-journal" class="md-button">Cyber News Journal &darr;</a>
+      </div>
+    </div>
   </div>
+</section>
 
-  <div class="cta-row">
-    <a href="ez-start/" class="md-button md-button--primary">EZ Start</a>
-    <a href="products/" class="md-button">Explore Products</a>
-    <a href="https://github.com/oztp-org" class="md-button btn-orange">View on GitHub</a>
-    <a href="#cyber-news-journal" class="md-button btn-wintergreen">Cyber News Journal &darr;</a>
+<!-- Band 1: Two-Track Path Selector -->
+<section class="oztp-band">
+  <div class="oztp-container">
+    <div class="oztp-section-header oztp-section-header--center">
+      <span class="oztp-section-eyebrow">CHOOSE YOUR PATHWAY</span>
+      <h2 class="oztp-section-title">Dual-Track Zero Trust Architecture</h2>
+      <p class="oztp-section-desc">
+        Whether you are establishing an initial baseline or engineering kernel-enforced application controls across your fleet, select the track suited for your current mission.
+      </p>
+    </div>
+
+    <div class="oztp-track-grid">
+      <!-- Track 01 Card -->
+      <a href="#basics-track" class="oztp-track-card">
+        <div class="oztp-track-card__eyebrow">
+          <span class="oztp-badge--basics">Track 01 &bull; Foundations</span>
+          <span class="oztp-track-card__number">Track 01</span>
+        </div>
+        <h3 class="oztp-track-card__title">Start with the Basics</h3>
+        <p class="oztp-track-card__desc">
+          Pragmatic, low-friction entry points designed for IT leaders, security engineers, and teams building a defensible Zero Trust baseline without vendor lock-in.
+        </p>
+        <ul class="oztp-track-card__features">
+          <li><span class="icon-check">&#10003;</span> Eliminate standing root and superuser privilege (NRZT)</li>
+          <li><span class="icon-check">&#10003;</span> 3-Phase rollout &amp; interactive temperature check (EZ Start)</li>
+          <li><span class="icon-check">&#10003;</span> Real-world incident autopsies &amp; SPOF defense checklist</li>
+        </ul>
+        <div class="oztp-track-card__footer">
+          <span class="oztp-btn oztp-btn--primary">Explore Foundations Track &darr;</span>
+        </div>
+      </a>
+
+      <!-- Track 02 Card -->
+      <a href="#deep-study-track" class="oztp-track-card">
+        <div class="oztp-track-card__eyebrow">
+          <span class="oztp-badge--deep">Track 02 &bull; Engineering &amp; Labs</span>
+          <span class="oztp-track-card__number">Track 02</span>
+        </div>
+        <h3 class="oztp-track-card__title">Deep Technical Study</h3>
+        <p class="oztp-track-card__desc">
+          Architectural deep dives, OS-native policy enforcement, self-hostable control planes, and practitioner training mapped to NIST and CISA standards.
+        </p>
+        <ul class="oztp-track-card__features">
+          <li><span class="icon-check">&#10003;</span> Kernel-enforced application control (WDAC &amp; AppArmor)</li>
+          <li><span class="icon-check">&#10003;</span> Multi-tenant FastAPI control plane on GCP Cloud Run</li>
+          <li><span class="icon-check">&#10003;</span> Absolute Zero Academy certification curriculum &amp; blueprints</li>
+        </ul>
+        <div class="oztp-track-card__footer">
+          <span class="oztp-btn oztp-btn--secondary">Explore Deep Study Track &darr;</span>
+        </div>
+      </a>
+    </div>
   </div>
-</div>
+</section>
 
----
+<!-- Band 2: Track 01 • Foundations: Start with the Basics (Alternating Surface) -->
+<section class="oztp-band oztp-band--alt" id="basics-track">
+  <div class="oztp-container">
+    <div class="oztp-section-header">
+      <span class="oztp-section-eyebrow">Track 01 &bull; Foundational Primers</span>
+      <h2 class="oztp-section-title">Start with the Basics</h2>
+      <p class="oztp-section-desc">
+        Essential primers that demystify Zero Trust and replace vendor theater with actionable, high-leverage controls.
+      </p>
+    </div>
 
-<p class="section-label">Core Principles</p>
+    <div class="oztp-card-grid">
+      <!-- Primer 1: No Root Zero Trust -->
+      <a href="no-root-zero-trust/" class="oztp-card">
+        <div class="oztp-card__meta">
+          <span class="oztp-badge--basics">Basics</span>
+          <span class="oztp-card__read-time">&#9201; 6 min read</span>
+        </div>
+        <h3 class="oztp-card__title">No Root Zero Trust (NRZT)</h3>
+        <p class="oztp-card__desc">
+          Why standing superuser rights and unchecked administrative privilege represent the single greatest SPOF in modern enterprise computing—and how to enforce Zero Standing Privilege.
+        </p>
+        <div class="oztp-card__footer">
+          <span class="oztp-card__action">Read NRZT Doctrine &rarr;</span>
+        </div>
+      </a>
 
-<div class="principle-grid">
-  <div class="principle-card">
-    <div class="icon">🛡️</div>
-    <h3>Positive Focus</h3>
-    <p>Zero Trust is a journey, not a destination. Every improvement — a new control deployed, a gap identified, a team better informed — is a step in the right direction. OZTP builds tools to support that pursuit at every stage.</p>
+      <!-- Primer 2: EZ Start & Top 10 Controls -->
+      <a href="ez-start/" class="oztp-card">
+        <div class="oztp-card__meta">
+          <span class="oztp-badge--basics">Basics</span>
+          <span class="oztp-card__read-time">&#9201; 8 min read</span>
+        </div>
+        <h3 class="oztp-card__title">EZ Start &amp; Top 10 Controls</h3>
+        <p class="oztp-card__desc">
+          A low-friction 3-phase rollout guide, interactive 4-tier baseline temperature assessment, native OS tooling catalog, and direct bridge to SOC 2 Type 2 compliance.
+        </p>
+        <div class="oztp-card__footer">
+          <span class="oztp-card__action">Launch EZ Start Guide &rarr;</span>
+        </div>
+      </a>
+
+      <!-- Primer 3: Stop the SPOF -->
+      <a href="blog/2026/05/09/stop-the-spof/" class="oztp-card">
+        <div class="oztp-card__meta">
+          <span class="oztp-badge--basics">Basics</span>
+          <span class="oztp-card__read-time">&#9201; 7 min read</span>
+        </div>
+        <h3 class="oztp-card__title">Stop the SPOF: Incident Post-Mortems</h3>
+        <p class="oztp-card__desc">
+          Real-world breach autopsies (WannaCry, SolarWinds, LastPass) demonstrating how implicit trust creates single points of failure—with a self-audit checklist to eliminate them.
+        </p>
+        <div class="oztp-card__footer">
+          <span class="oztp-card__action">Read Incident Analysis &rarr;</span>
+        </div>
+      </a>
+    </div>
   </div>
-  <div class="principle-card">
-    <div class="icon">🔓</div>
-    <h3>Open Source</h3>
-    <p>All apps are free to download and open source. Run them on your own infrastructure, or use OZTP-hosted services.</p>
+</section>
+
+<!-- Band 3: Track 02 • Engineering & Labs: Deep Technical Study (Base Surface) -->
+<section class="oztp-band" id="deep-study-track">
+  <div class="oztp-container">
+    <div class="oztp-section-header">
+      <span class="oztp-section-eyebrow">Track 02 &bull; Architecture &amp; Labs</span>
+      <h2 class="oztp-section-title">Deep Technical Study</h2>
+      <p class="oztp-section-desc">
+        Rigorous architectural specifications, OS-native policy enforcement mechanisms, and practitioner certification curricula.
+      </p>
+    </div>
+
+    <div class="oztp-card-grid">
+      <!-- Deep Card 1: Device Agent & OS Controls -->
+      <a href="products/device-agent/" class="oztp-card">
+        <div class="oztp-card__meta">
+          <span class="oztp-badge--deep">Deep Study</span>
+          <span class="oztp-card__read-time">&#9201; 10 min read</span>
+        </div>
+        <h3 class="oztp-card__title">Device Agent &amp; OS-Native Controls</h3>
+        <p class="oztp-card__desc">
+          Deploy kernel-enforced application control (WDAC / App Control for Business on Windows, AppArmor on Linux), verify cryptographic hardware health (TPM 2.0), and detect configuration drift.
+        </p>
+        <div class="oztp-card__footer">
+          <span class="oztp-card__action">Inspect Agent Telemetry &rarr;</span>
+        </div>
+      </a>
+
+      <!-- Deep Card 2: Control Platform Architecture -->
+      <a href="products/control-platform/" class="oztp-card">
+        <div class="oztp-card__meta">
+          <span class="oztp-badge--deep">Deep Study</span>
+          <span class="oztp-card__read-time">&#9201; 8 min read</span>
+        </div>
+        <h3 class="oztp-card__title">Control Platform Architecture</h3>
+        <p class="oztp-card__desc">
+          Deploy a containerized Python/FastAPI control plane on GCP Cloud Run with PostgreSQL, multi-tenant per-device API authentication, and centralized WDAC posture ingestion.
+        </p>
+        <div class="oztp-card__footer">
+          <span class="oztp-card__action">Review Architecture &rarr;</span>
+        </div>
+      </a>
+
+      <!-- Deep Card 3: Absolute Zero Academy -->
+      <a href="absolute-zero-academy/" class="oztp-card">
+        <div class="oztp-card__meta">
+          <span class="oztp-badge--deep">Deep Study</span>
+          <span class="oztp-card__read-time">&#9201; 12 min read</span>
+        </div>
+        <h3 class="oztp-card__title">Absolute Zero Academy Curriculum</h3>
+        <p class="oztp-card__desc">
+          Master the formal body of knowledge across NIST SP 800-207, CISA ZTMM v2 (Optimal), CIS Controls v8 (IG3), and download printable blueprints for the AZ Foundations exam.
+        </p>
+        <div class="oztp-card__footer">
+          <span class="oztp-card__action">Explore Academy Objectives &rarr;</span>
+        </div>
+      </a>
+    </div>
   </div>
-  <div class="principle-card">
-    <div class="icon">🔗</div>
-    <h3>No Vendor Lock-in</h3>
-    <p>Products are designed to be infrastructure-agnostic. Organizations choose their own cloud, AI provider, and tooling. OZTP works with what you have.</p>
+</section>
+
+<!-- Band 4: Core Principles & Long Haul (Alternating Surface) -->
+<section class="oztp-band oztp-band--alt">
+  <div class="oztp-container">
+    <div class="oztp-section-header">
+      <span class="oztp-section-eyebrow">PHILOSOPHY &amp; GOVERNANCE</span>
+      <h2 class="oztp-section-title">Core Principles</h2>
+      <p class="oztp-section-desc">
+        Zero Trust is an ongoing operational commitment, not a product SKU. Everything we produce adheres to four open engineering standards.
+      </p>
+    </div>
+
+    <div class="principle-grid">
+      <div class="principle-card">
+        <div class="icon">🛡️</div>
+        <h3>Positive Focus</h3>
+        <p>Zero Trust is a journey, not a destination. Every improvement — a new control deployed, a gap identified, a team better informed — is a step in the right direction. OZTP builds tools to support that pursuit at every stage.</p>
+      </div>
+      <div class="principle-card">
+        <div class="icon">🔓</div>
+        <h3>Open Source</h3>
+        <p>All apps are free to download and open source. Run them on your own infrastructure, or use OZTP-hosted services.</p>
+      </div>
+      <div class="principle-card">
+        <div class="icon">🔗</div>
+        <h3>No Vendor Lock-in</h3>
+        <p>Products are designed to be infrastructure-agnostic. Organizations choose their own cloud, AI provider, and tooling. OZTP works with what you have.</p>
+      </div>
+      <div class="principle-card">
+        <div class="icon">📐</div>
+        <h3>Framework Aligned</h3>
+        <p>Every control and recommendation maps to a recognized Zero Trust framework — NIST, CISA, CIS, or ISO. No proprietary maturity models.</p>
+      </div>
+    </div>
+
+    <div style="margin-top: 3rem; padding: 2rem; border-radius: 12px; background: var(--oztp-surface-card); border: 1px solid var(--oztp-surface-border); text-align: center;">
+      <h3 style="margin: 0 0 0.5rem; font-size: 1.3rem;">Built for the Long Haul</h3>
+      <p style="max-width: 680px; margin: 0 auto 1.5rem; color: var(--oztp-text-muted); line-height: 1.6;">
+        Zero Trust is not a product you buy — it's a security posture you build over time. OZTP exists to support that journey for all organizations, no matter the size of their cybersecurity budget or number of devices.
+      </p>
+      <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+        <a href="products/device-agent/" class="oztp-btn oztp-btn--primary">Get Started with Device Agent &rarr;</a>
+        <a href="products/" class="oztp-btn oztp-btn--secondary">Explore All Products &rarr;</a>
+      </div>
+    </div>
   </div>
-  <div class="principle-card">
-    <div class="icon">📐</div>
-    <h3>Framework Aligned</h3>
-    <p>Every control and recommendation maps to a recognized Zero Trust framework — NIST, CISA, CIS, or ISO. No proprietary maturity models.</p>
+</section>
+
+<!-- Band 5: Emerging Incidents & Zero Trust Lessons Learned (Base Surface) -->
+<section class="oztp-band" id="cyber-news-journal">
+  <div class="oztp-container">
+    <div class="oztp-section-header">
+      <span class="oztp-section-eyebrow">CYBER INCIDENT JOURNAL</span>
+      <h2 class="oztp-section-title">Emerging Incidents &amp; Zero Trust Lessons Learned</h2>
+      <p class="oztp-section-desc">
+        Defensive, anti-hype incident briefs synthesized from authoritative advisories by <strong>Agent Zeta</strong> and vetted with practitioner commentary (<strong>HI + AI</strong>).
+      </p>
+    </div>
+
+    <div id="oztp-journal-container" class="journal-feed-wrap">
+      <div id="oztp-journal-entries">
+        <p style="font-style: italic; color: #64748b;">Loading latest Zero Trust incident briefs...</p>
+      </div>
+    </div>
   </div>
-</div>
-
----
-
-<p class="section-label">Products</p>
-
-<div class="product-grid">
-  <a href="products/control-platform/" class="product-card">
-    <span class="status-badge status-active">Active</span>
-    <h3>Control Platform</h3>
-    <p>Cloud-hosted control plane for device check-ins, WDAC (App Control for Business) telemetry, and health reporting across your organization.</p>
-  </a>
-  <a href="products/device-agent/" class="product-card">
-    <span class="status-badge status-active">Active</span>
-    <h3>Device Agent</h3>
-    <p>Lightweight Windows 11 Pro and Home agent that reports security posture and application control events to the control platform.</p>
-  </a>
-  <a href="products/zt-assessment/" class="product-card">
-    <span class="status-badge status-active">Active</span>
-    <h3>ZT Maturity Assessment</h3>
-    <p>Structured assessments mapped to the CISA Zero Trust Maturity Model — know where you stand across all five pillars.</p>
-  </a>
-  <a href="products/agent-zeta/" class="product-card">
-    <span class="status-badge status-active">Active</span>
-    <h3>Agent Zeta</h3>
-    <p>AI-powered Zero Trust advisor. Ask questions, get prioritized recommendations, and chart a path to higher maturity — using your choice of LLM.</p>
-  </a>
-</div>
-
----
-
-<p class="section-label">Concepts</p>
-
-<div class="product-grid">
-  <a href="ez-start/" class="product-card">
-    <h3>EZ Start</h3>
-    <p>A practical, low-friction rollout guide, baseline temperature assessment, native No Root tooling catalog, and SOC 2 compliance bridge.</p>
-  </a>
-  <a href="no-root-zero-trust/" class="product-card">
-    <h3>No Root Zero Trust</h3>
-    <p>Eliminate the single greatest SPOF in enterprise computing: standing administrative privilege and unchecked superuser access.</p>
-  </a>
-  <a href="/blog/2026/05/09/stop-the-spof/" class="product-card">
-    <h3>Stop the SPOF</h3>
-    <p>Every major breach had a single point of failure. See how real incidents unfolded, identify the patterns in your own environment, and learn how Zero Trust eliminates them.</p>
-  </a>
-  <a href="absolute-zero/" class="product-card">
-    <h3>Absolute Zero</h3>
-    <p>A composite maturity score across all canonical Zero Trust pillars — a single number that tells you how close you are and where the gaps are.</p>
-  </a>
-</div>
-
----
-
-<p class="section-label">Built for the Long Haul</p>
-
-Zero Trust is not a product you buy — it's a security posture you build over time. OZTP exists to support that journey for all organizations, no matter the size of their cybersecurity budget or number of devices.
-
-Start with visibility. Add controls when you're ready. Let the frameworks guide you.
-
-[Get started with the Device Agent →](products/device-agent/){ .md-button }
-
----
-
-<p class="section-label" id="cyber-news-journal">Cyber Incident Journal</p>
-
-## Emerging Incidents & Zero Trust Lessons Learned
-
-Defensive, anti-hype incident briefs synthesized from authoritative advisories by **Agent Zeta** and vetted with practitioner commentary (**HI + AI**).
-
-<!--
-  OZTP Cyber News Journal — Front Page Embed Widget (Clean Light Theme, Strict XSS Hardened)
-  Embed this snippet into oztp.org (MkDocs, GitHub Pages, or any HTML template)
-  to display the latest published Zero Trust incident briefs.
--->
-<div id="oztp-journal-container" class="journal-feed-wrap">
-  <div id="oztp-journal-entries">
-    <p style="font-style: italic; color: #64748b;">Loading latest Zero Trust incident briefs...</p>
-  </div>
-</div>
+</section>
 
 <style>
   .journal-feed-wrap {

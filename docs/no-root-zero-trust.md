@@ -123,6 +123,24 @@ NRZT eliminates out-of-band administrative trust:
 
 ---
 
+<div class="oztp-next-step">
+  <div class="oztp-next-step__eyebrow">GO DEEPER &bull; DEEP TECHNICAL STUDY</div>
+  <h3 class="oztp-next-step__title">Enforce No Root with OS-Native Application Control</h3>
+  <p class="oztp-next-step__desc">
+    Moving beyond doctrine requires kernel-level enforcement. Learn how the OZTP Device Agent leverages Windows Defender Application Control (WDAC / App Control for Business) and Linux AppArmor to ensure unvetted or unsigned binaries cannot execute—even when invoked by an administrative account.
+  </p>
+  <div class="oztp-next-step__actions">
+    <a href="/products/device-agent/" class="oztp-btn oztp-btn--primary">
+      Explore Device Agent &amp; OS Controls &rarr;
+    </a>
+    <a href="/products/control-platform/" class="oztp-btn oztp-btn--secondary">
+      Control Platform Architecture &rarr;
+    </a>
+  </div>
+</div>
+
+---
+
 *Explore practical implementation tools and reference frameworks:*
 
 - [EZ Start Zero Trust Framework →](/ez-start/){ .md-button .md-button--primary }
