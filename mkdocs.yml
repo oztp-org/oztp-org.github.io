@@ -55,6 +55,7 @@ extra_css:
 
 extra_javascript:
   - javascripts/extra.js
+  - javascripts/lab-launcher.js
 
 markdown_extensions:
   - admonition
@@ -100,9 +101,22 @@ nav:
     - ZT Maturity Assessment: products/zt-assessment.md
     - Agent Zeta: products/agent-zeta.md
     - AZ Academy: absolute-zero-academy.md
+    - Hands-On Labs: labs/index.md
   - AZ Academy:
     - Overview: absolute-zero-academy.md
     - Foundations Learning Objectives: objectives.md
+    - Hands-On Labs:
+      - Lab Catalog: labs/index.md
+      - "Control #1: MFA & FIDO2": labs/az-lin-01-mfa.md
+      - "Control #2: Asset & Crypto Inventory": labs/az-lin-02-inventory.md
+      - "Control #3: Least Privilege & Admin": labs/az-lin-03-leastpriv.md
+      - "Control #4: Data Encryption & TLS": labs/az-lin-04-encrypt.md
+      - "Control #5: Application Control": labs/az-lin-05-appcontrol.md
+      - "Control #6: Automated Patching": labs/az-lin-06-patch.md
+      - "Control #7: Ephemeral Access": labs/az-lin-07-access.md
+      - "Control #8: Network Microsegmentation": labs/az-lin-08-segment.md
+      - "Control #9: Audit Logging": labs/az-lin-09-audit.md
+      - "Control #10: Immutable Backups": labs/az-lin-10-backup.md
   - ZT Advisories:
     - Overview: advisories/index.md
     - PHP - 2026 Vulnerabilities and Supply Chain Exposure: advisories/php-vulnerabilities.md

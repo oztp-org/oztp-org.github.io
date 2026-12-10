@@ -77,6 +77,25 @@ The Academy offers three individual certification tiers, each building on the la
 
 ---
 
+## Hands-On Security Engineering Labs
+
+Theory alone does not build Zero Trust instincts. The Absolute Zero Academy features 10 disposable, browser-launched Linux engineering sandboxes running on Google Cloud Platform Spot VMs. Each lab aligns with the [OZTP Top 10 Zero Trust Controls](top10.md) and tests practical policy enforcement, attack disruption, and automated verification:
+
+- **[Control #1: Phishing-Resistant MFA & FIDO2](labs/az-lin-01-mfa.md)** — Lock down OpenSSH to hardware-backed `sk-*` keys and defeat AiTM reverse proxies.
+- **[Control #2: Asset & Cryptographic Inventory](labs/az-lin-02-inventory.md)** — Discover shadow listeners, deprecate 1024-bit RSA keys, and enforce TLS 1.3 with ECDSA.
+- **[Control #3: Least Privilege & Admin Hygiene](labs/az-lin-03-leastpriv.md)** — Eradicate dangerous SUID binaries, audit sudoers drop-ins, and enforce No-Root Zero Trust.
+- **[Control #4: Data Encryption & Hybrid PQ-TLS](labs/az-lin-04-encrypt.md)** — Format LUKS2 volumes and configure hybrid post-quantum TLS (`X25519MLKEM768`).
+- **[Control #5: OS-Native Application Control](labs/az-lin-05-appcontrol.md)** — Enforce AppArmor profiles, lockdown subshells, and defeat supply chain execution.
+- **[Control #6: Automated Patching & Kernel Auditing](labs/az-lin-06-patch.md)** — Configure `unattended-upgrades`, unlock held packages, and audit restarts with `needrestart`.
+- **[Control #7: Immediate Access Revocation](labs/az-lin-07-access.md)** — Lock accounts with `usermod -L`, revoke keys and sudoers, and enforce shell idle timeouts.
+- **[Control #8: Network Microsegmentation](labs/az-lin-08-segment.md)** — Enforce Default-Deny ingress with UFW/nftables and isolate sensitive services.
+- **[Control #9: Tamper-Resistant Audit Logs](labs/az-lin-09-audit.md)** — Configure `auditd` file watches and privileged `execve` tracking with `-e 2` immutability.
+- **[Control #10: Immutable Backups & Recovery Drill](labs/az-lin-10-backup.md)** — Lock backups with `chattr +i`, verify SHA-256 manifests, and execute restore drills.
+
+[Explore the Hands-On Lab Catalog →](labs/index.md){ .md-button .md-button--primary }
+
+---
+
 ## How It Connects
 
 The Academy and the [Absolute Zero recognition program](absolute-zero.md#the-absolute-zero-recognition-program) are two sides of the same ecosystem. The Academy certifies the individuals; the recognition program certifies the organizations. Architect-level graduates are trained to conduct the evidence reviews that org recognition requires.

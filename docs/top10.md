@@ -20,21 +20,25 @@ This list cuts through that. Ten controls, reorganized into a maturity-based pro
 *Identity · Immediate · Free to start*
 *What it stops:* Credential theft, phishing, and password spray attacks.
 *Where to start:* Enable MFA on your email and identity provider today. Use any authenticator app—[Microsoft Authenticator](https://www.microsoft.com/en-us/security/mobile-authenticator-app), [Google Authenticator](https://support.google.com/accounts/answer/1066447), or [Authy](https://authy.com/). For higher assurance, use [FIDO2/passkeys](https://fidoalliance.org/passkeys/).
+*Hands-On Lab:* [Launch Lab 01: Phishing-Resistant MFA &amp; FIDO2 (Linux) &rarr;](labs/az-lin-01-mfa.md)
 
 ### #2 — Know Every Device on Your Network
 *Devices · High impact · Low cost*
 *What it stops:* Unmanaged or unauthorized devices accessing your systems.
 *Where to start:* Build a device inventory—spreadsheet first, tooling later. Devices not in inventory should be denied access by default.
+*Hands-On Lab:* [Launch Lab 02: Asset &amp; Cryptographic Inventory (Linux) &rarr;](labs/az-lin-02-inventory.md)
 
 ### #3 — Protect Admin Accounts Like the Crown Jewels
 *Identity · High impact · Practice and policy*
 *What it stops:* Admin account compromise leading to complete network takeover.
 *Where to start:* Separate admin accounts from daily-use accounts. Never use a privileged account for email, web browsing, or routine work.
+*Hands-On Lab:* [Launch Lab 03: Least Privilege &amp; Admin Hygiene (Linux) &rarr;](labs/az-lin-03-leastpriv.md)
 
 ### #4 — Encrypt What Matters, Everywhere It Lives
 *Data · High impact · Many free options*
 *What it stops:* Data exfiltration even when attackers gain access to storage or intercept network traffic.
 *Where to start:* Enable [BitLocker](https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/) on Windows endpoints and ensure all web-facing services use HTTPS.
+*Hands-On Lab:* [Launch Lab 04: LUKS2 Encryption &amp; Hybrid PQ-TLS (Linux) &rarr;](labs/az-lin-04-encrypt.md)
 
 ---
 
@@ -44,16 +48,19 @@ This list cuts through that. Ten controls, reorganized into a maturity-based pro
 *Devices + Applications · High impact · Built into Windows*
 *What it stops:* Malware, ransomware, and unauthorized tools.
 *Where to start:* [Windows Defender Application Control (WDAC) / App Control for Business](https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/) is built into Windows 10/11 Pro and Enterprise. Start in audit mode.
+*Hands-On Lab:* [Launch Lab 05: OS-Native Application Control &amp; AppArmor (Linux) &rarr;](labs/az-lin-05-appcontrol.md)
 
 ### #6 — Give Everyone the Minimum Access They Need
 *Identity + Applications · High impact · Policy and process*
 *What it stops:* Lateral movement.
 *Where to start:* Audit user accounts and remove unnecessary admin privileges. Access should be granted for a specific resource, for a specific reason, for the minimum time required.
+*Hands-On Lab:* [Launch Lab 06: Automated Security Patching &amp; Kernel Auditing (Linux) &rarr;](labs/az-lin-06-patch.md)
 
 ### #7 — Log Everything. You Will Need It Later.
 *Visibility & Analytics · High impact · Low cost to start*
 *What it stops:* Long dwell time; makes detection and investigation possible.
 *Where to start:* Centralize your logs. Free and open source SIEM options include [Wazuh](https://wazuh.com/) and [OpenSearch](https://opensearch.org/).
+*Hands-On Lab:* [Launch Lab 07: Immediate Access Revocation &amp; Session Timeouts (Linux) &rarr;](labs/az-lin-07-access.md)
 
 ---
 
@@ -63,33 +70,36 @@ This list cuts through that. Ten controls, reorganized into a maturity-based pro
 *Networks · High impact · Moderate complexity*
 *What it stops:* Lateral movement. Segmentation turns a breach foothold into a dead end.
 *Where to start:* Identify your most sensitive systems and isolate them on separate network segments. Even basic VLAN separation significantly reduces blast radius.
+*Hands-On Lab:* [Launch Lab 08: Host Microsegmentation &amp; Lateral Movement (Linux) &rarr;](labs/az-lin-08-segment.md)
 
 ### #9 — Replace "Connected = Trusted" with Identity-Based Access
 *Networks + Identity · High impact · Multi-phase journey*
 *What it stops:* The implicit trust that VPNs create.
 *Where to start:* Inventory what your VPN is actually used for, application by application. Migrate to identity-based access (ZTNA) one application at a time.
+*Hands-On Lab:* [Launch Lab 09: Tamper-Resistant Audit Logs &amp; auditd (Linux) &rarr;](labs/az-lin-09-audit.md)
 
 ### #10 — Machines Have Identities Too. Secure Them.
 *Identity + Applications · Growing urgency · Often overlooked*
 *What it stops:* Supply chain attacks, compromised automation, and API key theft.
 *Where to start:* Audit service accounts and API keys. Use tools like [GitHub's secret scanning](https://docs.github.com/en/code-security/secret-scanning) to find exposed credentials.
+*Hands-On Lab:* [Launch Lab 10: Immutable Backups &amp; Disaster Recovery (Linux) &rarr;](labs/az-lin-10-backup.md)
 
 ---
 
 ## Framework Mapping
 
-| # | Control | Phase | CISA ZTMM Pillar | CIS Controls v8 |
-| :--- | :--- | :--- | :--- | :--- |
-| 1 | Multi-Factor Authentication | 1 | Identity | 6 |
-| 2 | Device Inventory & Health | 1 | Devices | 1 |
-| 3 | Admin Account Separation | 1 | Identity | 5 |
-| 4 | Encryption at Rest & in Transit | 1 | Data | 3 |
-| 5 | Application Control | 2 | Devices + Applications | 2 |
-| 6 | Least Privilege Access | 2 | Identity + Applications | 5, 6 |
-| 7 | Logging & Continuous Monitoring | 2 | Visibility & Analytics | 8, 13 |
-| 8 | Network Micro-segmentation | 3 | Networks | 12 |
-| 9 | Identity-Based Network Access | 3 | Networks + Identity | 12, 13 |
-| 10 | Non-Human Identity Security | 3 | Identity + Applications | 5 |
+| # | Control | Phase | CISA ZTMM Pillar | CIS Controls v8 | Hands-On Lab |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 1 | Multi-Factor Authentication | 1 | Identity | 6 | [az-lin-01-mfa](labs/az-lin-01-mfa.md) |
+| 2 | Device Inventory & Health | 1 | Devices | 1 | [az-lin-02-inventory](labs/az-lin-02-inventory.md) |
+| 3 | Admin Account Separation | 1 | Identity | 5 | [az-lin-03-leastpriv](labs/az-lin-03-leastpriv.md) |
+| 4 | Encryption at Rest & in Transit | 1 | Data | 3 | [az-lin-04-encrypt](labs/az-lin-04-encrypt.md) |
+| 5 | Application Control | 2 | Devices + Applications | 2 | [az-lin-05-appcontrol](labs/az-lin-05-appcontrol.md) |
+| 6 | Least Privilege Access | 2 | Identity + Applications | 5, 6 | [az-lin-06-patch](labs/az-lin-06-patch.md) |
+| 7 | Logging & Continuous Monitoring | 2 | Visibility & Analytics | 8, 13 | [az-lin-07-access](labs/az-lin-07-access.md) |
+| 8 | Network Micro-segmentation | 3 | Networks | 12 | [az-lin-08-segment](labs/az-lin-08-segment.md) |
+| 9 | Identity-Based Network Access | 3 | Networks + Identity | 12, 13 | [az-lin-09-audit](labs/az-lin-09-audit.md) |
+| 10 | Non-Human Identity Security | 3 | Identity + Applications | 5 | [az-lin-10-backup](labs/az-lin-10-backup.md) |
 
 *Primary references: [NIST SP 800-207](https://csrc.nist.gov/pubs/sp/800/207/final), [CISA ZTMM](https://www.cisa.gov/zero-trust-maturity-model), [CIS Controls v8](https://www.cisecurity.org/controls/v8), [NSA Zero Trust Guidance](https://media.defense.gov/2021/Feb/25/2002588479/-1/-1/0/CSI_EMBRACING_ZTA.PDF), [ISO/IEC 27001](https://www.iso.org/standard/27001).*
 

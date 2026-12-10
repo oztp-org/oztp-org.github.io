@@ -78,6 +78,7 @@ page_type: home
         <ul class="oztp-track-card__features">
           <li><span class="icon-check">&#10003;</span> Kernel-enforced application control (WDAC &amp; AppArmor)</li>
           <li><span class="icon-check">&#10003;</span> Multi-tenant FastAPI control plane on GCP Cloud Run</li>
+          <li><span class="icon-check">&#10003;</span> 10 browser-launched Spot VM Linux security labs with auto-grading</li>
           <li><span class="icon-check">&#10003;</span> Absolute Zero Academy certification curriculum &amp; blueprints</li>
         </ul>
         <div class="oztp-track-card__footer">
@@ -202,6 +203,21 @@ page_type: home
         </p>
         <div class="oztp-card__footer">
           <span class="oztp-card__action">Explore Academy Objectives &rarr;</span>
+        </div>
+      </a>
+
+      <!-- Deep Card 4: Hands-On Linux Labs -->
+      <a href="labs/" class="oztp-card">
+        <div class="oztp-card__meta">
+          <span class="oztp-badge--deep">Hands-On Labs</span>
+          <span class="oztp-card__read-time">&#9201; 10 Labs &bull; Cloud Run</span>
+        </div>
+        <h3 class="oztp-card__title">10 Hands-On Linux Labs</h3>
+        <p class="oztp-card__desc">
+          Spin up isolated Ubuntu 24.04 Spot VMs on Google Cloud to enforce MFA, AppArmor, LUKS2, UFW microsegmentation, auditd, and immutable backups with automated grading.
+        </p>
+        <div class="oztp-card__footer">
+          <span class="oztp-card__action">Launch Lab Catalog &rarr;</span>
         </div>
       </a>
     </div>
