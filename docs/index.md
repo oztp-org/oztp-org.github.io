@@ -16,7 +16,8 @@ page_type: home
         OZTP builds free, open source tools and architectural doctrine that help organizations pursue Zero Trust security — practical controls, clear guidance, no vendor lock-in.
       </p>
 
-      <div class="framework-strip" style="justify-content:center;">
+      <div class="framework-strip">
+        <span class="framework-strip__label">Framework Alignment:</span>
         <a class="framework-badge" href="frameworks/#nist-sp-800-207">NIST SP 800-207</a>
         <a class="framework-badge" href="frameworks/#cisa-ztmm-v2">CISA ZTMM v2</a>
         <a class="framework-badge" href="frameworks/#cis-controls-v8">CIS Controls v8</a>
@@ -24,17 +25,21 @@ page_type: home
       </div>
 
       <div class="cta-row">
-        <a href="#basics-track" class="md-button btn-wintergreen">Start with the Basics &darr;</a>
-        <a href="#deep-study-track" class="md-button md-button--primary">Deep Technical Study &darr;</a>
-        <a href="https://github.com/oztp-org" class="md-button btn-orange">View on GitHub</a>
-        <a href="#cyber-news-journal" class="md-button">Cyber News Journal &darr;</a>
+        <a href="#basics" class="md-button btn-wintergreen">Start with the Basics &darr;</a>
+        <a href="#deep-study" class="md-button md-button--primary">Deep Technical Study &darr;</a>
+      </div>
+
+      <div class="hero-secondary-links">
+        <a href="https://github.com/oztp-org" target="_blank" rel="noopener">View on GitHub &nearr;</a>
+        <span class="hero-link-sep">&bull;</span>
+        <a href="#cyber-news-journal">Cyber News Journal &darr;</a>
       </div>
     </div>
   </div>
 </section>
 
 <!-- Band 1: Two-Track Path Selector -->
-<section class="oztp-band">
+<section class="oztp-band oztp-band--compact">
   <div class="oztp-container">
     <div class="oztp-section-header oztp-section-header--center">
       <span class="oztp-section-eyebrow">CHOOSE YOUR PATHWAY</span>
@@ -46,7 +51,7 @@ page_type: home
 
     <div class="oztp-track-grid">
       <!-- Track 01 Card -->
-      <a href="#basics-track" class="oztp-track-card">
+      <a href="#basics" class="oztp-track-card">
         <div class="oztp-track-card__eyebrow">
           <span class="oztp-badge--basics">Track 01 &bull; Foundations</span>
           <span class="oztp-track-card__number">Track 01</span>
@@ -66,7 +71,7 @@ page_type: home
       </a>
 
       <!-- Track 02 Card -->
-      <a href="#deep-study-track" class="oztp-track-card">
+      <a href="#deep-study" class="oztp-track-card">
         <div class="oztp-track-card__eyebrow">
           <span class="oztp-badge--deep">Track 02 &bull; Engineering &amp; Labs</span>
           <span class="oztp-track-card__number">Track 02</span>
@@ -91,6 +96,7 @@ page_type: home
 
 <!-- Band 2: Track 01 • Foundations: Start with the Basics (Alternating Surface) -->
 <section class="oztp-band oztp-band--alt" id="basics-track">
+  <span id="basics" class="oztp-anchor-target"></span>
   <div class="oztp-container">
     <div class="oztp-section-header">
       <span class="oztp-section-eyebrow">Track 01 &bull; Foundational Primers</span>
@@ -151,6 +157,7 @@ page_type: home
 
 <!-- Band 3: Track 02 • Engineering & Labs: Deep Technical Study (Base Surface) -->
 <section class="oztp-band" id="deep-study-track">
+  <span id="deep-study" class="oztp-anchor-target"></span>
   <div class="oztp-container">
     <div class="oztp-section-header">
       <span class="oztp-section-eyebrow">Track 02 &bull; Architecture &amp; Labs</span>

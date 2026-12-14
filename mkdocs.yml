@@ -86,28 +86,25 @@ plugins:
       authors: true
 
 nav:
-  - Home: index.md
-  - EZ Start: ez-start.md
-  - Absolute Zero: absolute-zero.md
-  - No Root Zero Trust: no-root-zero-trust.md
-  - Top 10 Controls: top10.md
-  - Resources:
-    - Overview: products/index.md
+  - Start Here:
     - EZ Start: ez-start.md
+    - Top 10 Controls: top10.md
     - No Root Zero Trust: no-root-zero-trust.md
-    - Frameworks: frameworks.md
+    - ZT Maturity Assessment: products/zt-assessment.md
+  - Tools & Platform:
+    - Overview: products/index.md
     - Control Platform: products/control-platform.md
     - Device Agent: products/device-agent.md
-    - ZT Maturity Assessment: products/zt-assessment.md
     - Agent Zeta: products/agent-zeta.md
+    - Frameworks: frameworks.md
+  - Academy & Labs:
     - AZ Academy: absolute-zero-academy.md
-    - Hands-On Labs: labs/index.md
-  - AZ Academy:
-    - Overview: absolute-zero-academy.md
+    - Absolute Zero: absolute-zero.md
     - Foundations Learning Objectives: objectives.md
     - Hands-On Labs:
       - Lab Catalog: labs/index.md
-      - "Control #1: MFA & FIDO2": labs/az-lin-01-mfa.md
+      - "Control #1 (Linux): MFA & FIDO2": labs/az-lin-01-mfa.md
+      - "Control #1 (Windows Core): MFA & Remote Access": labs/az-win-01-mfa.md
       - "Control #2: Asset & Crypto Inventory": labs/az-lin-02-inventory.md
       - "Control #3: Least Privilege & Admin": labs/az-lin-03-leastpriv.md
       - "Control #4: Data Encryption & TLS": labs/az-lin-04-encrypt.md
@@ -117,25 +114,24 @@ nav:
       - "Control #8: Network Microsegmentation": labs/az-lin-08-segment.md
       - "Control #9: Audit Logging": labs/az-lin-09-audit.md
       - "Control #10: Immutable Backups": labs/az-lin-10-backup.md
-  - ZT Advisories:
-    - Overview: advisories/index.md
-    - PHP - 2026 Vulnerabilities and Supply Chain Exposure: advisories/php-vulnerabilities.md
-    - FortiBleed — Fortinet Credential Exposure (June 2026): advisories/fortinet-fortibleed-2026-06.md
-    - CISA ZT for OT — Volt Typhoon (June 2026): advisories/cisa-zt-ot-2026.md
-    - YellowKey BitLocker Bypass (May 2026): advisories/yellowkey-2026-05.md
-    - Canvas Breach (May 2026): advisories/canvas-2026-05.md
-    - LastPass Breach (2022): advisories/lastpass-2022.md
-  - Blog:
-    - blog/index.md
+  - Advisories & Blog:
+    - ZT Advisories:
+      - Overview: advisories/index.md
+      - PHP - 2026 Vulnerabilities and Supply Chain Exposure: advisories/php-vulnerabilities.md
+      - FortiBleed — Fortinet Credential Exposure (June 2026): advisories/fortinet-fortibleed-2026-06.md
+      - CISA ZT for OT — Volt Typhoon (June 2026): advisories/cisa-zt-ot-2026.md
+      - YellowKey BitLocker Bypass (May 2026): advisories/yellowkey-2026-05.md
+      - Canvas Breach (May 2026): advisories/canvas-2026-05.md
+      - LastPass Breach (2022): advisories/lastpass-2022.md
+    - Blog:
+      - blog/index.md
   - About:
     - About: about.md
-    - Absolute Zero: absolute-zero.md
-    - No Root Zero Trust: no-root-zero-trust.md
-    - Contact: contact.md
     - Community: community.md
+    - Contact: contact.md
     - Privacy: privacy.md
     - Terms of Use: terms.md
-  - Log In: login.md
+    - Log In: login.md
 
 copyright: >
   &copy; 2026 Some Technologists LLC &mdash;
