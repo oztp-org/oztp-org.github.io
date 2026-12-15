@@ -38,63 +38,7 @@ page_type: home
   </div>
 </section>
 
-<!-- Band 1: Two-Track Path Selector -->
-<section class="oztp-band oztp-band--compact">
-  <div class="oztp-container">
-    <div class="oztp-section-header oztp-section-header--center">
-      <span class="oztp-section-eyebrow">CHOOSE YOUR PATHWAY</span>
-      <h2 class="oztp-section-title">Dual-Track Zero Trust Architecture</h2>
-      <p class="oztp-section-desc">
-        Whether you are establishing an initial baseline or engineering kernel-enforced application controls across your fleet, select the track suited for your current mission.
-      </p>
-    </div>
-
-    <div class="oztp-track-grid">
-      <!-- Track 01 Card -->
-      <a href="#basics" class="oztp-track-card">
-        <div class="oztp-track-card__eyebrow">
-          <span class="oztp-badge--basics">Track 01 &bull; Foundations</span>
-          <span class="oztp-track-card__number">Track 01</span>
-        </div>
-        <h3 class="oztp-track-card__title">Start with the Basics</h3>
-        <p class="oztp-track-card__desc">
-          Pragmatic, low-friction entry points designed for IT leaders, security engineers, and teams building a defensible Zero Trust baseline without vendor lock-in.
-        </p>
-        <ul class="oztp-track-card__features">
-          <li><span class="icon-check">&#10003;</span> Eliminate standing root and superuser privilege (NRZT)</li>
-          <li><span class="icon-check">&#10003;</span> 3-Phase rollout &amp; interactive temperature check (EZ Start)</li>
-          <li><span class="icon-check">&#10003;</span> Real-world incident autopsies &amp; SPOF defense checklist</li>
-        </ul>
-        <div class="oztp-track-card__footer">
-          <span class="oztp-btn oztp-btn--primary">Explore Foundations Track &darr;</span>
-        </div>
-      </a>
-
-      <!-- Track 02 Card -->
-      <a href="#deep-study" class="oztp-track-card">
-        <div class="oztp-track-card__eyebrow">
-          <span class="oztp-badge--deep">Track 02 &bull; Engineering &amp; Labs</span>
-          <span class="oztp-track-card__number">Track 02</span>
-        </div>
-        <h3 class="oztp-track-card__title">Deep Technical Study</h3>
-        <p class="oztp-track-card__desc">
-          Architectural deep dives, OS-native policy enforcement, self-hostable control planes, and practitioner training mapped to NIST and CISA standards.
-        </p>
-        <ul class="oztp-track-card__features">
-          <li><span class="icon-check">&#10003;</span> Kernel-enforced application control (WDAC &amp; AppArmor)</li>
-          <li><span class="icon-check">&#10003;</span> Multi-tenant FastAPI control plane on GCP Cloud Run</li>
-          <li><span class="icon-check">&#10003;</span> 10 browser-launched Spot VM Linux security labs with auto-grading</li>
-          <li><span class="icon-check">&#10003;</span> Absolute Zero Academy certification curriculum &amp; blueprints</li>
-        </ul>
-        <div class="oztp-track-card__footer">
-          <span class="oztp-btn oztp-btn--secondary">Explore Deep Study Track &darr;</span>
-        </div>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- Band 2: Track 01 • Foundations: Start with the Basics (Alternating Surface) -->
+<!-- Band 1: Track 01 • Foundations: Start with the Basics (Alternating Surface) -->
 <section class="oztp-band oztp-band--alt" id="basics-track">
   <span id="basics" class="oztp-anchor-target"></span>
   <div class="oztp-container">
