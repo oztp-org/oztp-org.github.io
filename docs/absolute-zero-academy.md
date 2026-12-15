@@ -81,7 +81,7 @@ The Academy offers three individual certification tiers, each building on the la
 
 Theory alone does not build Zero Trust instincts. The Absolute Zero Academy features 10 disposable, browser-launched Linux engineering sandboxes running on Google Cloud Platform Spot VMs. Each lab aligns with the [OZTP Top 10 Zero Trust Controls](top10.md) and tests practical policy enforcement, attack disruption, and automated verification:
 
-- **[Control #1: Phishing-Resistant MFA & FIDO2](labs/az-lin-01-mfa.md)** — Lock down OpenSSH to hardware-backed `sk-*` keys and defeat AiTM reverse proxies.
+- **[Control #1 (Linux): Phishing-Resistant MFA & FIDO2](labs/az-lin-01-mfa.md)** &bull; **[Control #1 (Windows Core): MFA & Remote Access](labs/az-win-01-mfa.md)** — Lock down OpenSSH to hardware-backed `sk-*` keys, harden RDP/NLA, and defeat AiTM reverse proxies.
 - **[Control #2: Asset & Cryptographic Inventory](labs/az-lin-02-inventory.md)** — Discover shadow listeners, deprecate 1024-bit RSA keys, and enforce TLS 1.3 with ECDSA.
 - **[Control #3: Least Privilege & Admin Hygiene](labs/az-lin-03-leastpriv.md)** — Eradicate dangerous SUID binaries, audit sudoers drop-ins, and enforce No-Root Zero Trust.
 - **[Control #4: Data Encryption & Hybrid PQ-TLS](labs/az-lin-04-encrypt.md)** — Format LUKS2 volumes and configure hybrid post-quantum TLS (`X25519MLKEM768`).

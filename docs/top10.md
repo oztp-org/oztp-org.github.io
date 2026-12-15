@@ -20,7 +20,7 @@ This list cuts through that. Ten controls, reorganized into a maturity-based pro
 *Identity · Immediate · Free to start*
 *What it stops:* Credential theft, phishing, and password spray attacks.
 *Where to start:* Enable MFA on your email and identity provider today. Use any authenticator app—[Microsoft Authenticator](https://www.microsoft.com/en-us/security/mobile-authenticator-app), [Google Authenticator](https://support.google.com/accounts/answer/1066447), or [Authy](https://authy.com/). For higher assurance, use [FIDO2/passkeys](https://fidoalliance.org/passkeys/).
-*Hands-On Lab:* [Launch Lab 01: Phishing-Resistant MFA &amp; FIDO2 (Linux) &rarr;](labs/az-lin-01-mfa.md)
+*Hands-On Lab:* [Launch Lab 01 (Linux): Phishing-Resistant MFA &amp; FIDO2 &rarr;](labs/az-lin-01-mfa.md) &bull; [Launch Lab 01 (Windows Core): MFA &amp; Remote Access &rarr;](labs/az-win-01-mfa.md)
 
 ### #2 — Know Every Device on Your Network
 *Devices · High impact · Low cost*
@@ -90,7 +90,7 @@ This list cuts through that. Ten controls, reorganized into a maturity-based pro
 
 | # | Control | Phase | CISA ZTMM Pillar | CIS Controls v8 | Hands-On Lab |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| 1 | Multi-Factor Authentication | 1 | Identity | 6 | [az-lin-01-mfa](labs/az-lin-01-mfa.md) |
+| 1 | Multi-Factor Authentication | 1 | Identity | 6 | [az-lin-01-mfa](labs/az-lin-01-mfa.md) · [az-win-01-mfa](labs/az-win-01-mfa.md) |
 | 2 | Device Inventory & Health | 1 | Devices | 1 | [az-lin-02-inventory](labs/az-lin-02-inventory.md) |
 | 3 | Admin Account Separation | 1 | Identity | 5 | [az-lin-03-leastpriv](labs/az-lin-03-leastpriv.md) |
 | 4 | Encryption at Rest & in Transit | 1 | Data | 3 | [az-lin-04-encrypt](labs/az-lin-04-encrypt.md) |

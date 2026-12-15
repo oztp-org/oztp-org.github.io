@@ -163,6 +163,9 @@
     const labTitle = container.dataset.labTitle || labId;
     const currentStudentId = getStoredStudentId();
     const activeLab = getActiveLab(labId);
+    const isWindows = labId.startsWith("az-win-");
+    const osName = isWindows ? "Windows Server Core 2022" : "Ubuntu 24.04 LTS";
+    const shutdownCmd = isWindows ? "& shutdown.exe /s /t 2700" : "shutdown -h +45";
 
     container.innerHTML = `
       <div class="oztp-lab-panel">
@@ -170,7 +173,7 @@
           <div class="oztp-lab-panel__title-box">
             <span class="oztp-lab-panel__pill">LIVE HANDS-ON LAB</span>
             <h3 class="oztp-lab-panel__title">${labTitle}</h3>
-            <span class="oztp-lab-panel__sub">${labId} &bull; Spot VM (Ubuntu 24.04 LTS) &bull; 45m Session</span>
+            <span class="oztp-lab-panel__sub">${labId} &bull; Spot VM (${osName}) &bull; 45m Session</span>
           </div>
           <div class="oztp-lab-panel__health" id="health-${labId}">
             <span class="oztp-pulse oztp-pulse--checking"></span>
@@ -208,7 +211,7 @@
 
         <div class="oztp-lab-panel__footer">
           <span>Cloud Run Orchestrator: <code>${ORCHESTRATOR_BASE_URL}</code></span>
-          <span>Failsafe auto-shutdown: <code>shutdown -h +45</code></span>
+          <span>Failsafe auto-shutdown: <code>${shutdownCmd}</code></span>
         </div>
       </div>
     `;
@@ -255,6 +258,14 @@
       startBtn.textContent = "⚡ Lab VM Running";
       statusBox.style.display = "block";
 
+      const isWin = (labData.lab_id && labData.lab_id.startsWith("az-win-")) || labId.startsWith("az-win-");
+      const defaultSshCmd = isWin
+        ? `gcloud compute ssh lab-admin@${labData.instance_name} --zone ${labData.zone || 'us-central1-a'} --tunnel-through-iap`
+        : `gcloud compute ssh student@${labData.instance_name} --zone ${labData.zone || 'us-central1-a'}`;
+      const credsHtml = isWin
+        ? `<span>Default credentials: User: <code>lab-admin</code> &bull; Elevated Session: PowerShell as Administrator</span><br/><span>Terminal In-VM verification: <code>powershell.exe -File C:\\oztp\\verify.ps1 -Submit</code></span>`
+        : `<span>Default credentials: User: <code>student</code> &bull; Password: <code>absolutezero</code> &bull; Full Sudo: <code>sudo -i</code></span><br/><span>Terminal In-VM verification: <code>python3 /home/student/verify.py --submit</code></span>`;
+
       statusBox.innerHTML = `
         <div class="oztp-vm-banner oztp-vm-banner--active">
           <div class="oztp-vm-banner__top">
@@ -272,11 +283,9 @@
               <span>Google Cloud SDK Connection:</span>
               <button class="oztp-copy-btn" id="copy-ssh-${labId}" title="Copy SSH command">Copy Command</button>
             </div>
-            <pre class="oztp-code-block"><code>${labData.ssh_connect_command || `gcloud compute ssh student@${labData.instance_name} --zone ${labData.zone || 'us-central1-a'}`}</code></pre>
+            <pre class="oztp-code-block"><code>${labData.ssh_connect_command || defaultSshCmd}</code></pre>
             <div class="oztp-ssh-box__hints">
-              <span>Default credentials: User: <code>student</code> &bull; Password: <code>absolutezero</code> &bull; Full Sudo: <code>sudo -i</code></span>
-              <br/>
-              <span>Terminal In-VM verification: <code>python3 /home/student/verify.py --submit</code></span>
+              ${credsHtml}
             </div>
           </div>
         </div>
@@ -293,7 +302,7 @@
       const copyBtn = statusBox.querySelector(`#copy-ssh-${labId}`);
       if (copyBtn) {
         copyBtn.addEventListener("click", () => {
-          const cmd = labData.ssh_connect_command || `gcloud compute ssh student@${labData.instance_name} --zone ${labData.zone || 'us-central1-a'}`;
+          const cmd = labData.ssh_connect_command || defaultSshCmd;
           navigator.clipboard.writeText(cmd).then(() => {
             copyBtn.textContent = "Copied!";
             setTimeout(() => { copyBtn.textContent = "Copy Command"; }, 2000);
@@ -307,6 +316,11 @@
       const studentId = (studentInput.value || "student-user").trim();
       setStoredStudentId(studentId);
 
+      const isWin = labId.startsWith("az-win-");
+      const stagingDesc = isWin
+        ? "Staging Windows Server Core 2022 and OpenSSH/RDP baselines (~90-120 seconds)."
+        : "Staging Ubuntu 24.04 LTS and security baselines (~60-90 seconds).";
+
       startBtn.disabled = true;
       startBtn.innerHTML = `<span class="oztp-spinner"></span> Provisioning Spot VM...`;
       statusBox.style.display = "block";
@@ -316,7 +330,7 @@
             <span class="oztp-spinner"></span>
             <div>
               <strong>Dispatching request to Cloud Run Orchestrator...</strong>
-              <p>Allocating preemptible Spot VM in GCP zone <code>us-central1-a</code>. Staging Ubuntu 24.04 LTS and security baselines (~60-90 seconds).</p>
+              <p>Allocating preemptible Spot VM in GCP zone <code>us-central1-a</code>. ${stagingDesc}</p>
             </div>
           </div>
         </div>
@@ -388,6 +402,10 @@
         // Find grades matching this lab
         const matching = grades.filter((g) => g.lab_id === labId);
 
+        const isWin = labId.startsWith("az-win-");
+        const verifyCmd = isWin ? "powershell.exe -File C:\\oztp\\verify.ps1 -Submit" : "python3 /home/student/verify.py --submit";
+        const verifyRetryCmd = isWin ? "powershell.exe -File C:\\oztp\\verify.ps1 -Submit" : "python3 verify.py --submit";
+
         if (matching.length === 0) {
           gradesBox.innerHTML = `
             <div class="oztp-grade-card oztp-grade-card--empty">
@@ -399,7 +417,7 @@
                   <li>Log into your Spot VM via SSH.</li>
                   <li>Follow the student guide instructions below to implement the Zero Trust controls.</li>
                   <li>In your VM terminal, execute:
-                    <pre><code>python3 /home/student/verify.py --submit</code></pre>
+                    <pre><code>${verifyCmd}</code></pre>
                   </li>
                   <li>Once executed, click <em>Check Grades &amp; Receipts</em> again to view your cryptographic token.</li>
                 </ol>
@@ -455,7 +473,7 @@
                 </div>
               ` : `
                 <div class="oztp-token-box oztp-token-box--fail">
-                  <span>Score below 100%. Review the failed checks below and run <code>python3 verify.py --submit</code> to retry.</span>
+                  <span>Score below 100%. Review the failed checks below and run <code>${verifyRetryCmd}</code> to retry.</span>
                 </div>
               `}
 
@@ -490,16 +508,17 @@
   // ── Global Student Transcript Dashboard Builder ─────────────────────────
 
   const ALL_LABS = [
-    { id: "az-lin-01-mfa", title: "Control #1: Multi-Factor Authentication", pillar: "Identity", path: "az-lin-01-mfa/" },
-    { id: "az-lin-02-inventory", title: "Control #2: Asset & Cryptographic Inventory", pillar: "Devices", path: "az-lin-02-inventory/" },
-    { id: "az-lin-03-leastpriv", title: "Control #3: Least Privilege & Admin Hygiene", pillar: "Identity", path: "az-lin-03-leastpriv/" },
-    { id: "az-lin-04-encrypt", title: "Control #4: Data Encryption & Hybrid TLS 1.3", pillar: "Data", path: "az-lin-04-encrypt/" },
-    { id: "az-lin-05-appcontrol", title: "Control #5: OS-Native AppArmor Lockdown", pillar: "Devices + Apps", path: "az-lin-05-appcontrol/" },
-    { id: "az-lin-06-patch", title: "Control #6: Automated Unattended Upgrades", pillar: "Devices", path: "az-lin-06-patch/" },
-    { id: "az-lin-07-access", title: "Control #7: Immediate Access Revocation", pillar: "Identity", path: "az-lin-07-access/" },
-    { id: "az-lin-08-segment", title: "Control #8: OS-Native UFW Microsegmentation", pillar: "Networks", path: "az-lin-08-segment/" },
-    { id: "az-lin-09-audit", title: "Control #9: Auditd & Tamper-Resistant Logging", pillar: "Visibility", path: "az-lin-09-audit/" },
-    { id: "az-lin-10-backup", title: "Control #10: Immutable Backups & Recovery Drill", pillar: "Data", path: "az-lin-10-backup/" },
+    { id: "az-lin-01-mfa", title: "Control #1: Multi-Factor Authentication", pillar: "Identity", path: "az-lin-01-mfa/", os: "Linux" },
+    { id: "az-win-01-mfa", title: "Control #1: MFA & Remote Access", pillar: "Identity", path: "az-win-01-mfa/", os: "Windows Core" },
+    { id: "az-lin-02-inventory", title: "Control #2: Asset & Cryptographic Inventory", pillar: "Devices", path: "az-lin-02-inventory/", os: "Linux" },
+    { id: "az-lin-03-leastpriv", title: "Control #3: Least Privilege & Admin Hygiene", pillar: "Identity", path: "az-lin-03-leastpriv/", os: "Linux" },
+    { id: "az-lin-04-encrypt", title: "Control #4: Data Encryption & Hybrid TLS 1.3", pillar: "Data", path: "az-lin-04-encrypt/", os: "Linux" },
+    { id: "az-lin-05-appcontrol", title: "Control #5: OS-Native AppArmor Lockdown", pillar: "Devices + Apps", path: "az-lin-05-appcontrol/", os: "Linux" },
+    { id: "az-lin-06-patch", title: "Control #6: Automated Unattended Upgrades", pillar: "Devices", path: "az-lin-06-patch/", os: "Linux" },
+    { id: "az-lin-07-access", title: "Control #7: Immediate Access Revocation", pillar: "Identity", path: "az-lin-07-access/", os: "Linux" },
+    { id: "az-lin-08-segment", title: "Control #8: OS-Native UFW Microsegmentation", pillar: "Networks", path: "az-lin-08-segment/", os: "Linux" },
+    { id: "az-lin-09-audit", title: "Control #9: Auditd & Tamper-Resistant Logging", pillar: "Visibility", path: "az-lin-09-audit/", os: "Linux" },
+    { id: "az-lin-10-backup", title: "Control #10: Immutable Backups & Recovery Drill", pillar: "Data", path: "az-lin-10-backup/", os: "Linux" },
   ];
 
   function buildStudentDashboard(container) {
@@ -604,11 +623,12 @@
                 ${ALL_LABS.map((lab) => {
                   const passData = completedMap[lab.id];
                   const isDone = !!passData;
+                  const osLabel = lab.os === 'Windows Core' ? '🪟 Windows Core' : '🐧 Linux';
                   return `
                     <tr class="${isDone ? 'row-passed' : 'row-pending'}">
                       <td>
                         <strong>${lab.title}</strong>
-                        <div class="oztp-dim-id"><code>${lab.id}</code></div>
+                        <div class="oztp-dim-id"><code>${lab.id}</code> &bull; <span class="oztp-badge--zone" style="margin-left:0;">${osLabel}</span></div>
                       </td>
                       <td><span class="oztp-badge--pillar">${lab.pillar}</span></td>
                       <td>

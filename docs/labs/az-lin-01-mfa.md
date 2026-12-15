@@ -9,6 +9,9 @@ description: "Harden OpenSSH to enforce hardware-bound FIDO2/WebAuthn keys (sk-*
 
 ---
 
+!!! info "Dual-Track Curriculum: Linux Track"
+    This lab is part of the **Linux Track**. If you are looking for the Windows Server Core (OpenSSH & RDP Hardening) implementation of Control #1, see [Control #1: Phishing-Resistant MFA & Remote Access (Windows Server Core Track)](az-win-01-mfa.md).
+
 # Absolute Zero Academy: Control #1 (Linux)
 ## Require Multi-Factor Authentication on Everything (Phishing-Resistant SSH & FIDO2)
 
