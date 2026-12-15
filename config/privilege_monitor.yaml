@@ -1,0 +1,30 @@
+# OZTP NRZT Privilege Monitor Configuration
+version: 1
+
+collector:
+  id: "pm-linux-worker-01"
+  stream_id: "stream-linux-worker-01"
+  os_family: "linux"
+  poll_interval_seconds: 1.0
+
+adapters:
+  linux_sudo:
+    enabled: true
+    log_path: "/var/log/auth.log" # or systemd-journald
+  linux_auditd:
+    enabled: true
+    log_path: "/var/log/audit/audit.log"
+  linux_ebpf:
+    enabled: false # Optional unprivileged ringbuffer probe
+
+forwarder:
+  endpoint_url: "https://control-platform.oztp.internal:8081/api/v1/audit/ingest"
+  auth_token_env: "OZTP_WRITE_ONLY_TOKEN"
+  state_file: "/var/run/oztp/privilege_monitor_state.json"
+  max_spool_size: 10000
+  tls:
+    enabled: true
+    client_cert: "/etc/oztp/certs/client.crt"
+    client_key: "/etc/oztp/certs/client.key"
+    ca_cert: "/etc/oztp/certs/ca.crt"
+    verify_ssl: true

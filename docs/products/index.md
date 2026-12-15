@@ -8,6 +8,11 @@ OZTP builds free, open source security tools aligned with Zero Trust frameworks.
     <h3>Control Platform</h3>
     <p>Cloud-hosted control plane for device check-ins, telemetry, and health reporting. Self-hostable or use OZTP's hosted instance.</p>
   </a>
+  <a href="privilege-monitor/" class="product-card">
+    <span class="status-badge status-active">Active</span>
+    <h3>Privilege Monitor (NRZT)</h3>
+    <p>OS-native privilege elevation monitor with SHA-256 hash chaining, external WORM audit ingestion, and SIEM alerting.</p>
+  </a>
   <a href="device-agent/" class="product-card">
     <span class="status-badge status-active">Active</span>
     <h3>Device Agent</h3>

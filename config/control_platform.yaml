@@ -1,0 +1,27 @@
+# OZTP Control Platform Configuration
+version: 1
+
+server:
+  host: "0.0.0.0"
+  port: 8081
+
+storage:
+  # NOTE: True WORM immutability comes from centralized, write-only ingestion and
+  # retention policies outside the local endpoint host.
+  type: "sqlite"
+  db_path: "oztp_worm_audit.db"
+
+auth:
+  scoped_write_token_env: "OZTP_WRITE_TOKEN"
+  enforce_mtls: false # Handled at reverse proxy / load balancer in production
+
+siem:
+  enabled: true
+  endpoint_url_env: "OZTP_SIEM_ENDPOINT"
+  api_key_env: "OZTP_SIEM_KEY"
+  repeated_failure_threshold: 3
+  failure_window_seconds: 300
+
+advisor:
+  zeta_service_url: "http://localhost:8080/api/zeta/ask"
+  timeout_seconds: 15.0

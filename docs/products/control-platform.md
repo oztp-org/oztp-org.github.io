@@ -11,6 +11,10 @@ The OZTP Control Platform is a lightweight cloud API that serves as the central 
 - Accepts device registrations and issues per-device API keys
 - Receives periodic check-ins from enrolled devices
 - Stores WDAC (App Control for Business) posture data and application control events
+- **WORM Privilege Audit Ingestion:** Ingests cryptographically signed SHA-256 hash-chained telemetry from the [NRZT Privilege Monitor](privilege-monitor.md)
+- **Deterministic Chain Verification:** Automatically checks sequence continuity and canonical JSON hashes on ingest, tagging records as `verified`, `initial_seed`, `chain_gap_detected`, or `hash_mismatch`
+- **SIEM Alert Dispatcher:** Evaluates incoming events against No Root Zero Trust rules and fires structured JSON webhook alerts to external SIEMs
+- **Audit Web UI:** Interactive dashboard (`/audit`) for filtering records, viewing cryptographic proofs, and triggering on-demand Zero Trust triage with [Agent Zeta](agent-zeta.md)
 - Displays device health status on a web dashboard
 - Supports multi-tenant deployments (each org sees only its own devices)
 

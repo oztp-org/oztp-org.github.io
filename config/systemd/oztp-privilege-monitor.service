@@ -1,0 +1,27 @@
+[Unit]
+Description=OZTP No Root Zero Trust (NRZT) Privilege Monitor Daemon
+Documentation=https://oztp.org/products/privilege-monitor/
+After=network-online.target auditd.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+# In production, runs unprivileged or with minimal ambient capabilities (e.g. CAP_DAC_READ_SEARCH for log read)
+EnvironmentFile=-/etc/default/oztp-privilege-monitor
+ExecStart=/usr/bin/python3 -m packages.privilege_monitor.agent \
+    --endpoint ${OZTP_CONTROL_PLATFORM_URL} \
+    --stream-id ${OZTP_STREAM_ID} \
+    --auth-token ${OZTP_WRITE_ONLY_TOKEN} \
+    --os ${OZTP_OS_FAMILY}
+Restart=always
+RestartSec=5s
+
+# Hardening Directives
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=true
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

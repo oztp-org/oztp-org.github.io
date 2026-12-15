@@ -94,6 +94,7 @@ nav:
   - Tools & Platform:
     - Overview: products/index.md
     - Control Platform: products/control-platform.md
+    - "Privilege Monitor (NRZT)": products/privilege-monitor.md
     - Device Agent: products/device-agent.md
     - Agent Zeta: products/agent-zeta.md
     - Frameworks: frameworks.md
