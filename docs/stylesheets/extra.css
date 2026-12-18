@@ -1770,4 +1770,232 @@ html.oztp-homepage .md-main__inner {
   color: #9fa8da;
 }
 
+/* ── Left Sidebar & Editorial TOC Rail (toc.integrate) ────────────────────── */
+
+/* Theme variables for the left sidebar and TOC card rail */
+:root,
+[data-md-color-scheme="default"] {
+  --oztp-toc-card-bg: #ffffff;
+  --oztp-toc-card-border: #e2e8f0;
+  --oztp-toc-card-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.02);
+  --oztp-toc-accent: #059669;
+  --oztp-toc-accent-subtle: #10b981;
+  --oztp-toc-accent-bg: rgba(16, 185, 129, 0.10);
+  --oztp-toc-accent-hover-bg: rgba(16, 185, 129, 0.06);
+  --oztp-toc-rail-border: rgba(16, 185, 129, 0.30);
+  --oztp-toc-header-color: #64748b;
+  --oztp-toc-link-color: #334155;
+  --oztp-toc-link-dim: #64748b;
+}
+
+[data-md-color-scheme="slate"] {
+  --oztp-toc-card-bg: #1e293b;
+  --oztp-toc-card-border: rgba(51, 65, 85, 0.7);
+  --oztp-toc-card-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+  --oztp-toc-accent: #34d399;
+  --oztp-toc-accent-subtle: #34d399;
+  --oztp-toc-accent-bg: rgba(52, 211, 153, 0.14);
+  --oztp-toc-accent-hover-bg: rgba(52, 211, 153, 0.08);
+  --oztp-toc-rail-border: rgba(52, 211, 153, 0.35);
+  --oztp-toc-header-color: #94a3b8;
+  --oztp-toc-link-color: #cbd5e1;
+  --oztp-toc-link-dim: #94a3b8;
+}
+
+/* Desktop Viewports: Subtle Card Rail */
+@media screen and (min-width: 76.25em) {
+  /* Set clean width and transparent backing so card floats cleanly */
+  .md-sidebar--primary:not([hidden]) {
+    width: 13rem;
+    background-color: transparent !important;
+  }
+
+  .md-sidebar--primary:not([hidden]) .md-sidebar__scrollwrap {
+    background-color: transparent !important;
+    padding: 0.15rem 0.2rem;
+    scrollbar-width: thin;
+    scrollbar-color: var(--oztp-toc-rail-border) transparent;
+  }
+
+  /* Soft, subtle card surface on desktop */
+  .md-sidebar--primary:not([hidden]) .md-sidebar__inner {
+    background-color: var(--oztp-toc-card-bg);
+    border: 1px solid var(--oztp-toc-card-border);
+    border-radius: 12px;
+    padding: 0.85rem 0.75rem 1rem 0.75rem !important;
+    box-shadow: var(--oztp-toc-card-shadow);
+    transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  /* Lifted section eyebrow header (e.g., START HERE, ABOUT) */
+  .md-sidebar--primary .md-nav--lifted > .md-nav__list > .md-nav__item--active > .md-nav__link {
+    background: transparent !important;
+    box-shadow: none !important;
+    position: static !important;
+    padding: 0.2rem 0.25rem 0.45rem 0.25rem !important;
+    margin-bottom: 0.35rem;
+    border-bottom: 1px solid var(--oztp-toc-card-border);
+    font-size: 0.68rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--oztp-toc-header-color);
+    display: flex;
+    align-items: center;
+  }
+
+  /* Site / section navigation links within the card rail */
+  .md-sidebar--primary .md-nav__item > .md-nav__link {
+    font-size: 0.8rem;
+    line-height: 1.35;
+    padding: 0.28rem 0.45rem;
+    margin: 0.08rem 0;
+    border-radius: 6px;
+    color: var(--oztp-toc-link-color);
+    transition: color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .md-sidebar--primary .md-nav__item > .md-nav__link:hover {
+    color: var(--oztp-toc-accent);
+    background-color: var(--oztp-toc-accent-hover-bg);
+  }
+
+  /* Active page item in section list */
+  .md-sidebar--primary .md-nav__item--active > .md-nav__link {
+    font-weight: 700;
+    color: var(--oztp-toc-accent);
+  }
+
+  /* Integrated Table of Contents container inside the active nav item */
+  .md-sidebar--primary .md-nav--secondary {
+    position: relative;
+    margin-top: 0.4rem;
+    margin-bottom: 0.6rem;
+    margin-left: 0.2rem;
+    padding-left: 0.65rem;
+    border-left: 2px solid var(--oztp-toc-rail-border);
+  }
+
+  /* Compact uppercase Table of Contents header */
+  .md-sidebar--primary .md-nav--secondary > .md-nav__title {
+    display: flex !important;
+    align-items: center;
+    font-size: 0.65rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--oztp-toc-header-color);
+    padding: 0.35rem 0.2rem 0.25rem 0.2rem;
+    margin: 0 0 0.25rem 0;
+    background: transparent !important;
+    box-shadow: none !important;
+    position: static !important;
+    cursor: default;
+    line-height: 1.2;
+  }
+
+  .md-sidebar--primary .md-nav--secondary > .md-nav__title .md-nav__icon {
+    display: none !important;
+  }
+
+  /* Hide the redundant collapse icon on the active page label */
+  .md-sidebar--primary .md-nav__link[for="__toc"] .md-nav__icon {
+    display: none !important;
+  }
+
+  /* TOC list & items */
+  .md-sidebar--primary .md-nav--secondary .md-nav__list {
+    padding: 0;
+    margin: 0;
+  }
+
+  .md-sidebar--primary .md-nav--secondary .md-nav__item {
+    margin: 0;
+    padding: 0;
+  }
+
+  /* TOC Links typography and comfortable vertical spacing */
+  .md-sidebar--primary .md-nav--secondary .md-nav__link {
+    font-size: 0.74rem;
+    line-height: 1.35;
+    padding: 0.22rem 0.45rem;
+    margin: 0.08rem 0;
+    border-radius: 4px;
+    color: var(--oztp-toc-link-color);
+    display: flex;
+    align-items: flex-start;
+    transition: color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  /* Allow heading text to wrap cleanly rather than harsh clipping */
+  .md-sidebar--primary .md-nav--secondary .md-ellipsis {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    word-break: break-word;
+  }
+
+  /* TOC link hover with subtle left indicator */
+  .md-sidebar--primary .md-nav--secondary .md-nav__link:hover {
+    color: var(--oztp-toc-accent);
+    background-color: var(--oztp-toc-accent-hover-bg);
+    box-shadow: inset 2px 0 0 var(--oztp-toc-rail-border);
+  }
+
+  /* Active section link in wintergreen with prominent left indicator */
+  .md-sidebar--primary .md-nav--secondary .md-nav__link--active,
+  .md-sidebar--primary .md-nav--secondary .md-nav__link--active code {
+    color: var(--oztp-toc-accent) !important;
+    font-weight: 600;
+    background-color: var(--oztp-toc-accent-bg);
+    box-shadow: inset 3px 0 0 var(--oztp-toc-accent-subtle);
+  }
+
+  /* Level 2 (H3) nesting indentation */
+  .md-sidebar--primary .md-nav--secondary .md-nav .md-nav__link {
+    padding-left: 0.75rem !important;
+    font-size: 0.71rem;
+    color: var(--oztp-toc-link-dim);
+  }
+}
+
+/* Defense-in-depth: Suppress noisy H4+ nesting clutter in TOC across all viewports */
+.md-nav--secondary .md-nav .md-nav .md-nav {
+  display: none !important;
+}
+
+/* Mobile & Tablet viewports (under 76.25em): Keep drawer native, clean, and uncrowded */
+@media screen and (max-width: 76.234375em) {
+  .md-sidebar--primary .md-nav--secondary {
+    border-left: 2px solid var(--oztp-toc-rail-border);
+    margin-left: 0.4rem;
+    padding-left: 0.5rem;
+  }
+
+  .md-sidebar--primary .md-nav--secondary > .md-nav__title {
+    display: block !important;
+    font-size: 0.65rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--oztp-toc-header-color);
+    background: transparent !important;
+    box-shadow: none !important;
+    position: static !important;
+    padding: 0.35rem 0.2rem;
+  }
+
+  .md-sidebar--primary .md-nav--secondary > .md-nav__title .md-nav__icon {
+    display: none !important;
+  }
+
+  .md-sidebar--primary .md-nav--secondary .md-nav__link--active {
+    color: var(--oztp-toc-accent) !important;
+    font-weight: 600;
+    background-color: var(--oztp-toc-accent-bg);
+    box-shadow: inset 3px 0 0 var(--oztp-toc-accent-subtle);
+  }
+}
+
+
 
