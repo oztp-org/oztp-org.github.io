@@ -69,6 +69,27 @@ Decouple trust from the physical network and eliminate static machine secrets:
 
 ---
 
+## Choose Your Zero Trust Path
+
+Zero Trust isn't one-size-fits-all: **EZ Start** is the universal on-ramp, followed by three modular tracks leading toward **Absolute Zero (AZ)**. Whether your priority is commercial compliance, federal maturity, or deep engineering austerity, each path builds directly on this baseline.
+
+```mermaid
+flowchart TD
+    A["Step 1: EZ Start<br/>(Top 10 Controls + No Root Stack)"] --> B["Track A: SOC 2 Bridge<br/>(Business Trust)"]
+    A --> C["Track B: CISA ZTMM & NIST 800-207<br/>(Formal Maturity)"]
+    A --> D["Track C: NRZT & Privilege Austerity<br/>(Engineering Core + PrivMon)"]
+    B --> E["Step 3: Absolute Zero (AZ)<br/>(Verifiable, Continuous Zero Trust)"]
+    C --> E
+    D --> E
+```
+
+* **Track A: SOC 2 Bridge (Business Trust)** — Align your technical controls to Trust Services Criteria for commercial audit readiness ([Jump to SOC 2 Bridge &darr;](#4-quick-bridge-guide-to-soc-2)).
+* **Track B: CISA ZTMM & NIST 800-207 (Formal Maturity)** — Advance across the five federal Zero Trust pillars with formal gap analysis and scored assessments ([Explore Frameworks](/frameworks/) &bull; [Take ZT Assessment](/products/zt-assessment/)).
+* **Track C: NRZT & Privilege Austerity (Engineering Core + PrivMon)** — Enforce Zero Standing Privilege (ZSP) and detect privilege elevation drift ([Read NRZT Doctrine](/no-root-zero-trust/) &bull; [Privilege Monitor](/products/privilege-monitor/)).
+* **Step 3: Absolute Zero (AZ)** — Achieve verifiable, continuous Zero Trust security across all systems and workloads ([Absolute Zero Academy](/absolute-zero-academy/)).
+
+---
+
 ## 2. Interactive Baseline Assessment
 
 Rate your current posture across the 10 controls using the 4-tier temperature scale below to identify immediate gaps and track your progress toward **Cool Blue**:
@@ -229,6 +250,26 @@ The table below outlines recommended native capabilities, vetted open-source/lig
 | **#8 — Network Segmentation** | Windows Defender Firewall with Advanced Security (IPsec rules), Linux `nftables` / `ufw`, macOS `pf`, 802.1Q switch VLANs. | Tailscale ACLs, Slack Nebula (peer-to-peer encrypted mesh), Cilium (eBPF network policies without kernel patching), Nmap / Zenmap (periodic port-exposure verification). | Flat internal networks where any machine can communicate with any other; trusting all traffic behind the perimeter firewall. |
 | **#9 — Identity-Based Access (ZTNA)** | OS-native WireGuard tunnels, PKI client certificate authentication (mTLS) in standard web browsers. | Cloudflare Zero Trust (free tier), Tailscale ZTNA, Pomerium (identity-aware open-source reverse proxy), oauth2-proxy. | Full-tunnel legacy VPNs exposing entire subnets to remote endpoints; static pre-shared keys (PSK); persistent network tunnels. |
 | **#10 — Machine & Workload Identities** | Windows Group Managed Service Accounts (gMSA), Linux `systemd` dynamic users (`DynamicUser=yes`), Cloud IMDSv2. | SPIFFE/SPIRE for cryptographic workload identity, GitHub Actions OIDC federation, HashiCorp Vault, TruffleHog / GitGuardian. | Long-lived static API keys and secrets stored in Git or `.env` files; shared database passwords; running CI/CD runners as root. |
+
+### Standard Security Stack (No Root Equivalents)
+
+Organizations evaluating Zero Trust often seek familiar, standard enterprise security categories—such as Firewalls, IDS/IPS, SIEM, and EDR/XDR/MDR—to map to their compliance mandates and defense-in-depth strategies. Under the **No Root Zero Trust (NRZT)** hierarchy, these capabilities can be fulfilled without deploying high-risk kernel hooks by progressing through three tiers:
+
+1. **OS-Native Built-In Tools** (first choice)
+2. **Open-Source, Non-Root / Least-Privilege Tools** (second choice)
+3. **Commercial "No Root" Options** (cloud-ingested, agentless, or user-space third-party tools when needed)
+
+| Security Category | Tier 1: OS-Native Tools | Tier 2: Open-Source (No Root / Least-Privilege) | Tier 3: Commercial "No Root" Options |
+| :--- | :--- | :--- | :--- |
+| **Network Firewall** | Cloud VPC / Security Groups (GCP Firewall, AWS Security Groups/NACLs) | **OPNsense** / **pfSense** (dedicated appliance/VM, no standing root SSH), **Tailscale ACLs** / **Headscale**, **Slack Nebula**, **Cilium** (kernel-verified eBPF, no third-party kernel module) | **Cloudflare Zero Trust / Gateway**, **Tailscale Enterprise** (identity-aware L3–L7 filtering) |
+| **Host-Based Firewall** | Windows Defender Firewall with Advanced Security (IPsec), Linux `nftables` / `ufw`, macOS `pf` | **Cilium** (kernel-verified eBPF container/host policies, no third-party kernel module) | Identity-aware mesh policies via **Tailscale** or **Cloudflare** |
+| **Network IDS / IPS** | Cloud VPC Flow Logs / Packet Mirroring | **Suricata** or **Snort 3** (passive SPAN/tap using `CAP_NET_RAW`, dropping to non-root user), **Zeek**, **Security Onion** (sensor + syslog mode) | **Corelight** (commercial Zeek/Suricata sensor), **ExtraHop** (agentless NDR) |
+| **Host IDS / IPS** | Windows Event Logging + **WDAC / App Control**, Linux `auditd` + **SELinux / AppArmor**, macOS Unified Logging | **Wazuh** (user-space FIM / log-based HIDS), **CrowdSec** (user-space collaborative IPS) | Log-driven / API-ingested detection platforms (no kernel hooks) |
+| **SIEM (Log Aggregation & Alerting)** | **WEF** (Windows Event Forwarding over TLS), Linux `rsyslog` / `journald`, macOS `log stream`; immutable storage via **GCP Bucket Lock** / **AWS S3 Object Lock** | **Vector** or **Fluent Bit** (unprivileged log shippers) → **OpenSearch** or **Grafana Loki** | **Google SecOps (Chronicle)**, **Grafana Cloud (Loki)**, **Elastic Cloud**, **Splunk Cloud** (ingest via syslog/TLS or HTTPS webhooks) |
+| **EDR / XDR / MDR** | **Prevention:** WDAC + built-in **Windows Defender AV**; Linux **SELinux / AppArmor** + `dm-verity` / `systemd-creds`; macOS **Gatekeeper / XProtect / SIP** | **osquery** + **Fleet** (read-only SQL state telemetry, zero kernel hooks), **Wazuh** (user-space agent), **Velociraptor** (targeted DFIR) | **Fleet Premium**, **Microsoft Defender for Endpoint** (Windows OS-native), or **Syslog/API-based MDR** ingesting OS/IdP/cloud/osquery logs |
+
+!!! note "Why Split EDR into Prevention + Telemetry?"
+    NRZT avoids monolithic third-party kernel-hook agents by pairing **native OS execution controls** (prevention) with **read-only user-space telemetry and immutable cloud/syslog SIEM ingestion** (detection & response). When using comprehensive platforms like **Security Onion** or **Splunk**, teams should avoid default `root`/kernel-mode endpoint agents (such as Elastic Defend or root Universal Forwarders) and rely on passive sensors, syslog over TLS, or least-privileged shippers instead.
 
 ---
 
