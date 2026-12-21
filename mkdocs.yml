@@ -118,7 +118,8 @@ nav:
       - "Control #5: Application Control": labs/az-lin-05-appcontrol.md
       - "Control #6: Automated Patching": labs/az-lin-06-patch.md
       - "Control #7: Ephemeral Access": labs/az-lin-07-access.md
-      - "Control #8: Network Microsegmentation": labs/az-lin-08-segment.md
+      - "Control #8 (Linux): Network Microsegmentation": labs/az-lin-08-segment.md
+      - "Control #8 (Windows Core): Host Network Microsegmentation": labs/az-win-02-firewall.md
       - "Control #9: Audit Logging": labs/az-lin-09-audit.md
       - "Control #10: Immutable Backups": labs/az-lin-10-backup.md
   - Advisories & Blog:

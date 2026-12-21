@@ -35,7 +35,7 @@ Starting with **Control #1 ("Enforce Phishing-Resistant MFA &amp; Harden Remote 
 | **#5** | OS-Native Application Control | Devices + Apps | <span class="oztp-badge--pass">LIVE</span> [az-lin-05-appcontrol](az-lin-05-appcontrol.md) | <span class="oztp-badge--pending">COMING SOON (WDAC &amp; AppLocker)</span> |
 | **#6** | Automated Patch Management | Devices | <span class="oztp-badge--pass">LIVE</span> [az-lin-06-patch](az-lin-06-patch.md) | <span class="oztp-badge--pending">COMING SOON (PSWindowsUpdate)</span> |
 | **#7** | Immediate Access Revocation | Identity | <span class="oztp-badge--pass">LIVE</span> [az-lin-07-access](az-lin-07-access.md) | <span class="oztp-badge--pending">COMING SOON (AD / Entra / Kerberos)</span> |
-| **#8** | Host Network Microsegmentation | Networks | <span class="oztp-badge--pass">LIVE</span> [az-lin-08-segment](az-lin-08-segment.md) | <span class="oztp-badge--pending">COMING SOON (Windows Advanced Firewall)</span> |
+| **#8** | Host Network Microsegmentation | Networks | <span class="oztp-badge--pass">LIVE</span> [az-lin-08-segment](az-lin-08-segment.md) | <span class="oztp-badge--pass">LIVE</span> [az-win-02-firewall](az-win-02-firewall.md) |
 | **#9** | Tamper-Resistant Logging | Visibility | <span class="oztp-badge--pass">LIVE</span> [az-lin-09-audit](az-lin-09-audit.md) | <span class="oztp-badge--pending">COMING SOON (Sysmon &amp; Event Forwarding)</span> |
 | **#10** | Immutable Backups &amp; Recovery | Data | <span class="oztp-badge--pass">LIVE</span> [az-lin-10-backup](az-lin-10-backup.md) | <span class="oztp-badge--pending">COMING SOON (VSS Immutability)</span> |
 
@@ -229,10 +229,10 @@ All labs map directly to the [OZTP Top 10 Controls](../top10.md) and the [AZ Fou
     </div>
   </a>
 
-  <!-- Lab 08 -->
+  <!-- Lab 08 - Linux Track -->
   <a href="az-lin-08-segment/" class="oztp-lab-card">
     <div class="oztp-lab-card__eyebrow">
-      <span class="oztp-lab-card__num">Lab 08 &bull; Control #8</span>
+      <span class="oztp-lab-card__num">Lab 08 &bull; Control #8 (Linux)</span>
       <span class="oztp-badge--pillar">Networks</span>
     </div>
     <h3 class="oztp-lab-card__title">Host Microsegmentation &amp; Lateral Movement</h3>
@@ -241,13 +241,33 @@ All labs map directly to the [OZTP Top 10 Controls](../top10.md) and the [AZ Fou
     </p>
     <div class="oztp-lab-card__meta">
       <span class="oztp-badge--zone">🐧 Ubuntu 24.04</span>
-      <span class="oztp-badge--pass">LINUX LIVE</span>
-      <span class="oztp-badge--pending">WINDOWS ROADMAP</span>
+      <span class="oztp-badge--pass">LIVE TRACK</span>
       <span class="oztp-badge--zone">45 Mins</span>
       <span class="oztp-badge--zone">az-lin-08-segment</span>
     </div>
     <div class="oztp-lab-card__footer">
       <span class="oztp-lab-card__action">Launch Linux Lab &amp; Guide &rarr;</span>
+    </div>
+  </a>
+
+  <!-- Lab 08 - Windows Server Core Track -->
+  <a href="az-win-02-firewall/" class="oztp-lab-card">
+    <div class="oztp-lab-card__eyebrow">
+      <span class="oztp-lab-card__num">Lab 08 &bull; Control #8 (Windows Core)</span>
+      <span class="oztp-badge--pillar">Networks</span>
+    </div>
+    <h3 class="oztp-lab-card__title">Host Firewall &amp; Microsegmentation</h3>
+    <p class="oztp-lab-card__desc">
+      Enforce host-based microsegmentation via Windows Defender Firewall with Advanced Security (<code>NetSecurity</code>). Lock down Default-Block Inbound across profiles, decommission shadow listeners, isolate sensitive services to localhost, and verify via <code>verify.ps1</code> on a 45-minute Spot VM.
+    </p>
+    <div class="oztp-lab-card__meta">
+      <span class="oztp-badge--zone">🪟 Windows Core 2022</span>
+      <span class="oztp-badge--pass">LIVE TRACK</span>
+      <span class="oztp-badge--zone">45 Mins</span>
+      <span class="oztp-badge--zone">az-win-02-firewall</span>
+    </div>
+    <div class="oztp-lab-card__footer">
+      <span class="oztp-lab-card__action">Launch Windows Lab &amp; Guide &rarr;</span>
     </div>
   </a>
 
@@ -350,6 +370,7 @@ All labs run on isolated, disposable infrastructure. To prevent runaway compute 
 | **az-lin-06-patch** | Ubuntu 24.04 | #6 — Automated Patching | Devices | 7.1, 7.2 | Tenet 2 |
 | **az-lin-07-access** | Ubuntu 24.04 | #7 — Ephemeral Access | Identity | 5.3, 6.2 | Tenet 3, 6 |
 | **az-lin-08-segment** | Ubuntu 24.04 | #8 — Network Microsegmentation | Networks | 12.1, 12.2 | Tenet 5 |
+| **az-win-02-firewall** | Windows Core 2022 | #8 — Network Microsegmentation | Networks | 12.1, 12.2 | Tenet 5 |
 | **az-lin-09-audit** | Ubuntu 24.04 | #9 — Tamper-Resistant Logging | Visibility &amp; Analytics | 8.2, 8.5 | Tenet 7 |
 | **az-lin-10-backup** | Ubuntu 24.04 | #10 — Immutable Backups | Data | 11.1, 11.2 | Tenet 4 |
 
