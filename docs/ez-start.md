@@ -69,24 +69,245 @@ Decouple trust from the physical network and eliminate static machine secrets:
 
 ---
 
-## Choose Your Zero Trust Path
+## Choose Your Zero Trust Path {: #choose-your-zero-trust-path }
 
-Zero Trust isn't one-size-fits-all: **EZ Start** is the universal on-ramp, followed by three modular tracks leading toward **Absolute Zero (AZ)**. Whether your priority is commercial compliance, federal maturity, or deep engineering austerity, each path builds directly on this baseline.
+Zero Trust isn't one-size-fits-all: **EZ Start** is the universal technical on-ramp, ascending step-by-step toward the **Cool Blue Summit of Absolute Zero (AZ)**. Progressing through Zero Trust requires verified engineering gates rather than checkbox assumptions: each higher milestone inherits and continuously proves the controls beneath it.
 
-```mermaid
-flowchart TD
-    A["Step 1: EZ Start<br/>(Top 10 Controls + No Root Stack)"] --> B["Track A: SOC 2 Bridge<br/>(Business Trust)"]
-    A --> C["Track B: CISA ZTMM & NIST 800-207<br/>(Formal Maturity)"]
-    A --> D["Track C: NRZT & Privilege Austerity<br/>(Engineering Core + PrivMon)"]
-    B --> E["Step 3: Absolute Zero (AZ)<br/>(Verifiable, Continuous Zero Trust)"]
-    C --> E
-    D --> E
-```
+<div class="zt-mountain-container" id="zt-mountain-ladder" role="region" aria-label="Zero Trust Mountain Path Ladder">
+  <!-- Interactive Controller / Filter Bar -->
+  <div class="zt-ladder-header">
+    <div class="zt-ladder-header__meta">
+      <span class="zt-ladder-eyebrow">Interactive Milestone Ladder · Temperature Scale</span>
+      <h3 class="zt-ladder-heading">The Ascent to Absolute Zero (AZ)</h3>
+      <p class="zt-ladder-subheading">
+        Modeled on CompTIA's cascading renewal hierarchy and calibrated to OZTP's temperature scale (from warm legacy perimeter trust at the base up to <strong>Cool Blue</strong> at the summit). Select any milestone to preview how higher maturity tiers encompass and satisfy underlying prerequisite controls.
+      </p>
+    </div>
+    <div class="zt-ladder-controls" role="toolbar" aria-label="Select Target Milestone">
+      <span class="zt-controls-label">Select Target:</span>
+      <button type="button" class="zt-control-btn" data-target-step="1">Step 1 (Base Camp)</button>
+      <button type="button" class="zt-control-btn" data-target-step="1A">Step 1A (Spur)</button>
+      <button type="button" class="zt-control-btn" data-target-step="2">Step 2 (Mid-Mountain)</button>
+      <button type="button" class="zt-control-btn" data-target-step="3">Step 3 (High Altitude)</button>
+      <button type="button" class="zt-control-btn is-active" data-target-step="4">Step 4 (Summit)</button>
+      <button type="button" class="zt-control-btn zt-control-btn--reset" data-target-step="reset" title="Show all milestones">Reset Overview</button>
+    </div>
+  </div>
 
-* **Track A: SOC 2 Bridge (Business Trust)** — Align your technical controls to Trust Services Criteria for commercial audit readiness ([Jump to SOC 2 Bridge &darr;](#4-quick-bridge-guide-to-soc-2)).
-* **Track B: CISA ZTMM & NIST 800-207 (Formal Maturity)** — Advance across the five federal Zero Trust pillars with formal gap analysis and scored assessments ([Explore Frameworks](/frameworks/) &bull; [Take ZT Assessment](/products/zt-assessment/)).
-* **Track C: NRZT & Privilege Austerity (Engineering Core + PrivMon)** — Enforce Zero Standing Privilege (ZSP) and detect privilege elevation drift ([Read NRZT Doctrine](/no-root-zero-trust/) &bull; [Privilege Monitor](/products/privilege-monitor/)).
-* **Step 3: Absolute Zero (AZ)** — Achieve verifiable, continuous Zero Trust security across all systems and workloads ([Absolute Zero Academy](/absolute-zero-academy/)).
+  <!-- Dynamic Status Readout -->
+  <div class="zt-ladder-status" id="zt-ladder-status" aria-live="polite">
+    <div class="zt-status-badge" id="zt-status-badge">Target: Step 4: Absolute Zero (AZ Summit — Cool Blue)</div>
+    <div class="zt-status-text" id="zt-status-text">
+      <strong>Cool Blue Summit Achieved:</strong> Verifiable, continuous Zero Trust with cryptographic attestation, immutable WORM logging, and cross-pillar policy validation. Cascades down to comprehensively satisfy and verify <strong>Step 3 (NRZT)</strong>, <strong>Step 2 (CISA & NIST)</strong>, and <strong>Step 1 (EZ Start)</strong>. Step 0 legacy perimeter trust is permanently discarded.
+    </div>
+  </div>
+
+  <!-- Mountain Ladder Visual (Descending Summit to Base) -->
+  <div class="zt-ladder-mountain">
+    <!-- STEP 4: SUMMIT -->
+    <div class="zt-tier-card zt-tier-step4" data-step="4" tabindex="0" role="button" aria-pressed="false" aria-label="Step 4: Absolute Zero (AZ) Summit">
+      <div class="zt-tier-header">
+        <div class="zt-tier-ident">
+          <span class="zt-tier-number">Step 4</span>
+          <span class="zt-tier-elevation">Summit · 0 Kelvin</span>
+          <span class="zt-temp-pill">❄️ Cool Blue</span>
+        </div>
+        <span class="zt-tier-badge">Summit Milestone · 0 K</span>
+      </div>
+      <h4 class="zt-tier-title">Absolute Zero (AZ) — Verifiable, Continuous Zero Trust</h4>
+      <p class="zt-tier-desc">
+        The pinnacle of Zero Trust maturity. All access decisions are continuously evaluated using hardware-bound cryptographic identities, real-time threat telemetry, and an immutable, append-only WORM audit ledger.
+      </p>
+      <div class="zt-tier-tags">
+        <span class="zt-tag">Hardware Attestation</span>
+        <span class="zt-tag">Immutable WORM Audit Ledger</span>
+        <span class="zt-tag">Continuous Policy Engine (PDP)</span>
+        <span class="zt-tag">Cross-Pillar Automation</span>
+      </div>
+      <div class="zt-tier-actions">
+        <a href="/absolute-zero/" class="zt-tier-link">Absolute Zero Architecture Framework &rarr;</a>
+        <a href="/absolute-zero-academy/" class="zt-tier-link">Absolute Zero Academy &rarr;</a>
+      </div>
+    </div>
+
+    <!-- STEP 3: HIGH ALTITUDE -->
+    <div class="zt-tier-card zt-tier-step3" data-step="3" tabindex="0" role="button" aria-pressed="false" aria-label="Step 3: NRZT and Privilege Austerity">
+      <div class="zt-tier-header">
+        <div class="zt-tier-ident">
+          <span class="zt-tier-number">Step 3</span>
+          <span class="zt-tier-elevation">High Altitude · Engineering Core</span>
+          <span class="zt-temp-pill">🔵 Sub-Zero Cobalt</span>
+        </div>
+        <span class="zt-tier-badge">Engineering Core · ZSP</span>
+      </div>
+      <h4 class="zt-tier-title">NRZT — Full Maturity / Privilege Austerity + PrivMon</h4>
+      <p class="zt-tier-desc">
+        Elimination of standing root/administrator execution across production hosts, CI/CD runners, and containers. Ephemeral Just-In-Time (JIT) access pairing with real-time privilege elevation drift monitoring.
+      </p>
+      <div class="zt-tier-tags">
+        <span class="zt-tag">Zero Standing Privilege (ZSP)</span>
+        <span class="zt-tag">Privilege Monitor Daemon</span>
+        <span class="zt-tag">Rootless Containers (USER nonroot)</span>
+        <span class="zt-tag">Real-Time Drift Detection</span>
+      </div>
+      <div class="zt-tier-actions">
+        <a href="/no-root-zero-trust/" class="zt-tier-link">Read NRZT Doctrine &rarr;</a>
+        <a href="/products/privilege-monitor/" class="zt-tier-link">OZTP Privilege Monitor &rarr;</a>
+      </div>
+    </div>
+
+    <!-- STEP 2: MID-MOUNTAIN -->
+    <div class="zt-tier-card zt-tier-step2" data-step="2" tabindex="0" role="button" aria-pressed="false" aria-label="Step 2: CISA ZTMM and NIST 800-207">
+      <div class="zt-tier-header">
+        <div class="zt-tier-ident">
+          <span class="zt-tier-number">Step 2</span>
+          <span class="zt-tier-elevation">Mid-Mountain · Compliance & Architecture</span>
+          <span class="zt-temp-pill">🟡 Cooling Down (Teal)</span>
+        </div>
+        <span class="zt-tier-badge">Federal Maturity · Five Pillars</span>
+      </div>
+      <h4 class="zt-tier-title">CISA ZTMM & NIST 800-207 — Formal Maturity & Compliance</h4>
+      <p class="zt-tier-desc">
+        Comprehensive multi-pillar maturation across Identity, Devices, Networks, Applications & Workloads, and Data. Architecturally anchored to NIST SP 800-207 with formal gap assessments and automated policy enforcement.
+      </p>
+      <div class="zt-tier-tags">
+        <span class="zt-tag">CISA Five Pillars</span>
+        <span class="zt-tag">NIST SP 800-207 PDP / PEP</span>
+        <span class="zt-tag">Scored Posture Assessments</span>
+        <span class="zt-tag">Micro-Segmentation & ZTNA</span>
+      </div>
+      <div class="zt-tier-actions">
+        <a href="/frameworks/" class="zt-tier-link">Explore Frameworks Cross-Walk &rarr;</a>
+        <a href="/products/zt-assessment/" class="zt-tier-link">Take ZT Maturity Assessment &rarr;</a>
+      </div>
+    </div>
+
+    <!-- SPLIT ROW: STEP 1 (BASE CAMP) + STEP 1A (OPTIONAL SPUR) -->
+    <div class="zt-tier-row-split">
+      <!-- STEP 1: BASE CAMP (Main Technical Ascent) -->
+      <div class="zt-tier-card zt-tier-step1" data-step="1" tabindex="0" role="button" aria-pressed="false" aria-label="Step 1: EZ Start Base Camp">
+        <div class="zt-tier-header">
+          <div class="zt-tier-ident">
+            <span class="zt-tier-number">Step 1</span>
+            <span class="zt-tier-elevation">Base Camp · Universal On-Ramp</span>
+            <span class="zt-temp-pill">🟠 Started Cooling</span>
+          </div>
+          <span class="zt-tier-badge">Base Camp · Top 10 Hygiene</span>
+        </div>
+        <h4 class="zt-tier-title">EZ Start — Top 10 Controls + No Root Stack</h4>
+        <p class="zt-tier-desc">
+          Universal engineering foundation. Eliminates 90% of opportunistic breaches via phishing-resistant MFA, cryptographic device inventory, admin account separation, and hardware-enforced full-disk encryption (TPM).
+        </p>
+        <div class="zt-tier-tags">
+          <span class="zt-tag">Phishing-Resistant MFA</span>
+          <span class="zt-tag">Device Inventory</span>
+          <span class="zt-tag">No Standing Admin</span>
+          <span class="zt-tag">TPM Disk Encryption</span>
+          <span class="zt-tag">TLS 1.3</span>
+        </div>
+        <div class="zt-tier-actions">
+          <a href="/top10/" class="zt-tier-link">Top 10 Controls Reference &rarr;</a>
+          <a href="#1-quick-implementation-guide" class="zt-tier-link">Quick Implementation Guide &uarr;</a>
+        </div>
+      </div>
+
+      <!-- STEP 1A: OPTIONAL SPUR (Off Step 1) -->
+      <div class="zt-tier-card zt-tier-step1a" data-step="1A" tabindex="0" role="button" aria-pressed="false" aria-label="Step 1A: SOC 2 Bridge Optional Spur">
+        <div class="zt-tier-header">
+          <div class="zt-tier-ident">
+            <span class="zt-tier-number">Step 1A</span>
+            <span class="zt-tier-elevation">Optional Spur · Business Trust</span>
+            <span class="zt-temp-pill">🔀 Commercial Side-Step</span>
+          </div>
+          <span class="zt-tier-badge">Optional Spur · Business Trust</span>
+        </div>
+        <h4 class="zt-tier-title">SOC 2 Bridge — Commercial Audit Readiness</h4>
+        <p class="zt-tier-desc">
+          <strong>Commercial audit readiness side-step (NOT a shortcut to AZ).</strong> Translates Step 1 technical controls into Trust Services Criteria (CC6/CC7/CC8) for enterprise customer assurance and auditor evidence.
+        </p>
+        <div class="zt-tier-tags">
+          <span class="zt-tag">AICPA Trust Criteria</span>
+          <span class="zt-tag">Git-Tracked Policies</span>
+          <span class="zt-tag">365-Day WORM Logs</span>
+          <span class="zt-tag">Evidence Automation</span>
+        </div>
+        <div class="zt-tier-actions">
+          <a href="#4-quick-bridge-guide-to-soc-2" class="zt-tier-link">Jump to SOC 2 Bridge Guide &darr;</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 0: LEGACY BASELINE (Non-clickable, Out of Cascade) -->
+    <div class="zt-tier-card zt-tier-step0" data-step="0" aria-disabled="true" aria-label="Step 0: Traditional Security (Legacy Baseline)">
+      <div class="zt-tier-header">
+        <div class="zt-tier-ident">
+          <span class="zt-tier-number">Step 0</span>
+          <span class="zt-tier-elevation">Ground Zero · Starting Line</span>
+          <span class="zt-temp-pill">🔴 Warm / Legacy</span>
+        </div>
+        <span class="zt-tier-badge">Legacy Baseline · Abandoned</span>
+      </div>
+      <h4 class="zt-tier-title">Traditional Security — Perimeter-Based Legacy Baseline</h4>
+      <p class="zt-tier-desc">
+        Perimeter-based castle-and-moat trust, standing admin/root privileges, implicit VPN subnet access, and unverified lateral movement. <em>This is the starting line being left behind—never an earned tier in the Zero Trust cascade.</em>
+      </p>
+      <div class="zt-step0-cta">
+        <span class="zt-step0-cta-badge">⚠️ Escape the Perimeter</span>
+        <a href="#step-1-base-camp" class="zt-step0-cta-btn">Ascend to Step 1 Base Camp &uarr;</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Legend -->
+  <div class="zt-ladder-legend">
+    <div class="zt-legend-item">
+      <span class="zt-legend-dot zt-dot-summit"></span>
+      <span><strong>Step 4 (Cool Blue Summit):</strong> Continuous, verifiable Zero Trust at theoretical 0 Kelvin.</span>
+    </div>
+    <div class="zt-legend-item">
+      <span class="zt-legend-dot zt-dot-high"></span>
+      <span><strong>Step 3 (Sub-Zero Cobalt):</strong> No Root Zero Trust & real-time privilege drift monitoring.</span>
+    </div>
+    <div class="zt-legend-item">
+      <span class="zt-legend-dot zt-dot-mid"></span>
+      <span><strong>Step 2 (Teal / Cooling Down):</strong> Formal federal maturity (CISA ZTMM & NIST 800-207).</span>
+    </div>
+    <div class="zt-legend-item">
+      <span class="zt-legend-dot zt-dot-base"></span>
+      <span><strong>Step 1 (Amber Gold):</strong> Base Camp hygiene (Top 10 controls & non-root baseline).</span>
+    </div>
+    <div class="zt-legend-item">
+      <span class="zt-legend-dot zt-dot-spur"></span>
+      <span><strong>Step 1A (Optional Spur):</strong> Commercial audit bridge off Step 1 (not an AZ shortcut).</span>
+    </div>
+    <div class="zt-legend-item">
+      <span class="zt-legend-dot zt-dot-legacy"></span>
+      <span><strong>Step 0 (Legacy Line):</strong> Perimeter-based castle-and-moat trust being abandoned.</span>
+    </div>
+  </div>
+
+  <!-- Lateral Flexibility & SOC 2 Demarcation Note -->
+  <div class="zt-lateral-note">
+    <div class="zt-lateral-note__title">
+      <span>ℹ️</span> <strong>Lateral Flexibility & Framework Demarcation:</strong>
+    </div>
+    <p>
+      <strong>Step 2 Lateral Flexibility:</strong> Organizations navigating federal directives (OMB M-22-09, FedRAMP, DoD ZT Strategy) can satisfy Step 2 through <em>CISA ZTMM v2</em> (staged pillar maturity from Initial to Optimal), <em>NIST SP 800-207</em> (PDP/PEP architecture), or both in concert. They represent equivalent mid-mountain paths before scaling to Step 3.
+    </p>
+    <p>
+      <strong>Step 1A SOC 2 Separation:</strong> The SOC 2 Bridge operationalizes technical hygiene into Trust Services Criteria for customer assurance. While indispensable for B2B enterprise sales, obtaining a SOC 2 report is an <em>optional business side-step</em> that does not grant technical Zero Trust maturity or bypass the engineering rigor of Steps 2, 3, and 4.
+    </p>
+  </div>
+</div>
+
+### Path Overview & Direct References
+
+* **Step 0: Traditional Security (Legacy Starting Line)** — Perimeter-based trust, standing admin/root privileges, implicit VPN access, and unverified lateral movement. The legacy posture being left behind.
+* **Step 1: EZ Start (Base Camp)** — The universal on-ramp operationalizing foundational hygiene across the [OZTP Top 10 Controls](/top10/) and non-root system operations ([Quick Implementation Guide &uarr;](#1-quick-implementation-guide)).
+* **Step 1A: SOC 2 Bridge (Optional Spur off Step 1)** — Align your technical controls to AICPA Trust Services Criteria for commercial audit readiness ([Jump to SOC 2 Bridge Guide &darr;](#4-quick-bridge-guide-to-soc-2)). *Clearly an optional side-step, NOT a shortcut to Absolute Zero.*
+* **Step 2: CISA ZTMM & NIST 800-207 (Mid-Mountain Maturity)** — Advance across the five federal Zero Trust pillars with formal gap analysis and scored assessments ([Explore Frameworks](/frameworks/) &bull; [Take ZT Maturity Assessment](/products/zt-assessment/)).
+* **Step 3: NRZT & Privilege Austerity (High Altitude Core)** — Enforce Zero Standing Privilege (ZSP) and detect privilege elevation drift in real time ([Read NRZT Doctrine](/no-root-zero-trust/) &bull; [Privilege Monitor](/products/privilege-monitor/)).
+* **Step 4: Absolute Zero (Cool Blue Summit)** — Achieve verifiable, continuous Zero Trust security with hardware-attested cryptographic verification and immutable logging ([Absolute Zero Framework](/absolute-zero/) &bull; [Absolute Zero Academy](/absolute-zero-academy/)).
 
 ---
 
