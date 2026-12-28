@@ -15,36 +15,36 @@ description: A practical, low-friction rollout guide, baseline assessment, nativ
 
 Zero Trust fails when it feels unreachable or demands heavy enterprise bloat. Most organizations stall when confronted with hundreds of abstract requirements from massive federal frameworks. 
 
-The **EZ Start Framework** provides an accessible, high-impact path grounded in **No Root Zero Trust (NRZT)**. It focuses on dismantling single points of failure, eliminating standing superuser privileges, and establishing continuous verification using tools you already own. Historically distilled from the [OZTP Top 10 Zero Trust Controls](top10.md), EZ Start structures foundational implementation into **3 manageable phases with up to 4 concrete steps each (a strict 12-step ceiling)**.
+The **EZ Start Framework** provides an accessible, high-impact path grounded in **No Root Zero Trust (NRZT)**. It focuses on dismantling single points of failure, eliminating standing superuser privileges, and establishing continuous verification using tools you already own. Historically distilled from the [OZTP Top 10 Zero Trust Controls](top10.md), EZ Start structures foundational implementation into **3 manageable phases with 4 concrete steps each (12 core controls total)**.
 
 ---
 
 ## 1. Quick Implementation Guide
 
-This low-friction sequence operationalizes foundational Zero Trust hygiene into three distinct phases: **Identity & Device Gate**, **Access & Blast Radius**, and **Visibility & Recovery**. Each phase contains three core implementation steps plus one clearly tagged **Optional Starter Extra** (up to 4 steps per phase, 12 total). From day one, the invariant is simple: **prevent standing root/admin privileges, eliminate shared credentials, and enforce non-root operations.**
+This low-friction sequence operationalizes foundational Zero Trust hygiene into three distinct phases: **Identity & Device Gate**, **Access & Blast Radius**, and **Visibility & Recovery**. Each phase contains **4 core steps per phase (12 core controls total)**. From day one, the invariant is simple: **prevent standing root/admin privileges, eliminate shared credentials, and enforce non-root operations.**
 
 ```
 +------------------------------------------------------------------------+
 |                   EZ START IMPLEMENTATION PROGRESSION                  |
-|            (3 Phases × 4 Steps · 12-Step Lightweight On-Ramp)          |
+|            (3 Phases × 4 Core Steps · 12 Core Controls Total)          |
 +------------------------------------------------------------------------+
 | Phase 1: Identity & Device Gate                                        |
 |   * Step 1.1 [Core]: Phishing-resistant MFA across IdP & consoles      |
 |   * Step 1.2 [Core]: Device inventory & basic posture health check     |
 |   * Step 1.3 [Core]: Session hygiene & dynamic re-authentication       |
-|   * Step 1.4 [Starter Extra]: Hardware-bound full-disk encryption (TPM)|
+|   * Step 1.4 [Core]: Hardware-bound full-disk encryption (TPM)         |
 +------------------------------------------------------------------------+
 | Phase 2: Access & Blast Radius                                         |
 |   * Step 2.1 [Core]: Least privilege & unprivileged user baseline      |
 |   * Step 2.2 [Core]: App-level access vs. network access (ZTNA proxy)  |
 |   * Step 2.3 [Core]: Admin account separation & zero standing root     |
-|   * Step 2.4 [Starter Extra]: Host firewall & baseline micro-perimeter |
+|   * Step 2.4 [Core]: Host firewall & baseline micro-perimeter          |
 +------------------------------------------------------------------------+
 | Phase 3: Visibility & Recovery                                         |
 |   * Step 3.1 [Core]: Centralized tamper-resistant audit logging        |
 |   * Step 3.2 [Core]: Actionable security alerting & anomaly detection  |
 |   * Step 3.3 [Core]: Immutable, isolated backups (WORM / Bucket Lock)  |
-|   * Step 3.4 [Starter Extra]: Scheduled disaster recovery & restore drill|
+|   * Step 3.4 [Core]: Scheduled disaster recovery & restore drill       |
 +------------------------------------------------------------------------+
 ```
 
@@ -60,7 +60,7 @@ Establish an uncompromised entry barrier on accounts and physical endpoints befo
 * **Step 1.3 — Session Hygiene & Dynamic Re-authentication [Core Step]:** Eliminate indefinite, persistent access sessions. Enforce sane maximum session lifetimes (e.g., 8–12 hours), automatic desktop and SSH idle timeouts, and trigger dynamic re-authentication whenever users perform high-risk actions (such as modifying IAM roles or executing administrative commands).
   * *Hands-On Labs:* [Lab 07 (Linux): Immediate Access Revocation & Session Timeouts](labs/az-lin-07-access.md)
   * *Historical Context:* Aligns with [OZTP Top 10 Control #7](top10.md#7-log-everything-you-will-need-it-later).
-* **Step 1.4 — Hardware-Backed Endpoint Disk Encryption [Optional Starter Extra]:** Protect data at rest against physical loss or endpoint theft by enforcing OS-native full-disk encryption anchored to a hardware TPM (BitLocker with TPM PIN on Windows, LUKS2 with `systemd-cryptenroll` on Linux, FileVault on macOS). Mandate modern TLS 1.3 with hybrid post-quantum key exchange (`X25519MLKEM768`) across all services to defend against Harvest-Now-Decrypt-Later threats.
+* **Step 1.4 — Hardware-Backed Endpoint Disk Encryption [Core Step]:** Protect data at rest against physical loss or endpoint theft by enforcing OS-native full-disk encryption anchored to a hardware TPM (BitLocker with TPM PIN on Windows, LUKS2 with `systemd-cryptenroll` on Linux, FileVault on macOS). Mandate modern TLS 1.3 with hybrid post-quantum key exchange (`X25519MLKEM768`) across all services to defend against Harvest-Now-Decrypt-Later threats.
   * *Hands-On Labs:* [Lab 04 (Linux): LUKS2 Encryption & Hybrid PQ-TLS](labs/az-lin-04-encrypt.md)
   * *Historical Context:* Aligns with [OZTP Top 10 Control #4](top10.md#4-encrypt-what-matters-everywhere-it-lives).
 
@@ -77,7 +77,7 @@ Constrain execution environments and boundaries so that a compromised account or
 * **Step 2.3 — Administrative Account Separation & Zero Standing Root [Core Step]:** Disallow direct root or Domain Admin logins for routine engineering tasks. Mandate dedicated, distinct `admin-*` accounts strictly for infrastructure maintenance; completely ban email, web browsing, and routine chat tools on privileged accounts. Eliminate shared administrator passwords across engineering teams.
   * *Hands-On Labs:* [Lab 03 (Linux): Least Privilege & Admin Hygiene](labs/az-lin-03-leastpriv.md)
   * *Historical Context:* Aligns with [OZTP Top 10 Control #3](top10.md#3-protect-admin-accounts-like-the-crown-jewels).
-* **Step 2.4 — Host Firewall & Baseline Boundary [Optional Starter Extra]:** Deploy default-deny inbound firewall policies on all hosts (`nftables`/UFW on Linux, Windows Defender Firewall on Windows). Isolate critical infrastructure components (such as backend database listeners and internal API endpoints) so that adjacent compromised nodes cannot laterally move over the local network.
+* **Step 2.4 — Host Firewall & Baseline Boundary [Core Step]:** Deploy default-deny inbound firewall policies on all hosts (`nftables`/UFW on Linux, Windows Defender Firewall on Windows). Isolate critical infrastructure components (such as backend database listeners and internal API endpoints) so that adjacent compromised nodes cannot laterally move over the local network.
   * *Hands-On Labs:* [Lab 08 (Linux): Network Microsegmentation](labs/az-lin-08-segment.md) &middot; [Lab 08 (Windows Core): Host Network Microsegmentation](labs/az-win-02-firewall.md)
   * *Historical Context:* Aligns with [OZTP Top 10 Control #8](top10.md#8-divide-your-network).
 
@@ -93,7 +93,7 @@ Maintain real-time situational awareness and guarantee rapid, uncompromised reco
 * **Step 3.3 — Immutable Backups [Core Step]:** Implement tamper-proof, write-once-read-many (WORM) backups (e.g., AWS S3 Object Lock in Compliance Mode, GCP Bucket Lock, or filesystem-level immutability). Protect backup repositories with dedicated, out-of-band credentials that cannot be accessed or wiped using compromised production credentials.
   * *Hands-On Labs:* [Lab 10 (Linux): Immutable Backups & Disaster Recovery](labs/az-lin-10-backup.md)
   * *Historical Context:* Aligns with [OZTP Top 10 Control #10](top10.md#10-machines-have-identities-too-secure-them).
-* **Step 3.4 — Practical Recovery & Restore Drill [Optional Starter Extra]:** A backup policy is only as good as its tested recovery. Execute scheduled, documented restore drills from immutable backup images to an isolated test environment. Verify SHA-256 cryptographic image manifests and measure your Recovery Time Objective (RTO) and Recovery Point Objective (RPO) under simulated disaster conditions.
+* **Step 3.4 — Practical Recovery & Restore Drill [Core Step]:** A backup policy is only as good as its tested recovery. Execute scheduled, documented restore drills from immutable backup images to an isolated test environment. Verify SHA-256 cryptographic image manifests and measure your Recovery Time Objective (RTO) and Recovery Point Objective (RPO) under simulated disaster conditions.
   * *Hands-On Labs:* [Lab 10 (Linux): Immutable Backups & Disaster Recovery](labs/az-lin-10-backup.md)
   * *Historical Context:* Aligns with [OZTP Top 10 Control #10](top10.md#10-machines-have-identities-too-secure-them).
 
@@ -112,7 +112,7 @@ Maintain real-time situational awareness and guarantee rapid, uncompromised reco
   <div class="oztp-path-header">
     <h2>Choose Your Zero Trust Path</h2>
     <p>
-      OZTP decouples its learning and engineering spine from compliance overlays and specialization tracks. Start with foundational endpoint hygiene in EZ Start (Tier 1), advance to formal enterprise standards in Practitioner (Tier 2) with a non-blocking SOC 2 sidecar bridge, and master deep containment and pipeline security in Architect (Tier 3) on the path toward Absolute Zero.
+      OZTP decouples its learning and engineering spine from compliance overlays and specialization tracks. Start with foundational endpoint hygiene in EZ Start (Tier 1). Once organizations hit <strong>Cooling Down (24+)</strong> or <strong>Cool Blue (33+)</strong> and align with Practitioner (Tier 2), they can optionally branch into the parallel <strong>SOC 2 Compliance Bridge</strong> overlay without blocking technical progression directly to Architect (Tier 3) on the path toward Absolute Zero.
     </p>
   </div>
 
@@ -146,7 +146,7 @@ Maintain real-time situational awareness and guarantee rapid, uncompromised reco
       </div>
       <h3>EZ Start Framework (Foundations Spine)</h3>
       <p>
-        Fast, low-friction wins on real endpoints and accounts: 3 phases × up to 4 steps covering phishing-resistant MFA, verified device health, session timeouts, unprivileged standard accounts, ZTNA proxies, and tamper-resistant logging and backups.
+        Fast, low-friction wins on real endpoints and accounts: 3 phases × 4 core steps (12 controls total) covering phishing-resistant MFA, verified device health, session timeouts, unprivileged standard accounts, ZTNA proxies, and tamper-resistant logging and backups.
       </p>
       <div class="oztp-links">
         <a href="#1-quick-implementation-guide">Quick Implementation Guide &darr;</a>
@@ -178,18 +178,18 @@ Maintain real-time situational awareness and guarantee rapid, uncompromised reco
 
     <!-- Sidecar Module: SOC 2 Bridge -->
     <div class="oztp-connector oztp-connector--optional" aria-hidden="true">
-      <span class="oztp-connector-arrow">&darr;</span>
-      <span>sidecar compliance bridge (attached to Tier 2)</span>
+      <span class="oztp-connector-arrow">&#8627;</span>
+      <span>parallel, optional sidecar branch off Tier 2 (Practitioner)</span>
     </div>
 
     <article class="oztp-phase oztp-phase--soc2" role="listitem">
       <div class="oztp-phase-top">
         <span class="oztp-phase-label">Sidecar Bridge</span>
-        <span class="oztp-phase-meta">Operational audit overlay &middot; non-blocking</span>
+        <span class="oztp-phase-meta">Parallel audit overlay &middot; optional &amp; non-blocking</span>
       </div>
       <h3>SOC 2 Compliance Bridge</h3>
       <p>
-        Translates technical EZ Start and framework controls into AICPA Trust Services Criteria (CC6/CC7/CC8) for audit readiness. Attached as a pragmatic business bridge—not a sequential blocker or prerequisite for technical maturity.
+        Translates technical EZ Start and framework controls into AICPA Trust Services Criteria (CC6/CC7/CC8) for audit readiness. Operates as a parallel, non-blocking sidecar branch off Tier 2 (Practitioner)—organizations can adopt it as needed without delaying progression along the core technical spine.
       </p>
       <div class="oztp-links">
         <a href="#4-quick-bridge-guide-to-soc-2">Explore SOC 2 Bridge Guide &darr;</a>
@@ -198,7 +198,7 @@ Maintain real-time situational awareness and guarantee rapid, uncompromised reco
 
     <div class="oztp-connector" aria-hidden="true">
       <span class="oztp-connector-arrow">&darr;</span>
-      <span>advance to containment &amp; delivery tracks</span>
+      <span>main spine continues from Tier 2 &rarr; advance to containment &amp; delivery tracks</span>
     </div>
 
     <!-- Academy Spine: Tier 3 -->
@@ -281,7 +281,7 @@ Rate your current posture across the 3 phases and 12 steps using the 4-tier temp
      <button class="ez-btn" onclick="updateScore(this, 3, 'q3')">🔵</button>
    </div>
 
-4. **Step 1.4 — Endpoint Disk Encryption [Starter Extra]:** Is data at rest protected by TPM-backed full-disk encryption (BitLocker/LUKS2) and in-transit with modern TLS 1.3?
+4. **Step 1.4 — Endpoint Disk Encryption [Core]:** Is data at rest protected by TPM-backed full-disk encryption (BitLocker/LUKS2) and in-transit with modern TLS 1.3?
    <div class="question-row">
      <button class="ez-btn" onclick="updateScore(this, 0, 'q4')">🔴</button>
      <button class="ez-btn" onclick="updateScore(this, 1, 'q4')">🟠</button>
@@ -315,7 +315,7 @@ Rate your current posture across the 3 phases and 12 steps using the 4-tier temp
      <button class="ez-btn" onclick="updateScore(this, 3, 'q7')">🔵</button>
    </div>
 
-8. **Step 2.4 — Host Firewall &amp; Boundary [Starter Extra]:** Are host firewalls enforcing default-deny inbound rules and isolating sensitive backend database/management ports?
+8. **Step 2.4 — Host Firewall &amp; Boundary [Core]:** Are host firewalls enforcing default-deny inbound rules and isolating sensitive backend database/management ports?
    <div class="question-row">
      <button class="ez-btn" onclick="updateScore(this, 0, 'q8')">🔴</button>
      <button class="ez-btn" onclick="updateScore(this, 1, 'q8')">🟠</button>
@@ -349,7 +349,7 @@ Rate your current posture across the 3 phases and 12 steps using the 4-tier temp
       <button class="ez-btn" onclick="updateScore(this, 3, 'q11')">🔵</button>
     </div>
 
-12. **Step 3.4 — Recovery &amp; Restore Drill [Starter Extra]:** Do you regularly execute documented recovery drills from backup images to an isolated sandbox to test RTO/RPO and data integrity?
+12. **Step 3.4 — Recovery &amp; Restore Drill [Core]:** Do you regularly execute documented recovery drills from backup images to an isolated sandbox to test RTO/RPO and data integrity?
     <div class="question-row">
       <button class="ez-btn" onclick="updateScore(this, 0, 'q12')">🔴</button>
       <button class="ez-btn" onclick="updateScore(this, 1, 'q12')">🟠</button>
@@ -447,7 +447,7 @@ For organizations designing a standard security stack, the table below maps comm
 
 When your EZ Start posture reaches **"Cooling Down" (24+ points)** or **"Cool Blue" (33+ points)**, you have already implemented the hardest technical safeguards required for SOC 2 compliance.
 
-Attached to **Tier 2 (Practitioner)** as an operational compliance overlay, the SOC 2 Compliance Bridge translates technical Zero Trust controls into the American Institute of Certified Public Accountants (AICPA) **Trust Services Criteria (TSC)**—chiefly the Security (Common Criteria / CC series), Availability, and Confidentiality categories. Auditors do not require expensive compliance platforms; they look for defined policies, enforced operational controls, and immutable evidence trails.
+Attached as a parallel, non-blocking sidecar branch off **Tier 2 (Practitioner)**, the SOC 2 Compliance Bridge translates technical Zero Trust controls into the American Institute of Certified Public Accountants (AICPA) **Trust Services Criteria (TSC)**—chiefly the Security (Common Criteria / CC series), Availability, and Confidentiality categories. Organizations can branch into this compliance overlay once they reach **Cooling Down (24+)** or **Cool Blue (33+)** and align with Tier 2, without blocking or delaying progression along the core technical spine toward **Tier 3 (Architect)**. Auditors do not require expensive compliance platforms; they look for defined policies, enforced operational controls, and immutable evidence trails.
 
 ```
 +------------------------------------------------------------------------+
@@ -456,7 +456,7 @@ Attached to **Tier 2 (Practitioner)** as an operational compliance overlay, the 
 | EZ Start 3-Phase Controls            | SOC 2 Trust Services Criteria   |
 +--------------------------------------+---------------------------------+
 | Phase 1: MFA + Device + Sessions     | CC6.1, CC6.2, CC6.6 (Access)    |
-| Phase 1 [Extra]: Disk Encryption     | CC6.6, CC6.7 (Boundary & Data)  |
+| Phase 1: Disk Encryption             | CC6.6, CC6.7 (Boundary & Data)  |
 | Phase 2: Least Privilege & Admin Sep | CC6.1, CC6.3, CC6.8 (Privilege) |
 | Phase 2: ZTNA Proxy & Host Firewall  | CC6.6, CC6.8 (Boundary Control) |
 | Phase 3: Centralized Audit Logging   | CC7.1, CC7.2, CC7.3 (Monitoring)|
