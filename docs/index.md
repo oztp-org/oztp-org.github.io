@@ -74,7 +74,7 @@ page_type: home
         </div>
         <h3 class="oztp-card__title">EZ Start &amp; Top 10 Controls</h3>
         <p class="oztp-card__desc">
-          A low-friction 3-phase rollout guide, interactive 4-tier baseline temperature assessment, native OS tooling catalog, and direct bridge to SOC 2 Type 2 compliance.
+          A low-friction 3-phase &times; 4-step rollout guide, interactive 12-step baseline temperature assessment, native OS tooling catalog, and operational SOC 2 sidecar bridge.
         </p>
         <div class="oztp-card__footer">
           <span class="oztp-card__action">Launch EZ Start Guide &rarr;</span>
@@ -150,7 +150,7 @@ page_type: home
         </div>
         <h3 class="oztp-card__title">Absolute Zero Academy Curriculum</h3>
         <p class="oztp-card__desc">
-          Master the formal body of knowledge across NIST SP 800-207, CISA ZTMM v2 (Optimal), CIS Controls v8 (IG3), and download printable blueprints for the AZ Foundations exam.
+          A decoupled 3-tier engineering spine (Foundations, Practitioner + SOC 2 Bridge, Architect with NRZT &amp; Pipeline sibling tracks) anchored to NIST SP 800-207 and CISA ZTMM v2.
         </p>
         <div class="oztp-card__footer">
           <span class="oztp-card__action">Explore Academy Objectives &rarr;</span>

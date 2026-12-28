@@ -49,8 +49,16 @@ OZTP does not invent its own maturity model. Every control, recommendation, and 
 
 ---
 
+## Tactical Scoping: Iterative Protect-Surface Mapping (ETSI TS 104 102 / Kipling Method) { #etsi-kipling }
+
+**What it is.** While NIST SP 800-207, CISA ZTMM v2, CIS Controls v8, and ISO/IEC 27001 serve as OZTP's four primary architectural and governance anchors, engineering teams often require a tactical scoping methodology to delineate micro-perimeters. OZTP references the iterative protect-surface and transaction-flow mapping formalized in **ETSI TS 104 102** (distilled from John Kindervag's 5-step Kipling Method — Who, What, When, Where, Why, and How).
+
+**How OZTP uses it.** ETSI TS 104 102 is treated strictly as an iterative scoping and policy-definition technique — *not* an independent or competing governance pillar. Practitioners use the Kipling framework to define DAAS elements (Data, Applications, Assets, and Services) and trace transaction flows. This feeds directly into NIST SP 800-207 Policy Enforcement Points (PEPs) and CISA ZTMM Networks and Applications controls without inflating the core compliance taxonomy.
+
+---
+
 ## A Note on Coverage
 
-Two of these frameworks — NIST SP 800-207 and CISA ZTMM v2 — are Zero Trust-specific, and OZTP supports them deeply. The other two — CIS Controls v8 and ISO/IEC 27001 — are broader information-security frameworks that overlap with Zero Trust in important ways but extend well beyond it. We align with the Zero Trust-relevant portions of each and are explicit about what we do not cover.
+Two of these frameworks — NIST SP 800-207 and CISA ZTMM v2 — are Zero Trust-specific, and OZTP supports them deeply. The other two — CIS Controls v8 and ISO/IEC 27001 — are broader information-security frameworks that overlap with Zero Trust in important ways but extend well beyond it. We align with the Zero Trust-relevant portions of each and are explicit about what we do not cover. Iterative protect-surface mapping (ETSI TS 104 102) is incorporated purely as a non-blocking tactical tool to scope micro-perimeters within these established frameworks.
 
 If you are working toward formal certification or a specific compliance outcome, OZTP is one input alongside your auditor, your GRC tooling, and your broader security program — not a replacement for any of them.

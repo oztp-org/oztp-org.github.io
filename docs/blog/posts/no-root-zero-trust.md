@@ -74,7 +74,7 @@ Here is how NRZT is operationalized through the three practical phases:
 |   * Control #1: Phishing-resistant MFA on all privilege transitions    |
 |   * Control #2: Continuous device inventory and cryptographic health   |
 |   * Control #3: Strict admin account separation & tiering              |
-|   * Control #4: Hardware-backed encryption at rest & in transit        |
+|   * Control #4: Hardware-backed disk encryption & hybrid PQ-TLS 1.3    |
 +------------------------------------------------------------------------+
 | Phase 2: System Hardening                                              |
 |   * Control #5: App Control for Business / WDAC (root cannot run unsigned)|
@@ -93,7 +93,7 @@ Here is how NRZT is operationalized through the three practical phases:
 - **Control #1 — Multi-Factor Authentication on Everything:** In NRZT, MFA is not merely a front-door control for email or VPN access. Any elevation of privilege — whether requesting a temporary administrative ticket or accessing a production cluster — requires cryptographic, phishing-resistant re-authentication (FIDO2/passkeys).
 - **Control #2 — Know Every Device on Your Network:** An unmanaged or unverified device cannot request administrative roles under any circumstances. Access is bound to verified, enrolled endpoints.
 - **Control #3 — Protect Admin Accounts Like the Crown Jewels:** This is the ground floor of NRZT. Daily work (browsing, email, document editing) is separated completely from administrative tasks. Standing Domain Admin, root SSH keys, and cloud Global Admin roles are eliminated in favor of break-glass emergency procedures and time-bound authorization.
-- **Control #4 — Encrypt What Matters, Everywhere It Lives:** Data encryption keys must be managed outside the host operating system. Even if an adversary gains root on a storage server or laptop, hardware-backed security modules (TPM, KMS, enclave sealing) prevent raw data exfiltration.
+- **Control #4 — Encrypt What Matters, Everywhere It Lives:** Data encryption keys must be managed outside the host operating system using hardware-backed modules (TPM, KMS, enclave sealing). For network endpoints, enforce hybrid post-quantum TLS 1.3 (`X25519MLKEM768`) across internal and external APIs to neutralize Harvest-Now-Decrypt-Later (HNDL) quantum attacks.
 
 ### Phase 2: System Hardening
 
@@ -156,7 +156,7 @@ No Root Zero Trust provides the explicit technical requirements to push an enter
 | **2. Devices** | MDM enrolled; antivirus installed, but local administrators can disable security agents. | **Hardware-Attested Posture**. Kernel-level tamper protection and hypervisor-enforced code integrity; local superusers cannot disable endpoint sensors or forge health reports. |
 | **3. Networks** | VPN replaced with basic ZTNA, but flat lateral connectivity remains between internal microservices. | **Workload Micro-segmentation**. Explicit default-deny mTLS communication policies; node root compromise cannot sniff or traverse east-west traffic. |
 | **4. Applications & Workloads** | Containers deployed, but run as root with standing cloud IAM instance profiles. | **Rootless & Immutable Workloads**. Containers execute as non-root (`USER nonroot`); unprivileged namespaces; read-only root filesystems; cryptographic build signing (SLSA/cosign). |
-| **5. Data** | Data encrypted at rest using platform-managed keys; database admins have plaintext access. | **Cryptographic Data Isolation**. Client-side/envelope encryption; column-level access controls; database administrators and infrastructure superusers cannot read unmasked payloads without dedicated cryptographic key release. |
+| **5. Data** | Data encrypted at rest using platform-managed keys; database admins have plaintext access. | **Cryptographic Data Isolation**. Client-side/envelope encryption; column-level access controls; database administrators and infrastructure superusers cannot read unmasked payloads without dedicated cryptographic key release; transport protected with hybrid post-quantum TLS (`X25519MLKEM768`). |
 
 ---
 

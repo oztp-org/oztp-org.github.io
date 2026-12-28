@@ -114,7 +114,7 @@ nav:
       - "Control #1 (Windows Core): MFA & Remote Access": labs/az-win-01-mfa.md
       - "Control #2: Asset & Crypto Inventory": labs/az-lin-02-inventory.md
       - "Control #3: Least Privilege & Admin": labs/az-lin-03-leastpriv.md
-      - "Control #4: Data Encryption & TLS": labs/az-lin-04-encrypt.md
+      - "Control #4: Data Encryption & PQ-TLS": labs/az-lin-04-encrypt.md
       - "Control #5: Application Control": labs/az-lin-05-appcontrol.md
       - "Control #6: Automated Patching": labs/az-lin-06-patch.md
       - "Control #7: Ephemeral Access": labs/az-lin-07-access.md

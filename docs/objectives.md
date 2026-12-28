@@ -98,7 +98,7 @@ These are the working learning objectives for the **AZ Foundations** certificati
 ---
 
 ## Domain 3: ZT Frameworks and the Five Pillars
-*Domain Total: 37 Objectives | PBQ Candidates: 3*
+*Domain Total: 38 Objectives | PBQ Candidates: 3*
 
 ### Section 3.1 — Why Frameworks Matter
 | # | Objective | Bloom's | Exam Type |
@@ -107,6 +107,7 @@ These are the working learning objectives for the **AZ Foundations** certificati
 | 3.1.2 | Identify the four primary frameworks used in ZT practice: NIST SP 800-207, CISA ZTMM v2, CIS Controls v8, ISO/IEC 27001 | L1 | Knowledge |
 | 3.1.3 | Describe how the four frameworks complement rather than compete with each other | L2 | Knowledge |
 | 3.1.4 | Explain the concept of ZT maturity and describe why it is a spectrum rather than a binary state | L2 | Knowledge |
+| 3.1.5 | Describe iterative protect-surface and transaction-flow mapping (ETSI TS 104 102 / Kipling Method) as a tactical scoping technique to identify Data, Applications, Assets, and Services (DAAS) without replacing architectural frameworks | L2 | Knowledge |
 
 ### Section 3.2 — NIST SP 800-207: The ZT Tenets
 | # | Objective | Bloom's | Exam Type |
@@ -125,7 +126,7 @@ These are the working learning objectives for the **AZ Foundations** certificati
 | 3.3.4 | Describe the Devices pillar and identify how device posture verification supports ZT | L2 | Knowledge |
 | 3.3.5 | Describe the Networks pillar and explain how microsegmentation and default deny reduce lateral movement | L2 | Knowledge |
 | 3.3.6 | Describe the Applications pillar and explain the role of least privilege access and continuous authorization | L2 | Knowledge |
-| 3.3.7 | Describe the Data pillar and identify how data classification and encryption support ZT data protection | L2 | Knowledge |
+| 3.3.7 | Describe the Data pillar and identify how data classification, hardware-backed encryption at rest, and hybrid post-quantum TLS (PQC / X25519MLKEM768) defeat unauthorized exfiltration and Harvest-Now-Decrypt-Later threats | L2 | Knowledge |
 | 3.3.8 | Map a described security control to its primary CISA ZTMM pillar | L3 | Scenario — PBQ candidate |
 | 3.3.9 | Explain why a single security event often crosses multiple pillars and provide an example | L2 | Knowledge |
 | 3.3.10 | Identify OS-native application control mechanisms — Windows Defender Application Control (WDAC), Linux AppArmor/SELinux, and macOS Gatekeeper/System Integrity Protection (SIP) — as free, built-in Devices pillar controls present on most modern operating systems | L1/L2 | Knowledge |
@@ -153,7 +154,7 @@ These are the working learning objectives for the **AZ Foundations** certificati
 | 3.6.1 | Identify the seven OSI layers and explain at which layers common ZT network controls operate | L1/L2 | Knowledge |
 | 3.6.2 | Describe the TCP/IP model and map it to the OSI model | L2 | Knowledge |
 | 3.6.3 | Explain the role of MAC and IP addressing in device identity and network segmentation | L2 | Knowledge |
-| 3.6.4 | Describe the function of DNS, TLS, SSH, and LDAP and explain their relevance to ZT network and identity controls | L2 | Knowledge |
+| 3.6.4 | Describe the function of DNS, TLS (including TLS 1.3 and hybrid post-quantum key exchange), SSH, and LDAP and explain their relevance to ZT network and identity controls | L2 | Knowledge |
 | 3.6.5 | Explain PKI — certificate authorities, public/private key pairs, certificate revocation — and describe how PKI underpins ZT identity verification | L2 | Knowledge |
 | 3.6.6 | Distinguish between authentication and authorization and apply the distinction to an access control scenario | L4/L3 | Scenario |
 | 3.6.7 | Describe the IAM lifecycle and explain the ZT risk posed by orphaned or over-privileged accounts | L2 | Knowledge |
@@ -215,6 +216,6 @@ These are the working learning objectives for the **AZ Foundations** certificati
 | :--- | :---: | :---: |
 | **D1: What is Zero Trust?** | 21 | 4 |
 | **D2: Controls, Layered Defense, Modern Threats** | 24 | 5 |
-| **D3: Frameworks and Five Pillars** | 37 | 3 |
+| **D3: Frameworks and Five Pillars** | 38 | 3 |
 | **D4: Reading and Assessing Environments** | 21 | 6 |
-| **Total** | **103** | **18** |
+| **Total** | **104** | **18** |

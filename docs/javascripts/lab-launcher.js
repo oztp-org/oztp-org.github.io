@@ -512,7 +512,7 @@
     { id: "az-win-01-mfa", title: "Control #1: MFA & Remote Access", pillar: "Identity", path: "az-win-01-mfa/", os: "Windows Core" },
     { id: "az-lin-02-inventory", title: "Control #2: Asset & Cryptographic Inventory", pillar: "Devices", path: "az-lin-02-inventory/", os: "Linux" },
     { id: "az-lin-03-leastpriv", title: "Control #3: Least Privilege & Admin Hygiene", pillar: "Identity", path: "az-lin-03-leastpriv/", os: "Linux" },
-    { id: "az-lin-04-encrypt", title: "Control #4: Data Encryption & Hybrid TLS 1.3", pillar: "Data", path: "az-lin-04-encrypt/", os: "Linux" },
+    { id: "az-lin-04-encrypt", title: "Control #4: Data Encryption & Hybrid PQ-TLS", pillar: "Data", path: "az-lin-04-encrypt/", os: "Linux" },
     { id: "az-lin-05-appcontrol", title: "Control #5: OS-Native AppArmor Lockdown", pillar: "Devices + Apps", path: "az-lin-05-appcontrol/", os: "Linux" },
     { id: "az-lin-06-patch", title: "Control #6: Automated Unattended Upgrades", pillar: "Devices", path: "az-lin-06-patch/", os: "Linux" },
     { id: "az-lin-07-access", title: "Control #7: Immediate Access Revocation", pillar: "Identity", path: "az-lin-07-access/", os: "Linux" },

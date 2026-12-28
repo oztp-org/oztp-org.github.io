@@ -57,7 +57,7 @@ NIST 800-207 defines Zero Trust through seven core tenets. Full implementation m
 Every asset — on-premises or cloud, managed or BYOD — is treated as a resource subject to ZT policy. Nothing is implicitly trusted because it is inside a network perimeter.
 
 **2. All communication is secured regardless of network location.**
-Every connection is authenticated and encrypted. There is no "trusted internal network." A device on the corporate LAN is treated identically to one connecting from a coffee shop.
+Every connection is authenticated and encrypted. There is no "trusted internal network." A device on the corporate LAN is treated identically to one connecting from a coffee shop. High-assurance implementations enforce hybrid post-quantum key exchange (`X25519MLKEM768`) across all transport to defeat Harvest-Now-Decrypt-Later (HNDL) cryptanalysis.
 
 **3. Access to resources is granted per-session.**
 No standing access. Each session is evaluated independently. A user authenticated this morning does not carry that trust into the afternoon without re-evaluation.
@@ -87,13 +87,13 @@ Identity is the primary control plane. Access decisions are risk-based and dynam
 Every device accessing organizational resources has a verified identity. Device health is assessed in real time and fed directly into access policy. Non-compliant devices receive reduced or zero access automatically. Hardware attestation (TPM, Secure Boot) is required for high-sensitivity access. Mobile and BYOD devices are enrolled in MDM with enforced baselines.
 
 **Networks and Environments — Optimal**
-The network is micro-segmented to the workload level. Lateral movement between segments requires explicit authorization. All traffic — internal and external — is encrypted and inspected. DNS, BGP, and routing infrastructure are hardened. Network access decisions are dynamic and tied to identity and device posture, not IP address or VLAN membership.
+The network is micro-segmented to the workload level. Lateral movement between segments requires explicit authorization. All traffic — internal and external — is encrypted with modern TLS and hybrid post-quantum key exchange, and inspected where appropriate. DNS, BGP, and routing infrastructure are hardened. Network access decisions are dynamic and tied to identity and device posture, not IP address or VLAN membership.
 
 **Applications and Workloads — Optimal**
 Every application enforces least-privilege access at the resource level, not just the application boundary. Authorization is continuous — a session can be downgraded or terminated mid-use based on risk signals. CI/CD pipelines include security gates (SAST, DAST, dependency scanning). Supply chain integrity is verified. Shadow IT is eliminated or enrolled.
 
 **Data — Optimal**
-All data is classified. Classification drives automated protection — encryption, DLP controls, access restrictions — without manual tagging per file. Data access is logged comprehensively and monitored for anomalies. Sensitive data is protected throughout its lifecycle: at rest, in transit, and in use. Data loss prevention controls are enforced at the endpoint, network, and application layers simultaneously.
+All data is classified. Classification drives automated protection — encryption, DLP controls, access restrictions — without manual tagging per file. Data access is logged comprehensively and monitored for anomalies. Sensitive data is protected throughout its lifecycle: at rest (AES-256 with hardware-bound keys), in transit (hybrid post-quantum TLS 1.3), and in use. Data loss prevention controls are enforced at the endpoint, network, and application layers simultaneously.
 
 ---
 
@@ -185,6 +185,10 @@ This distinction matters practically:
 
 An organization building toward Absolute Zero can treat ISO 27001 certification as the audit harness that validates and documents everything else.
 
+### Tactical Scoping: Iterative Protect-Surface Mapping (ETSI TS 104 102)
+
+While NIST SP 800-207, CISA ZTMM v2, CIS Controls v8, and ISO/IEC 27001 are OZTP's four foundational anchors, organizations often need an operational method to delineate micro-perimeters. OZTP incorporates the 5-step Kipling Method formalized in **ETSI TS 104 102** (Who, What, When, Where, Why, How) as a non-blocking tactical scoping technique. It allows engineering teams to identify critical Protect Surfaces (Data, Applications, Assets, and Services — DAAS) and trace transaction flows, mapping directly into NIST Tenet 1 and CISA Networks and Applications pillars without inflating governance overhead.
+
 ### Where Progress Compounds
 
 Five relationships where advancing in one framework directly accelerates another:
@@ -211,6 +215,12 @@ Every CISA pillar at Optimal requires real-time visibility and automated respons
 Absolute Zero is a pursuit, not a finish line. The recognition program is designed around that reality. Rather than a single designation that few organizations can ever reach, it defines three tiers — each one a meaningful milestone on the journey toward the ideal.
 
 Recognition is **evidence-based, not self-declared**. Each tier requires documented proof that controls are working, not just policies that say they should be.
+
+!!! note "Organizational Recognition vs. Individual Academy Spine"
+    To eliminate taxonomy collisions, OZTP strictly separates **organizational maturity recognition** from the **individual certification spine** taught in the [Absolute Zero Academy](absolute-zero-academy.md):
+    
+    * **Organizational Recognition (this program):** Evaluates enterprise maturity across three milestones (Foundations, Advanced, Designation) based on operational evidence, framework benchmarks (CISA ZTMM stages, CIS IG1–IG3), and independent audits.
+    * **Individual Certification Spine (AZ Academy):** A decoupled, 3-tier engineering curriculum (Tier 1 Foundations / EZ Start, Tier 2 Practitioner + SOC 2 Bridge, Tier 3 Architect with NRZT and Pipeline sibling tracks) that trains practitioners to implement, automate, and assess these controls.
 
 ---
 

@@ -11,6 +11,9 @@ description: Ten high-impact, achievable Zero Trust controls — ranked by phase
 
 This list cuts through that. Ten controls, reorganized into a maturity-based progression: **Foundational Hygiene, System Hardening, and Zero Trust Architecture.**
 
+!!! note "EZ Start On-Ramp & Hands-On Engineering"
+    These ten controls serve as the technical catalog underpinning the **[EZ Start Framework](ez-start.md)**, which organizes foundational deployment into a lightweight 3-phase &times; up to 4-step sequence (anchoring Tier 1 Foundations of the [Absolute Zero Academy](absolute-zero-academy.md)).
+
 !!! note "How OZTP helps"
     Each entry notes our role honestly: where the [Control Platform](https://oztp.org/products/control-platform/) or [Agent Zeta](https://oztp.org/products/agent-zeta/) help directly, where we advise, and where we point the way to other solutions.
 
@@ -36,8 +39,8 @@ This list cuts through that. Ten controls, reorganized into a maturity-based pro
 
 ### #4 — Encrypt What Matters, Everywhere It Lives
 *Data · High impact · Many free options*
-*What it stops:* Data exfiltration even when attackers gain access to storage or intercept network traffic.
-*Where to start:* Enable [BitLocker](https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/) on Windows endpoints and ensure all web-facing services use HTTPS.
+*What it stops:* Data exfiltration even when attackers gain access to storage or intercept network traffic, including future "Harvest Now, Decrypt Later" (HNDL) attacks.
+*Where to start:* Enforce hardware-backed full disk encryption (BitLocker with TPM PIN on Windows, LUKS2 with Argon2id on Linux). For data in transit, mandate TLS 1.3 with hybrid post-quantum key exchange (`X25519MLKEM768`) across internal and external APIs to ensure quantum resistance.
 *Hands-On Lab:* [Launch Lab 04: LUKS2 Encryption &amp; Hybrid PQ-TLS (Linux) &rarr;](labs/az-lin-04-encrypt.md)
 
 ---
@@ -93,7 +96,7 @@ This list cuts through that. Ten controls, reorganized into a maturity-based pro
 | 1 | Multi-Factor Authentication | 1 | Identity | 6 | [az-lin-01-mfa](labs/az-lin-01-mfa.md) · [az-win-01-mfa](labs/az-win-01-mfa.md) |
 | 2 | Device Inventory & Health | 1 | Devices | 1 | [az-lin-02-inventory](labs/az-lin-02-inventory.md) |
 | 3 | Admin Account Separation | 1 | Identity | 5 | [az-lin-03-leastpriv](labs/az-lin-03-leastpriv.md) |
-| 4 | Encryption at Rest & in Transit | 1 | Data | 3 | [az-lin-04-encrypt](labs/az-lin-04-encrypt.md) |
+| 4 | Post-Quantum Encryption at Rest & in Transit | 1 | Data | 3 | [az-lin-04-encrypt](labs/az-lin-04-encrypt.md) |
 | 5 | Application Control | 2 | Devices + Applications | 2 | [az-lin-05-appcontrol](labs/az-lin-05-appcontrol.md) |
 | 6 | Least Privilege Access | 2 | Identity + Applications | 5, 6 | [az-lin-06-patch](labs/az-lin-06-patch.md) |
 | 7 | Logging & Continuous Monitoring | 2 | Visibility & Analytics | 8, 13 | [az-lin-07-access](labs/az-lin-07-access.md) |

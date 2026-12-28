@@ -58,33 +58,40 @@ In traditional networks, a local root exploit allows adversaries to bypass downs
 
 ## The Operational On-Ramp: Grounded in EZ Start & Top 10
 
-Zero Trust fails when it feels like an all-or-nothing academic exercise. NRZT does not require replacing existing infrastructure on day one; it is operationalized through the **[EZ Start Framework](/ez-start/)** across the **[OZTP Top 10 Zero Trust Controls](/top10/)**:
+Zero Trust fails when it feels like an all-or-nothing academic exercise. NRZT does not require replacing existing infrastructure on day one; it is operationalized through the **[EZ Start Framework](ez-start.md)** (3 phases &times; up to 4 steps) across the **[OZTP Top 10 Zero Trust Controls](top10.md)**, before culminating as a **Tier 3 (Architect)** specialization track in the [Absolute Zero Academy](absolute-zero-academy.md):
 
 ```
 +------------------------------------------------------------------------+
 |                      NRZT MATURITY ON-RAMP                             |
 +------------------------------------------------------------------------+
-| Phase 1: Foundational Hygiene                                          |
-|   * Control #1: Phishing-resistant MFA on all privilege transitions    |
-|   * Control #2: Continuous device inventory and cryptographic health   |
-|   * Control #3: Strict admin account separation & tiering              |
-|   * Control #4: Hardware-backed encryption at rest & in transit        |
+| Phase 1: Identity & Device Gate (EZ Start Foundations)                 |
+|   * Phishing-resistant MFA on all privilege transitions (FIDO2)       |
+|   * Continuous device inventory and cryptographic health (TPM)         |
+|   * Strict admin account separation & tiering                          |
+|   * Hardware-backed disk encryption & hybrid post-quantum TLS 1.3      |
 +------------------------------------------------------------------------+
-| Phase 2: System Hardening                                              |
-|   * Control #5: App Control for Business / WDAC (root cannot run unsigned)|
-|   * Control #6: Least Privilege & Zero Standing Privilege (ZSP)        |
-|   * Control #7: Centralized, tamper-resistant append-only logging      |
+| Phase 2: Access & Blast Radius (EZ Start Foundations)                  |
+|   * App Control / WDAC (root cannot execute unsigned code)             |
+|   * Least privilege & unprivileged user baseline (non-root daemons)    |
+|   * Identity-aware application proxies replacing flat VPNs (ZTNA)      |
+|   * Host firewall default-deny micro-boundaries                        |
 +------------------------------------------------------------------------+
-| Phase 3: Zero Trust Architecture                                       |
-|   * Control #8: Workload micro-segmentation (contain host compromise)  |
-|   * Control #9: Identity-based per-session micro-perimeters (ZTNA)     |
-|   * Control #10: Non-human identity security & rootless automation     |
+| Phase 3: Visibility & Recovery (EZ Start Foundations)                  |
+|   * Centralized, tamper-resistant append-only logging (auditd)         |
+|   * Real-time alerting on privilege drift & anomaly detection          |
+|   * Immutable backups (WORM) & regular recovery drills                 |
++------------------------------------------------------------------------+
+| Tier 3 Architect Track: Full NRZT & Privilege Austerity               |
+|   * Zero Standing Privilege (ZSP) via ephemeral JIT brokers            |
+|   * Hypervisor-enforced code integrity & kernel tamper resistance      |
+|   * Continuous kernel privilege drift telemetry with PrivMon           |
 +------------------------------------------------------------------------+
 ```
 
-1. **Foundational Hygiene (Days 1–14):** Strip day-to-day accounts of admin privileges. Eliminate shared root credentials. Mandate hardware passkeys (FIDO2) for all elevation requests and enforce TPM-bound full-disk encryption (BitLocker / LUKS).
-2. **System Hardening (Weeks 3–8):** Deploy WDAC / AppArmor in audit mode, then enforce code signing. Convert container workloads to rootless runners (`runAsNonRoot: true`). Stream audit logs to a remote, write-only SIEM.
-3. **Zero Trust Architecture (Months 3–6):** Decouple access from flat subnets using identity-aware proxies (ZTNA). Replace long-lived API keys with OpenID Connect (OIDC) workload identity federation.
+1. **Phase 1: Identity & Device Gate:** Strip day-to-day accounts of admin privileges. Eliminate shared root credentials. Mandate hardware passkeys (FIDO2) for all elevation requests, enforce TPM-bound full-disk encryption (BitLocker / LUKS), and enforce hybrid post-quantum TLS 1.3 (`X25519MLKEM768`) against Harvest-Now-Decrypt-Later threats.
+2. **Phase 2: Access & Blast Radius:** Deploy WDAC / AppArmor in audit mode, then enforce code signing. Convert workloads to rootless runners (`runAsNonRoot: true`). Enforce host firewalls and identity-aware proxies (ZTNA) using iterative protect-surface scoping.
+3. **Phase 3: Visibility & Recovery:** Stream audit logs asynchronously to an immutable remote SIEM where local root cannot tamper with records. Maintain tamper-proof WORM backups and execute routine restore drills.
+4. **Tier 3 Architect Graduation:** Advance to complete privilege austerity: Zero Standing Privilege (ZSP) with ephemeral JIT approval workflows, kernel-enforced code integrity, and real-time privilege drift detection with the OZTP Privilege Monitor.
 
 ---
 
@@ -98,7 +105,7 @@ No Root Zero Trust provides the explicit technical criteria to advance an organi
 | **2. Devices** | MDM enrolled; antivirus installed, but local administrators can disable security agents. | **Hardware-Attested Posture:** Kernel-level tamper protection and hypervisor-enforced code integrity; local superusers cannot disable endpoint sensors or forge health reports. |
 | **3. Networks** | VPN replaced with basic ZTNA, but flat lateral connectivity remains between internal microservices. | **Workload Micro-segmentation:** Explicit default-deny mTLS communication policies; node root compromise cannot sniff or traverse east-west traffic. |
 | **4. Applications & Workloads** | Containers deployed, but run as root with standing cloud IAM instance profiles. | **Rootless & Immutable Workloads:** Containers execute as non-root (`USER nonroot`); unprivileged namespaces; read-only root filesystems; cryptographic build signing (SLSA/cosign). |
-| **5. Data** | Data encrypted at rest using platform-managed keys; database admins have plaintext access. | **Cryptographic Data Isolation:** Client-side/envelope encryption; column-level access controls; database administrators and infrastructure superusers cannot read unmasked payloads without dedicated cryptographic key release. |
+| **5. Data** | Data encrypted at rest using platform-managed keys; database admins have plaintext access. | **Cryptographic Data Isolation:** Client-side/envelope encryption; column-level access controls; database administrators and infrastructure superusers cannot read unmasked payloads without dedicated cryptographic key release; transport protected with hybrid post-quantum TLS (`X25519MLKEM768`). |
 
 ---
 
@@ -130,10 +137,10 @@ NRZT eliminates out-of-band administrative trust:
     Moving beyond doctrine requires kernel-level enforcement. Learn how the OZTP Device Agent leverages Windows Defender Application Control (WDAC / App Control for Business) and Linux AppArmor to ensure unvetted or unsigned binaries cannot execute—even when invoked by an administrative account.
   </p>
   <div class="oztp-next-step__actions">
-    <a href="/products/device-agent/" class="oztp-btn oztp-btn--primary">
+    <a href="products/device-agent.md" class="oztp-btn oztp-btn--primary">
       Explore Device Agent &amp; OS Controls &rarr;
     </a>
-    <a href="/products/control-platform/" class="oztp-btn oztp-btn--secondary">
+    <a href="products/control-platform.md" class="oztp-btn oztp-btn--secondary">
       Control Platform Architecture &rarr;
     </a>
   </div>
@@ -143,8 +150,8 @@ NRZT eliminates out-of-band administrative trust:
 
 *Explore practical implementation tools and reference frameworks:*
 
-- [EZ Start Zero Trust Framework →](/ez-start/){ .md-button .md-button--primary }
-- [OZTP Top 10 Zero Trust Controls →](/top10/){ .md-button }
+- [EZ Start Zero Trust Framework →](ez-start.md){ .md-button .md-button--primary }
+- [OZTP Top 10 Zero Trust Controls →](top10.md){ .md-button }
 - [Read the Foundation Blog Post →](/blog/2026/05/20/no-root-zero-trust/){ .md-button }
-- [Understanding Absolute Zero →](/absolute-zero/){ .md-button }
-- [OZTP Control Platform →](/products/control-platform/){ .md-button }
+- [Understanding Absolute Zero →](absolute-zero.md){ .md-button }
+- [OZTP Control Platform →](products/control-platform.md){ .md-button }
