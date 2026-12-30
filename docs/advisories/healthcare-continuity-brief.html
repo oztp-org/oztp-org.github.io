@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OZTP Brief — Healthcare Clinical Continuity &amp; Zero Trust Guidance — December 2026</title>
+  <style>
+    /* ── Reset & Base ─────────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 9.5pt;
+      color: #1e293b;
+      background: #f1f5f9;
+      line-height: 1.45;
+    }
+
+    /* ── Page wrapper ─────────────────────────────────────────────────────── */
+    .page {
+      width: 8.5in;
+      min-height: 11in;
+      margin: 0.35in auto;
+      background: #ffffff;
+      box-shadow: 0 4px 32px rgba(15, 23, 42, 0.12);
+      display: flex;
+      flex-direction: column;
+      page-break-after: always;
+      overflow: hidden;
+    }
+
+    /* ── Header bar ───────────────────────────────────────────────────────── */
+    .page-header {
+      background: #0f766e;
+      color: #ffffff;
+      padding: 14px 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .page-header .brand {
+      font-size: 10pt;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      opacity: 0.95;
+    }
+
+    .page-header .doc-label {
+      font-size: 8pt;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+
+    /* ── Page body ────────────────────────────────────────────────────────── */
+    .page-body {
+      flex: 1;
+      padding: 24px 36px 20px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── Title block ──────────────────────────────────────────────────────── */
+    .title-block {
+      border-bottom: 2.5px solid #0f766e;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+
+    .badges {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-size: 7pt;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 9999px;
+    }
+
+    .badge-teal {
+      background: rgba(15, 118, 110, 0.12);
+      color: #0f766e;
+      border: 1px solid rgba(15, 118, 110, 0.3);
+    }
+
+    .badge-red {
+      background: rgba(220, 38, 38, 0.1);
+      color: #b91c1c;
+      border: 1px solid rgba(220, 38, 38, 0.3);
+    }
+
+    .badge-indigo {
+      background: rgba(63, 81, 181, 0.1);
+      color: #3f51b5;
+      border: 1px solid rgba(63, 81, 181, 0.3);
+    }
+
+    .doc-title {
+      font-size: 19pt;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #0f172a;
+      line-height: 1.15;
+      margin-bottom: 4px;
+    }
+
+    .doc-subtitle {
+      font-size: 9.5pt;
+      color: #475569;
+      line-height: 1.35;
+    }
+
+    /* ── Context Box ──────────────────────────────────────────────────────── */
+    .context-box {
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-left: 4px solid #0f766e;
+      border-radius: 0 4px 4px 0;
+      padding: 8px 12px;
+      margin-bottom: 14px;
+      font-size: 8pt;
+      color: #134e4a;
+      line-height: 1.4;
+    }
+
+    .context-box strong {
+      color: #042f2e;
+    }
+
+    /* ── Two-column layout ────────────────────────────────────────────────── */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1.08fr;
+      gap: 18px;
+      margin-bottom: 14px;
+    }
+
+    /* ── Section headings ─────────────────────────────────────────────────── */
+    .section-heading {
+      font-size: 7pt;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #0f766e;
+      margin-bottom: 8px;
+      padding-bottom: 3px;
+      border-bottom: 1.5px solid #ccfbf1;
+    }
+
+    /* ── At a Glance grid ─────────────────────────────────────────────────── */
+    .glance-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+
+    .glance-item {
+      padding: 5px 0;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .glance-item:last-child {
+      border-bottom: none;
+    }
+
+    .glance-label {
+      font-size: 6.8pt;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #64748b;
+      margin-bottom: 1px;
+    }
+
+    .glance-value {
+      font-size: 8.2pt;
+      font-weight: 600;
+      color: #0f172a;
+      line-height: 1.25;
+    }
+
+    .glance-value.red { color: #b91c1c; }
+    .glance-value.teal { color: #0f766e; }
+
+    /* ── Actions list ─────────────────────────────────────────────────────── */
+    .actions-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .action-item {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      padding: 6px 10px;
+      background: #f8fafc;
+      border-left: 3px solid #0f766e;
+      border-radius: 0 4px 4px 0;
+    }
+
+    .action-num {
+      font-size: 10pt;
+      font-weight: 800;
+      color: #0f766e;
+      line-height: 1;
+      min-width: 14px;
+      margin-top: 1px;
+    }
+
+    .action-text strong {
+      display: block;
+      font-size: 8pt;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 1px;
+    }
+
+    .action-text span {
+      font-size: 7.4pt;
+      color: #475569;
+      line-height: 1.3;
+      display: block;
+    }
+
+    /* ── Posture Tiers Overview Grid ──────────────────────────────────────── */
+    .tier-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tier-card {
+      padding: 7px 9px;
+      border-radius: 6px;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+    }
+
+    .tier-card--t0 { border-top: 3px solid #94a3b8; background: #f8fafc; }
+    .tier-card--t1 { border-top: 3px solid #3b82f6; background: #eff6ff; }
+    .tier-card--t2 { border-top: 3px solid #0f766e; background: #f0fdfa; }
+    .tier-card--t3 { border-top: 3px solid #15803d; background: #f0fdf4; }
+
+    .tier-card-tag {
+      font-size: 6.5pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 3px;
+    }
+
+    .tier-card--t0 .tier-card-tag { color: #64748b; }
+    .tier-card--t1 .tier-card-tag { color: #1d4ed8; }
+    .tier-card--t2 .tier-card-tag { color: #0f766e; }
+    .tier-card--t3 .tier-card-tag { color: #15803d; }
+
+    .tier-card-title {
+      font-size: 7.8pt;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 3px;
+      line-height: 1.2;
+    }
+
+    .tier-card-body {
+      font-size: 6.8pt;
+      color: #475569;
+      line-height: 1.3;
+    }
+
+    /* ── Leave-Behind Summary Box ─────────────────────────────────────────── */
+    .leave-behind-box {
+      background: #f8fafc;
+      border: 1.5px solid #0f766e;
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin-top: auto;
+    }
+
+    .leave-behind-header {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 8pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #0f766e;
+      margin-bottom: 6px;
+    }
+
+    .leave-behind-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .leave-behind-item h4 {
+      font-size: 7.6pt;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 2px;
+    }
+
+    .leave-behind-item p {
+      font-size: 6.8pt;
+      color: #475569;
+      line-height: 1.35;
+    }
+
+    /* ── Page footer ──────────────────────────────────────────────────────── */
+    .page-footer {
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+      padding: 8px 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 7pt;
+      color: #64748b;
+    }
+
+    /* ── PAGE 2 STYLES ────────────────────────────────────────────────────── */
+    .controls-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 12px;
+      font-size: 7.2pt;
+    }
+
+    .controls-table thead tr {
+      background: #0f766e;
+      color: #ffffff;
+    }
+
+    .controls-table thead th {
+      padding: 5px 8px;
+      text-align: left;
+      font-size: 6.8pt;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .controls-table tbody tr:nth-child(even) { background: #f8fafc; }
+
+    .controls-table tbody td {
+      padding: 5px 8px;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: top;
+      line-height: 1.35;
+    }
+
+    .controls-table tbody td:first-child {
+      font-weight: 700;
+      color: #0f766e;
+      white-space: nowrap;
+      width: 18%;
+    }
+
+    .controls-table tbody td:nth-child(2) {
+      font-weight: 600;
+      color: #0f172a;
+      width: 25%;
+    }
+
+    /* Checklists two-col */
+    .checklists-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .checklist-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 8px 12px;
+    }
+
+    .checklist-title {
+      font-size: 7.5pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #0f766e;
+      margin-bottom: 6px;
+      padding-bottom: 3px;
+      border-bottom: 1px solid #ccfbf1;
+    }
+
+    .checklist-items {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .checklist-items li {
+      font-size: 6.8pt;
+      line-height: 1.3;
+      color: #334155;
+      padding-left: 14px;
+      position: relative;
+    }
+
+    .checklist-items li::before {
+      content: "☐";
+      position: absolute;
+      left: 0;
+      top: -1px;
+      color: #0f766e;
+      font-size: 7.5pt;
+    }
+
+    /* Continuity callout */
+    .continuity-banner {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-left: 4px solid #2563eb;
+      border-radius: 0 4px 4px 0;
+      padding: 7px 10px;
+      margin-bottom: 12px;
+      font-size: 7.2pt;
+      line-height: 1.35;
+      color: #1e3a8a;
+    }
+
+    .continuity-banner strong { color: #172554; }
+
+    /* CTA box */
+    .cta-box {
+      background: #0f766e;
+      color: #ffffff;
+      border-radius: 6px;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: auto;
+    }
+
+    .cta-box .cta-text h3 {
+      font-size: 11pt;
+      font-weight: 800;
+      margin-bottom: 3px;
+      line-height: 1.2;
+    }
+
+    .cta-box .cta-text p {
+      font-size: 7.5pt;
+      opacity: 0.9;
+      line-height: 1.35;
+      max-width: 440px;
+    }
+
+    .cta-box .cta-btn {
+      background: #ffffff;
+      color: #0f766e;
+      border-radius: 4px;
+      padding: 8px 14px;
+      font-size: 8.5pt;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+
+    .cta-box .cta-btn small {
+      display: block;
+      font-size: 6.5pt;
+      font-weight: 600;
+      color: #0f766e;
+      opacity: 0.8;
+      margin-top: 1px;
+    }
+
+    /* ── Print styles ─────────────────────────────────────────────────────── */
+    @media print {
+      body { background: #ffffff; font-size: 9pt; }
+      .page { width: 100%; margin: 0; box-shadow: none; min-height: 0; page-break-after: always; }
+      .cta-box { background: #0f766e !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+
+    @page {
+      size: letter portrait;
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════════════════════
+     PAGE 1 — EXECUTIVE BRIEF, 24-HOUR ACTIONS & POSTURE TIERS
+════════════════════════════════════════════════════════════════════════════ -->
+<div class="page">
+
+  <div class="page-header">
+    <div class="brand">Open Zero Trust Project &nbsp;·&nbsp; OZTP Brief</div>
+    <div class="doc-label">December 2026 &nbsp;·&nbsp; oztp.org</div>
+  </div>
+
+  <div class="page-body">
+
+    <!-- Title Block -->
+    <div class="title-block">
+      <div class="badges">
+        <span class="badge badge-teal">Sector Guidance · December 2026</span>
+        <span class="badge badge-red">Patient Safety Priority</span>
+        <span class="badge badge-indigo">Hospitals &amp; Clinical Networks</span>
+      </div>
+      <div class="doc-title">Healthcare Clinical Continuity: Zero Trust Resilience Guidance</div>
+      <div class="doc-subtitle">Sector-level resilience guidance for hospitals, clinics, dental practices, and care networks facing 14–24 day silent attacker dwell times, clearinghouse risks, and sudden digital downtime.</div>
+    </div>
+
+    <!-- Context Notice -->
+    <div class="context-box">
+      <strong>Patient Safety in the Crosshairs:</strong> Cybersecurity in healthcare is not an IT cost center—it is a foundational clinical safety discipline. When hospital networks go dark, ambulances divert, surgeries cancel, and care teams transition to manual paper charts. Attackers leverage 14–24 days of quiet persistence to locate online backups and EHR servers before detonating extortion attacks. Zero Trust architecture closes the door to silent dwell times and contains blast radius.
+    </div>
+
+    <!-- Two Column: At a Glance + 24-Hour Immediate Actions -->
+    <div class="two-col">
+
+      <!-- Column 1: At a Glance -->
+      <div>
+        <div class="section-heading">At a Glance · Sector Threat Profile</div>
+        <div class="glance-grid">
+          <div class="glance-item">
+            <div class="glance-label">Target Organizations</div>
+            <div class="glance-value">Hospitals, Health Systems, Ambulatory Clinics, Dental Practices</div>
+          </div>
+          <div class="glance-item">
+            <div class="glance-label">Primary Threat Vector</div>
+            <div class="glance-value red">Stolen VPN/vendor credentials → LSASS scraping → AD pivot</div>
+          </div>
+          <div class="glance-item">
+            <div class="glance-label">Median Attacker Dwell Time</div>
+            <div class="glance-value">14 to 24 Days (silent reconnaissance before disruption)</div>
+          </div>
+          <div class="glance-item">
+            <div class="glance-label">Single Points of Failure</div>
+            <div class="glance-value">Upstream claims clearinghouses, flat IoMT networks, AD trusts</div>
+          </div>
+          <div class="glance-item">
+            <div class="glance-label">Core Zero Trust Remedy</div>
+            <div class="glance-value teal">FIDO2 passkeys + IoMT microsegmentation + WORM backups</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Column 2: 24-Hour Actions -->
+      <div>
+        <div class="section-heading">🔴 Immediate Actions · First 24 Hours</div>
+        <ul class="actions-list">
+          <li class="action-item">
+            <div class="action-num">1</div>
+            <div class="action-text">
+              <strong>Phishing-Resistant MFA on All Gateways</strong>
+              <span>Mandate FIDO2/WebAuthn tokens on EHR, VPN, webmail, and remote access. Eliminate SMS/voice MFA.</span>
+            </div>
+          </li>
+          <li class="action-item">
+            <div class="action-num">2</div>
+            <div class="action-text">
+              <strong>Audit Third-Party &amp; Clearinghouse Scopes</strong>
+              <span>Review external API consent grants and BAA connections. Revoke unneeded bulk-export directory scopes.</span>
+            </div>
+          </li>
+          <li class="action-item">
+            <div class="action-num">3</div>
+            <div class="action-text">
+              <strong>Isolate Management Planes from Public Web</strong>
+              <span>Sever direct internet/clinical access to ESXi, vCenter, RDP, and IPMI ports; require jump hosts.</span>
+            </div>
+          </li>
+          <li class="action-item">
+            <div class="action-num">4</div>
+            <div class="action-text">
+              <strong>Verify Paper Downtime Binders &amp; Call Trees</strong>
+              <span>Ensure physical MAR packets, carbon requisition slips, and out-of-band rosters are stocked and accessible.</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Posture Tiers Overview -->
+    <div class="section-heading">Standardized Posture Tier Mapping (Tiers 0–3)</div>
+    <div class="tier-grid">
+      <div class="tier-card tier-card--t0">
+        <div class="tier-card-tag">Tier 0: Legacy</div>
+        <div class="tier-card-title">Perimeter Trust</div>
+        <div class="tier-card-body">Flat VLANs; clinical kiosks share subnets with IoMT; passwords + SMS MFA; domain-joined online backups.</div>
+      </div>
+      <div class="tier-card tier-card--t1">
+        <div class="tier-card-tag">Tier 1: Foundations</div>
+        <div class="tier-card-title">Identity Gated</div>
+        <div class="tier-card-body">FIDO2 keys on EHR &amp; remote access; complete IoMT/IT hardware inventory; BitLocker hardware encryption on all laptops.</div>
+      </div>
+      <div class="tier-card tier-card--t2">
+        <div class="tier-card-tag">Tier 2: Enforced</div>
+        <div class="tier-card-title">Microsegmented</div>
+        <div class="tier-card-body">IoMT VLAN isolation; zero standing admin (JIT access); hardened read-only downtime workstations caching patient MARs.</div>
+      </div>
+      <div class="tier-card tier-card--t3">
+        <div class="tier-card-tag">Tier 3: Continuous</div>
+        <div class="tier-card-title">Automated Resilience</div>
+        <div class="tier-card-body">Air-gapped WORM immutable backups; live quarterly restore drills; real-time LSASS/Kerberos telemetry and auto-isolation.</div>
+      </div>
+    </div>
+
+    <!-- Leave-Behind Summary Box -->
+    <div class="leave-behind-box">
+      <div class="leave-behind-header">
+        <span>⚡ Executive Leave-Behind Summary · The Three Non-Negotiable Resiliency Mandates</span>
+      </div>
+      <div class="leave-behind-grid">
+        <div class="leave-behind-item">
+          <h4>1. Immutable Backups + Restore Drills</h4>
+          <p>Online backups sharing AD credentials will be wiped. Maintain WORM object-locked repositories and validate recovery with bare-metal restore drills.</p>
+        </div>
+        <div class="leave-behind-item">
+          <h4>2. Paper &amp; Out-of-Band Downtime</h4>
+          <p>Paper charting is the ultimate clinical safety net. Stock physical MAR kits, practice downtime order drills, and maintain satellite/cellular rosters.</p>
+        </div>
+        <div class="leave-behind-item">
+          <h4>3. Clearinghouse Fallback Redundancy</h4>
+          <p>Single clearinghouse dependencies create cash-flow starvation. Establish secondary EDI clearinghouse routing and manual pre-authorization paths.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="page-footer">
+    <div>Open Zero Trust Project &nbsp;·&nbsp; Guidance Advisory: Healthcare Clinical Continuity</div>
+    <div>Page 1 of 2 &nbsp;·&nbsp; oztp.org</div>
+  </div>
+
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════════════════════
+     PAGE 2 — FRAMEWORKS, TWO-TRACK CHECKLISTS & ACTION PLAN
+════════════════════════════════════════════════════════════════════════════ -->
+<div class="page">
+
+  <div class="page-header">
+    <div class="brand">Open Zero Trust Project &nbsp;·&nbsp; OZTP Brief</div>
+    <div class="doc-label">December 2026 &nbsp;·&nbsp; oztp.org</div>
+  </div>
+
+  <div class="page-body">
+
+    <!-- Framework Mapping Table -->
+    <div class="section-heading">Zero Trust Controls &amp; Framework Alignment</div>
+    <table class="controls-table">
+      <thead>
+        <tr>
+          <th>Framework</th>
+          <th>Core Alignment</th>
+          <th>Healthcare Implementation Focus</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>NIST SP 800-207</td>
+          <td>Tenets 1, 2, 3, 6 (Access &amp; Attestation)</td>
+          <td>Continuous device health checks; per-session authorization on EHR and PACS archives; eliminate network location trust.</td>
+        </tr>
+        <tr>
+          <td>CISA ZTMM v2</td>
+          <td>Identity, Devices, Networks, Workloads, Data</td>
+          <td>Transition clinical environments from Traditional (perimeter) to Advanced (segmented IoMT, automated posture checks).</td>
+        </tr>
+        <tr>
+          <td>CIS Controls v8</td>
+          <td>Controls 1, 3, 5, 6, 10, 11 (Hygiene &amp; Recovery)</td>
+          <td>Passive medical asset inventory; automated patching on clinical OS; multi-party approval on immutable backup deletion.</td>
+        </tr>
+        <tr>
+          <td>HIPAA Security Rule &amp; OCR Notice</td>
+          <td>45 CFR §164.308 (Admin) &amp; §164.312 (Technical)</td>
+          <td>Directly operationalizes unique user IDs, audit controls, and encryption. <em>Compliance note: ZT reinforces posture but is not formal audit certification.</em></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Two-Track Checklists -->
+    <div class="section-heading">Two-Track Healthcare Practitioner Checklists</div>
+    <div class="checklists-grid">
+
+      <!-- Small Clinics & Dental -->
+      <div class="checklist-card">
+        <div class="checklist-title">Track A: Small Clinics &amp; Dental Practices</div>
+        <ul class="checklist-items">
+          <li><strong>Hardware Keys on Cloud EHR:</strong> Deploy FIDO2 security keys (e.g., YubiKey) for Dentrix, AthenaHealth, Kareo, and Microsoft 365.</li>
+          <li><strong>No Shared Floor Logins:</strong> Eliminate generic "frontdesk" accounts; use individual logins or RFID badge taps.</li>
+          <li><strong>Separate Patient Wi-Fi:</strong> Isolate guest Wi-Fi on a separate VLAN with client isolation enabled on the access point.</li>
+          <li><strong>Immutable Cloud Backups:</strong> Enable 30-day WORM object-lock on cloud repository; test one file restoration weekly.</li>
+          <li><strong>Audit Outsourced MSP Access:</strong> Disallow perpetual unattended remote software; require MFA for remote support sessions.</li>
+          <li><strong>Emergency Intake Binders:</strong> Keep updated paper history packets, scheduling printouts, and cash/paper billing kits on site.</li>
+        </ul>
+      </div>
+
+      <!-- Hospitals & Multi-Site Systems -->
+      <div class="checklist-card">
+        <div class="checklist-title">Track B: Hospitals &amp; Multi-Site Health Systems</div>
+        <ul class="checklist-items">
+          <li><strong>Deploy Dedicated PAWs:</strong> Restrict Domain, Epic/Cerner, and PACS administration to hardened, non-internet-connected workstations.</li>
+          <li><strong>Microsegment IoMT VLANs:</strong> Isolate infusion pumps, physiological monitors, and imaging modalities; deny direct outbound internet.</li>
+          <li><strong>Read-Only Downtime Terminals:</strong> Station hardened PCs in nursing units caching local 15-minute eMAR snapshots with WDAC lock.</li>
+          <li><strong>Out-of-Band Comms Fabric:</strong> Deploy satellite and cellular routers with external tenant identities for leadership incident coordination.</li>
+          <li><strong>Air-Gapped WORM Backups:</strong> Store EHR database dumps in immutable storage requiring multi-party quorum authorization for deletion.</li>
+          <li><strong>Bi-Annual Clinical Drills:</strong> Practice live 4-hour disconnect drills: manual order entry, paper MAR verification, courier runners.</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Clinical Continuity & Downtime Survival -->
+    <div class="continuity-banner">
+      <strong>Engineering Downtime Survival:</strong>
+      True healthcare resilience ensures patient safety even during a total datacenter severance. <strong>(1) Decouple life-safety telemetry:</strong> ICU vitals alarms and nurse call buttons must run on hardwired analog/isolated buses with zero IP dependency on the enterprise core switch. <strong>(2) Secondary clearinghouse failover:</strong> Pre-configure an alternate EDI routing agreement and printed CMS-1500 contingency workflows to ensure liquidity during third-party clearinghouse disruptions.
+    </div>
+
+    <!-- Actionable CTA Box -->
+    <div class="cta-box">
+      <div class="cta-text">
+        <h3>Explore the Interactive Simulation &amp; Implementation Guide</h3>
+        <p>Walk step-by-step through an active healthcare intrusion prototype, compare attack progression against OZTP Posture Tiers, or read the full technical advisory.</p>
+      </div>
+      <a class="cta-btn" href="https://oztp.org/advisories/healthcare-continuity-guidance/">
+        View Full Advisory →
+        <small>oztp.org/advisories/healthcare-continuity-guidance/</small>
+      </a>
+    </div>
+
+  </div>
+
+  <div class="page-footer">
+    <div>Open Zero Trust Project &nbsp;·&nbsp; Guidance Advisory: Healthcare Clinical Continuity</div>
+    <div>Page 2 of 2 &nbsp;·&nbsp; Free under CC BY 4.0 &nbsp;·&nbsp; oztp.org</div>
+  </div>
+
+</div>
+
+</body>
+</html>

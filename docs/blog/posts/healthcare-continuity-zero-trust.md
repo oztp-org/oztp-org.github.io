@@ -150,9 +150,15 @@ To visualize how these defensive layers operate during an active intrusion, expl
 <div class="c2a-card" style="margin: 1.5rem 0; padding: 1.25rem 1.5rem; background: var(--md-code-bg-color, #f8fafc); border: 1px solid var(--oztp-card-border, #e2e8f0); border-radius: 8px;">
   <h3 style="margin-top:0;">⚡ Interactive Step-Through: Example Healthcare Ransomware &amp; Clinical Continuity</h3>
   <p>Walk step-by-step through an example healthcare intrusion across five critical phases: Initial Access, Lateral Identity Pivot, EHR Encryption &amp; Downtime, Out-of-Band Emergency Communications, and Post-Incident Posture Hardening. Compare the observed threat trajectory against standardized OZTP Posture Tiers.</p>
-  <div style="margin-top: 1rem;">
+  <div style="margin-top: 1rem; display: flex; gap: 0.75rem; flex-wrap: wrap;">
     <a href="/step-throughs/healthcare-continuity/" class="md-button md-button--primary" target="_blank" rel="noopener">
       Open Interactive Healthcare Step-Through ↗
+    </a>
+    <a href="../../advisories/healthcare-continuity-guidance.md" class="md-button">
+      Read Guidance Advisory →
+    </a>
+    <a href="../../advisories/healthcare-continuity-brief.html" class="md-button" target="_blank" rel="noopener">
+      Printable 2-Page Brief 📄
     </a>
   </div>
 </div>
@@ -166,4 +172,4 @@ To visualize how these defensive layers operate during an active intrusion, expl
 * **CISA Cross-Sector Cybersecurity Performance Goals (CPGs):** [Healthcare and Public Health Sector Cybersecurity Goals](https://www.cisa.gov/cpg)
 * **HIPAA Journal Trend Analysis:** [Healthcare Data Breach Statistics &amp; Dwell Time Reports (2025–2026)](https://www.hipaajournal.com/healthcare-data-breach-statistics/)
 * **NIST Special Publication 800-207:** [Zero Trust Architecture](https://csrc.nist.gov/pubs/sp/800/207/final)
-* **Open Zero Trust Project (OZTP):** [EZ Start Implementation Guide](../../ez-start.md) &middot; [No Root Zero Trust Doctrine](../../no-root-zero-trust.md)
+* **Open Zero Trust Project (OZTP):** [Sector Guidance Advisory](../../advisories/healthcare-continuity-guidance.md) &middot; [Printable 2-Page Brief](../../advisories/healthcare-continuity-brief.html) &middot; [EZ Start Implementation Guide](../../ez-start.md) &middot; [No Root Zero Trust Doctrine](../../no-root-zero-trust.md)

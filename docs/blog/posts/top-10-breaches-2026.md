@@ -54,7 +54,7 @@ Yet across the board, the controls that disrupt these attack vectors are neither
 ## 4. DentaQuest Healthcare Breach
 
 * **Sector & Scale:** Healthcare / Benefits · 15 million individuals (SSNs, Medicare IDs, billing records)
-* **What Happened:** Attackers maintained persistent unauthorized access inside the network environment for 72 hours, staging and exfiltrating sensitive dental claims, diagnosis codes, and member identity records.
+* **What Happened:** Attackers maintained persistent unauthorized access inside the network environment for 72 hours, staging and exfiltrating sensitive dental claims, diagnosis codes, and member identity records. *(See our [Healthcare Clinical Continuity](/step-throughs/healthcare-continuity/) interactive step-through and [Guidance Advisory](../../advisories/healthcare-continuity-guidance.md).)*
 * **Disruptive EZ Start Controls:**
   * **[Step 2.4 — Host Firewall & Microsegmentation](../../ez-start.md#phase-2-access-blast-radius):** Enforces default-deny inbound rules isolating backend healthcare database listeners from general application servers and preventing lateral traversal.
   * **[Step 2.1 — Least Privilege Data Access](../../ez-start.md#phase-2-access-blast-radius):** Restricts database service accounts to row-level, operational application queries rather than bulk database dumps.

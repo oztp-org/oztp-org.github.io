@@ -367,7 +367,67 @@ Federal guidance and threat intelligence translated into ZT action steps.
 
 | Advisory | Date | Status | Affected |
 |----------|------|--------|---------|
+| [Healthcare Clinical Continuity — Zero Trust Guidance](#card-healthcare) &nbsp; <a href="/step-throughs/healthcare-continuity/" class="c2a-table-badge" target="_blank" rel="noopener">⚡ Step-Through ↗</a> | December 2026 | **SECTOR GUIDANCE** | Hospitals, Health Systems, Clinics, Care Networks |
 | [CISA ZT for OT — Volt Typhoon & the IT/OT Trust Gap](cisa-zt-ot-2026.md) | June 2026 | **ONGOING THREAT** | Critical Infrastructure, OT/ICS Operators |
+
+<details class="c2a-card" id="card-healthcare" markdown="1">
+<summary class="c2a-card__summary">
+  <div class="c2a-card__summary-main">
+    <div class="c2a-card__meta">
+      <span class="c2a-card__date">December 2026</span>
+      <span class="c2a-pill c2a-pill--ongoing">Sector Guidance</span>
+      <span class="c2a-pill c2a-pill--sector">Healthcare &amp; Clinical Systems</span>
+      <a href="../ez-start/#phase-1-identity-device-gate" class="c2a-tag c2a-tag--tier1" title="Tier 1: Foundations — Phishing-Resistant MFA on EHR, VPN &amp; Remote Access">Tier 1: Foundations · Phishing-Resistant MFA</a>
+      <a href="../ez-start/#phase-2-access-blast-radius" class="c2a-tag c2a-tag--tier2" title="Tier 2: Enforced — Medical Device Isolation &amp; Zero Standing Admin">Tier 2: Enforced · Segmented Medical VLANs</a>
+      <a href="../ez-start/#phase-3-visibility-recovery" class="c2a-tag c2a-tag--tier3" title="Tier 3: Continuous — Immutable Backup Vaulting &amp; Real-Time Telemetry">Tier 3: Continuous · Immutable Backups</a>
+      <a href="/step-throughs/healthcare-continuity/" class="c2a-tag c2a-tag--stepthrough" target="_blank" rel="noopener">⚡ Interactive Step-Through ↗</a>
+    </div>
+    <h3 class="c2a-card__title">Healthcare Clinical Continuity — Zero Trust Resilience Guidance</h3>
+    <p class="c2a-card__hook">Sector-level resilience guidance for healthcare delivery organizations of all sizes; neutralizing silent attacker dwell times (14–24 days), isolating clinical protect surfaces, and engineering downtime continuity.</p>
+  </div>
+  <div class="c2a-card__toggle-hint">
+    <span>Briefing</span>
+    <svg class="c2a-card__chevron" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+  </div>
+</summary>
+
+<div class="c2a-card__body" id="card-healthcare-body" markdown="1">
+
+<div class="c2a-actions-box" markdown="1">
+
+**🔴 Immediate Actions (Within 24 Hours)**
+
+- **Enforce Phishing-Resistant MFA Everywhere:** Mandate FIDO2 hardware tokens or WebAuthn passkeys across all EHR, VPN, and remote portals; eliminate SMS/voice MFA.
+- **Audit Third-Party &amp; Clearinghouse Scopes:** Audit external API consent grants and BAA connections; revoke unneeded bulk-export directory permissions.
+- **Isolate Infrastructure Management Planes:** Restrict hypervisors (ESXi/vCenter), RDP, and IPMI ports to isolated out-of-band management VLANs via hardened PAWs.
+- **Verify Paper Downtime Binders &amp; Call Trees:** Confirm updated physical paper charting packets, manual MARs, and out-of-band emergency incident rosters.
+
+</div>
+
+<div class="c2a-controls-box" markdown="1">
+
+**🛡️ Zero Trust Controls &amp; Framework Mapping**
+
+- **NIST SP 800-207 (Access &amp; Attestation):** Per-session EHR/PACS authorization, continuous device health checks, and elimination of implicit network trust.
+- **CISA ZTMM (Network &amp; Device Pillars):** Microsegmented clinical IoT (infusion pumps, monitors, imaging) and automated lateral movement containment.
+- **HIPAA Security Rule &amp; OCR Alignment:** Operationalizes 45 CFR §164.308/312 technical access controls, emergency downtime access, and tamper-proof audit trails.
+- **OZTP Top 10 Alignment:** [Control #1 (Require MFA)](../top10.md#1-require-multi-factor-authentication-on-everything) &middot; [Control #8 (Divide Your Network)](../top10.md#8-divide-your-network) &middot; [Control #10 / Phase 3 (Immutable Backups)](../ez-start.md#phase-3-visibility-recovery).
+
+</div>
+
+<div class="c2a-card__footer">
+  <div class="c2a-card__links-left">
+    <a href="healthcare-continuity-guidance.md" class="c2a-link-button c2a-link-button--primary">Read Full Advisory →</a>
+    <a href="healthcare-continuity-brief.html" class="c2a-link-button c2a-link-button--secondary" target="_blank" rel="noopener">Printable 2-Page Brief 📄</a>
+    <a href="/step-throughs/healthcare-continuity/" class="c2a-link-button c2a-link-button--secondary" target="_blank" rel="noopener">Interactive Standalone ↗</a>
+  </div>
+  <div class="c2a-card__links-right">
+    <span class="c2a-card__date">Sector Guidance · HIPAA / NIST / CISA</span>
+  </div>
+</div>
+
+</div>
+</details>
 
 <details class="c2a-card" id="card-cisa-ot" markdown="1">
 <summary class="c2a-card__summary">
