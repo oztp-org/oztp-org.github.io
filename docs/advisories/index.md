@@ -41,6 +41,14 @@ Each advisory covers an active or recent cyber incident affecting real organizat
 | [Canvas LMS Breach — ShinyHunters](canvas-2026-05.md) | May 2026 | **ACTIVE** | K-12, Higher Ed worldwide |
 | [ConnectWise Cloud Backup OAuth Compromise](#card-connectwise) &nbsp; <a href="/step-throughs/connectwise-oauth/" class="c2a-table-badge" target="_blank" rel="noopener">⚡ Step-Through ↗</a> | October 2026 | **SUPPLY CHAIN** | Cloud MSPs, M365 Tenants Globally |
 
+<div class="c2a-tier-legend">
+  <span class="c2a-tier-legend__title">Posture Tiers:</span>
+  <a href="../ez-start/#traditional-perimeter-security-implicit-trust-standing-privileges" class="c2a-tag c2a-tag--tier0" title="Tier 0: Legacy (Baseline) — Perimeter trust, default credentials, standing admin/root, implicit lateral access">Tier 0: Legacy</a>
+  <a href="../ez-start/#phase-1-identity-device-gate" class="c2a-tag c2a-tag--tier1" title="Tier 1: Foundations — Phishing-resistant MFA, asset inventory, session hygiene, hardware encryption">Tier 1: Foundations</a>
+  <a href="../ez-start/#phase-2-access-blast-radius" class="c2a-tag c2a-tag--tier2" title="Tier 2: Enforced — Least privilege, zero standing admin, ZTNA management isolation, microsegmentation">Tier 2: Enforced</a>
+  <a href="../ez-start/#phase-3-visibility-recovery" class="c2a-tag c2a-tag--tier3" title="Tier 3: Continuous — Continuous audit logging, machine identity posture, real-time alerting, immutable backups">Tier 3: Continuous</a>
+</div>
+
 <details class="c2a-card" id="card-php" markdown="1">
 <summary class="c2a-card__summary">
   <div class="c2a-card__summary-main">
@@ -48,8 +56,8 @@ Each advisory covers an active or recent cyber incident affecting real organizat
       <span class="c2a-card__date">June 2026</span>
       <span class="c2a-pill c2a-pill--active">Active / Guidance</span>
       <span class="c2a-pill c2a-pill--sector">Web Application Environments</span>
-      <a href="../ez-start/#phase-1-identity-device-gate" class="c2a-tag c2a-tag--tier1">Tier 1: Foundations</a>
-      <a href="../ez-start/#phase-2-access-blast-radius" class="c2a-tag c2a-tag--tier2">Tier 2: Enforced</a>
+      <a href="../ez-start/#phase-1-identity-device-gate" class="c2a-tag c2a-tag--tier1" title="Tier 1: Foundations — Asset &amp; Runtime Inventory">Tier 1: Foundations · Asset Inventory</a>
+      <a href="../ez-start/#phase-2-access-blast-radius" class="c2a-tag c2a-tag--tier2" title="Tier 2: Enforced — Least Privilege &amp; Application Tier Isolation">Tier 2: Enforced · Least Privilege &amp; Isolation</a>
     </div>
     <h3 class="c2a-card__title">PHP — Vulnerabilities &amp; Supply Chain Exposure</h3>
     <p class="c2a-card__hook">Automated exploitation of PHP runtime and extension deserialization flaws; lateral movement contained through unprivileged worker execution and application tier microsegmentation.</p>
@@ -103,8 +111,8 @@ Each advisory covers an active or recent cyber incident affecting real organizat
       <span class="c2a-card__date">June 2026</span>
       <span class="c2a-pill c2a-pill--active">Active — No Patch Applies</span>
       <span class="c2a-pill c2a-pill--sector">Firewall &amp; VPN Operators</span>
-      <a href="../ez-start/#phase-1-identity-device-gate" class="c2a-tag c2a-tag--tier1">Tier 1: Foundations</a>
-      <a href="../ez-start/#phase-2-access-blast-radius" class="c2a-tag c2a-tag--tier2">Tier 2: Enforced</a>
+      <a href="../ez-start/#phase-1-identity-device-gate" class="c2a-tag c2a-tag--tier1" title="Tier 1: Foundations — Phishing-Resistant MFA on all admin and VPN interfaces">Tier 1: Foundations · Phishing-Resistant MFA</a>
+      <a href="../ez-start/#phase-2-access-blast-radius" class="c2a-tag c2a-tag--tier2" title="Tier 2: Enforced — Zero Standing Admin &amp; Management Plane Isolation">Tier 2: Enforced · Zero Standing Admin</a>
       <a href="/step-throughs/fortibleed/" class="c2a-tag c2a-tag--stepthrough" target="_blank" rel="noopener">⚡ Interactive Step-Through ↗</a>
     </div>
     <h3 class="c2a-card__title">FortiBleed — Mass Credential Exposure on Internet-Facing Fortinet Devices</h3>
@@ -176,8 +184,8 @@ Each advisory covers an active or recent cyber incident affecting real organizat
       <span class="c2a-card__date">May 2026</span>
       <span class="c2a-pill c2a-pill--unpatched">Unpatched Zero-Day</span>
       <span class="c2a-pill c2a-pill--sector">All Windows Organizations</span>
-      <a href="../ez-start/#phase-1-identity-device-gate" class="c2a-tag c2a-tag--tier1">Tier 1: Foundations</a>
-      <a href="../ez-start/#phase-2-access-blast-radius" class="c2a-tag c2a-tag--tier2">Tier 2: Enforced</a>
+      <a href="../ez-start/#phase-1-identity-device-gate" class="c2a-tag c2a-tag--tier1" title="Tier 1: Foundations — Hardware-backed BitLocker disk encryption with TPM + PIN">Tier 1: Foundations · Hardware Disk Encryption</a>
+      <a href="../ez-start/#phase-2-access-blast-radius" class="c2a-tag c2a-tag--tier2" title="Tier 2: Enforced — Host Boundary Isolation &amp; WinRE Hardening">Tier 2: Enforced · Host Boundary &amp; Hardening</a>
     </div>
     <h3 class="c2a-card__title">YellowKey — BitLocker Bypass via WinRE</h3>
     <p class="c2a-card__hook">Public proof-of-concept exploit defeating TPM-only BitLocker encryption on Windows 11 and Server via crafted USB recovery environment; mitigated by enforcing TPM + startup PIN.</p>
@@ -230,9 +238,9 @@ Each advisory covers an active or recent cyber incident affecting real organizat
       <span class="c2a-card__date">May 2026</span>
       <span class="c2a-pill c2a-pill--active">Active Incident</span>
       <span class="c2a-pill c2a-pill--sector">K-12 &amp; Higher Education</span>
-      <a href="../ez-start/#phase-1-identity-device-gate" class="c2a-tag c2a-tag--tier1">Tier 1: Foundations</a>
-      <a href="../ez-start/#phase-2-access-blast-radius" class="c2a-tag c2a-tag--tier2">Tier 2: Enforced</a>
-      <a href="../ez-start/#phase-3-visibility-recovery" class="c2a-tag c2a-tag--tier3">Tier 3: Continuous</a>
+      <a href="../ez-start/#phase-1-identity-device-gate" class="c2a-tag c2a-tag--tier1" title="Tier 1: Foundations — Identity Gate &amp; SaaS SSO MFA Enforcement">Tier 1: Foundations · Identity Gate</a>
+      <a href="../ez-start/#phase-2-access-blast-radius" class="c2a-tag c2a-tag--tier2" title="Tier 2: Enforced — Least Privilege &amp; Third-Party API Scoping">Tier 2: Enforced · Least Privilege</a>
+      <a href="../ez-start/#phase-3-visibility-recovery" class="c2a-tag c2a-tag--tier3" title="Tier 3: Continuous — Continuous Audit Logging &amp; Anomaly Detection">Tier 3: Continuous · Audit Logging</a>
     </div>
     <h3 class="c2a-card__title">Canvas LMS Breach — ShinyHunters Extortion Campaign</h3>
     <p class="c2a-card__hook">Exfiltration of personal records affecting 275M users across 8,800 institutions worldwide; requires immediate tenant scoping, session revocation, and extortion response defense.</p>
@@ -287,8 +295,8 @@ Each advisory covers an active or recent cyber incident affecting real organizat
       <span class="c2a-card__date">October 2026</span>
       <span class="c2a-pill c2a-pill--active">Supply Chain Compromise</span>
       <span class="c2a-pill c2a-pill--sector">Cloud MSPs &amp; M365 Tenants</span>
-      <a href="../ez-start/#phase-2-access-blast-radius" class="c2a-tag c2a-tag--tier2">Tier 2: Enforced</a>
-      <a href="../ez-start/#phase-3-visibility-recovery" class="c2a-tag c2a-tag--tier3">Tier 3: Continuous</a>
+      <a href="../ez-start/#phase-2-access-blast-radius" class="c2a-tag c2a-tag--tier2" title="Tier 2: Enforced — Zero Standing Admin on Multi-Tenant OAuth Integrations">Tier 2: Enforced · Zero Standing Admin</a>
+      <a href="../ez-start/#phase-3-visibility-recovery" class="c2a-tag c2a-tag--tier3" title="Tier 3: Continuous — Continuous Machine Identity &amp; Service Principal Posture">Tier 3: Continuous · Machine Identity Posture</a>
       <a href="/step-throughs/connectwise-oauth/" class="c2a-tag c2a-tag--stepthrough" target="_blank" rel="noopener">⚡ Interactive Step-Through ↗</a>
     </div>
     <h3 class="c2a-card__title">ConnectWise Cloud Backup (SkyKick) OAuth Supply-Chain Breach</h3>
@@ -368,9 +376,9 @@ Federal guidance and threat intelligence translated into ZT action steps.
       <span class="c2a-card__date">June 2026</span>
       <span class="c2a-pill c2a-pill--ongoing">Ongoing Nation-State Threat</span>
       <span class="c2a-pill c2a-pill--sector">Critical Infrastructure &amp; OT/ICS</span>
-      <a href="../ez-start/#phase-1-identity-device-gate" class="c2a-tag c2a-tag--tier1">Tier 1: Foundations</a>
-      <a href="../ez-start/#phase-2-access-blast-radius" class="c2a-tag c2a-tag--tier2">Tier 2: Enforced</a>
-      <a href="../ez-start/#phase-3-visibility-recovery" class="c2a-tag c2a-tag--tier3">Tier 3: Continuous</a>
+      <a href="../ez-start/#phase-1-identity-device-gate" class="c2a-tag c2a-tag--tier1" title="Tier 1: Foundations — Phishing-Resistant MFA on Remote Access Jump Hosts">Tier 1: Foundations · Gateway MFA</a>
+      <a href="../ez-start/#phase-2-access-blast-radius" class="c2a-tag c2a-tag--tier2" title="Tier 2: Enforced — IT/OT Boundary Microsegmentation &amp; Protocol Isolation">Tier 2: Enforced · Network Microsegmentation</a>
+      <a href="../ez-start/#phase-3-visibility-recovery" class="c2a-tag c2a-tag--tier3" title="Tier 3: Continuous — Immutable Configuration Backups &amp; Passive Logging">Tier 3: Continuous · Immutable Backups</a>
     </div>
     <h3 class="c2a-card__title">CISA ZT for OT — Volt Typhoon &amp; the IT/OT Trust Gap</h3>
     <p class="c2a-card__hook">State-sponsored actors prepositioning inside critical infrastructure using Living-off-the-Land techniques and shared Active Directory identities; requires dismantling implicit trust between IT networks and operational control planes.</p>
@@ -430,9 +438,9 @@ Federal guidance and threat intelligence translated into ZT action steps.
       <span class="c2a-card__date">May 2026</span>
       <span class="c2a-pill c2a-pill--lessons">Lessons Learned</span>
       <span class="c2a-pill c2a-pill--sector">All Organizations</span>
-      <a href="../ez-start/#phase-1-identity-device-gate" class="c2a-tag c2a-tag--tier1">Tier 1: Foundations</a>
-      <a href="../ez-start/#phase-2-access-blast-radius" class="c2a-tag c2a-tag--tier2">Tier 2: Enforced</a>
-      <a href="../ez-start/#phase-3-visibility-recovery" class="c2a-tag c2a-tag--tier3">Tier 3: Continuous</a>
+      <a href="../ez-start/#phase-1-identity-device-gate" class="c2a-tag c2a-tag--tier1" title="Tier 1: Foundations — Developer Device Posture &amp; Hardware Encryption">Tier 1: Foundations · Device Posture &amp; Encryption</a>
+      <a href="../ez-start/#phase-2-access-blast-radius" class="c2a-tag c2a-tag--tier2" title="Tier 2: Enforced — Privileged Account Separation &amp; Zero Standing Access">Tier 2: Enforced · Privileged Account Separation</a>
+      <a href="../ez-start/#phase-3-visibility-recovery" class="c2a-tag c2a-tag--tier3" title="Tier 3: Continuous — Immutable Backup Vaulting &amp; Continuous Threat Telemetry">Tier 3: Continuous · Immutable Backups</a>
     </div>
     <h3 class="c2a-card__title">LastPass Supply Chain Breach — Password Manager Risk</h3>
     <p class="c2a-card__hook">Two-stage developer endpoint compromise led to cloud backup theft and offline vault cracking ($150M+ drained); demonstrates why password vaults without hardware keys and zero standing privileges remain high-value single points of failure.</p>
