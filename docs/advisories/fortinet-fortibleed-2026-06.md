@@ -7,6 +7,7 @@
 </div>
 
 [✉ Email to a Colleague](mailto:?subject=ZT%20Advisory%3A%20FortiBleed%20%E2%80%94%20Mass%20Credential%20Exposure%20on%20Fortinet%20Devices&body=Sharing%20this%20Zero%20Trust%20advisory%20from%20the%20Open%20Zero%20Trust%20Project%20on%20FortiBleed.%0A%0AKey%20facts%3A%20CISA%20confirmed%20roughly%2086%2C644%20internet-facing%20Fortinet%20firewalls%20and%20VPN%20gateways%20have%20had%20admin%20or%20VPN%20credentials%20exposed%20%E2%80%94%20nearly%20half%20of%20all%20internet-facing%20FortiGate%20devices.%20There%20is%20no%20CVE%20and%20no%20patch%3A%20this%20is%20a%20credential%20and%20exposure%20problem%2C%20not%20a%20software%20bug.%0A%0AThe%20advisory%20covers%20how%20the%20exposure%20happened%2C%20immediate%20mitigations%2C%20and%20why%20Zero%20Trust%20matters%20specifically%20for%20perimeter%20devices%20like%20firewalls%20and%20routers.%0A%0Ahttps%3A%2F%2Foztp.org%2Fadvisories%2Ffortinet-fortibleed-2026-06%2F%0A%0AFree%20%E2%80%94%20no%20account%20required.){ .md-button }
+[⚡ Interactive Step-Through ↗](/step-throughs/fortibleed/){ .md-button .md-button--primary }
 
 ---
 
@@ -23,7 +24,7 @@ Between June 13 and June 17, 2026, security researcher **Volodymyr "Bob" Diachen
 
 The dataset — now tracked as **FortiBleed** — was not built from a single flaw. Researchers found the attackers combined several techniques: automated credential-reuse attempts (over **1.16 billion login attempts** against more than **320,000 FortiGate targets**), offline cracking of SSL VPN authentication hashes intercepted during login handshakes (using a 45-GPU cluster managed through the open-source Hashtopolis framework), and aggregation of older leaked configuration files, phishing hauls, and malware logs. Roughly **63% of the exposed accounts were default or built-in Fortinet system accounts** — credentials many administrators never changed from the factory default.
 
-On June 18, 2026, **CISA issued an alert** urging every Fortinet customer to treat this as active, not hypothetical: terminate existing admin and VPN sessions, reset every Fortinet credential, enable phishing-resistant MFA, and get management interfaces off the public internet.
+On June 18, 2026, **CISA issued an alert** urging every Fortinet customer to treat this as active, not hypothetical: terminate existing admin and VPN sessions, reset every Fortinet credential, enable phishing-resistant MFA, and get management interfaces off the public internet. *(See our [FortiBleed Interactive Step-Through](/step-throughs/fortibleed/) contrasting the attack flow against EZ Start controls.)*
 
 The detail that matters most for Zero Trust: **there is no CVE and no patch for this.** FortiBleed is a credential and exposure problem, not a code defect. Patching your FortiGate does nothing to fix it. Only changing *how much trust the device and its admin interface are extended* — by identity, by network position, and by default — closes this gap.
 
@@ -43,6 +44,7 @@ The detail that matters most for Zero Trust: **there is no CVE and no patch for 
 | **Attack Vector** | Exposed management interfaces, credential-reuse automation (1.16B+ attempts), offline cracking of intercepted VPN auth hashes |
 | **Root Cause** | Internet-exposed admin/VPN interfaces combined with default or never-rotated credentials (~63% of exposed accounts) |
 | **What an Attacker Gets** | Administrative control of the firewall or VPN gateway — the network's perimeter enforcement point |
+| **Interactive Step-Through** | [Explore Attack Path vs. Zero Trust Controls ↗](/step-throughs/fortibleed/) |
 
 ---
 

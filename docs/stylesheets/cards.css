@@ -246,6 +246,59 @@ summary.c2a-card__summary:focus-visible {
   color: #ffffff !important;
 }
 
+/* Step-Through Badges in Tables & Card Headers */
+.c2a-table-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 9999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-decoration: none !important;
+  line-height: 1.3;
+  white-space: nowrap;
+  background: rgba(63, 81, 181, 0.08);
+  color: var(--md-primary-fg-color, #3f51b5) !important;
+  border: 1px solid rgba(63, 81, 181, 0.28);
+  transition: all 0.15s ease;
+  vertical-align: middle;
+}
+.c2a-table-badge:hover {
+  background: var(--md-primary-fg-color, #3f51b5);
+  color: #ffffff !important;
+}
+
+[data-md-color-scheme="slate"] .c2a-table-badge {
+  background: rgba(124, 140, 224, 0.16);
+  color: #a5b4fc !important;
+  border-color: rgba(124, 140, 224, 0.35);
+}
+[data-md-color-scheme="slate"] .c2a-table-badge:hover {
+  background: #6366f1;
+  color: #ffffff !important;
+}
+
+.c2a-tag--stepthrough {
+  background: rgba(15, 118, 110, 0.08);
+  color: #0f766e !important;
+  border: 1px solid rgba(15, 118, 110, 0.28);
+}
+.c2a-tag--stepthrough:hover {
+  background: #0f766e;
+  color: #ffffff !important;
+}
+
+[data-md-color-scheme="slate"] .c2a-tag--stepthrough {
+  background: rgba(45, 212, 191, 0.14);
+  color: #5eead4 !important;
+  border-color: rgba(45, 212, 191, 0.32);
+}
+[data-md-color-scheme="slate"] .c2a-tag--stepthrough:hover {
+  background: #14b8a6;
+  color: #0f172a !important;
+}
+
 /* Title & Hook */
 .c2a-card__title {
   margin: 0 0 0.4rem 0 !important;

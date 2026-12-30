@@ -1,0 +1,2027 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FortiBleed Credential Exposure — Interactive Zero Trust Step-Through</title>
+  <style>
+    /* =====================================================================
+       Self-contained CSS Variables (MkDocs Material / oztp.org palette)
+       Zero external JS or font network dependencies.
+       ===================================================================== */
+    :root {
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+
+      /* Light mode surfaces */
+      --bg-page: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-surface-subtle: #f1f5f9;
+      --bg-surface-elevated: #ffffff;
+      --border-default: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+
+      /* Brand & neutral accents */
+      --accent-indigo: #4051b5;
+      --accent-indigo-soft: #eef0fb;
+      --accent-indigo-border: #c5cbe9;
+      --accent-teal: #0f766e;
+      --accent-teal-soft: #f0fdfa;
+      --accent-teal-border: #99f6e4;
+
+      /* Semantic: Attack Path (red / amber) */
+      --attack-red: #b91c1c;
+      --attack-red-bg: #fef2f2;
+      --attack-red-border: #fecaca;
+      --attack-amber: #b45309;
+      --attack-amber-bg: #fffbeb;
+      --attack-amber-border: #fde68a;
+
+      /* Semantic: Zero Trust Mitigated (green / sky blue) */
+      --zt-green: #15803d;
+      --zt-green-bg: #f0fdf4;
+      --zt-green-border: #bbf7d0;
+      --zt-sky: #0369a1;
+      --zt-sky-bg: #f0f9ff;
+      --zt-sky-border: #bae6fd;
+
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #0f141e;
+      --bg-surface: #171e2b;
+      --bg-surface-subtle: #1f293b;
+      --bg-surface-elevated: #1e2636;
+      --border-default: #2c384e;
+      --border-strong: #3d4d68;
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+
+      --accent-indigo: #7c8ce0;
+      --accent-indigo-soft: #1e2542;
+      --accent-indigo-border: #3d4c8c;
+      --accent-teal: #2dd4bf;
+      --accent-teal-soft: #112a29;
+      --accent-teal-border: #1e5954;
+
+      --attack-red: #f87171;
+      --attack-red-bg: #311518;
+      --attack-red-border: #7f1d1d;
+      --attack-amber: #fbbf24;
+      --attack-amber-bg: #2d210f;
+      --attack-amber-border: #78350f;
+
+      --zt-green: #4ade80;
+      --zt-green-bg: #102a1d;
+      --zt-green-border: #166534;
+      --zt-sky: #38bdf8;
+      --zt-sky-bg: #0f2638;
+      --zt-sky-border: #075985;
+
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .app-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px 16px 36px;
+    }
+
+    .app-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-default);
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-indigo);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-teal);
+      display: inline-block;
+    }
+
+    .app-title {
+      margin: 0;
+      font-size: 1.38rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .app-subtitle {
+      margin: 4px 0 0;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      max-width: 720px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .icon-btn {
+      appearance: none;
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-sm);
+      padding: 7px 11px;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .icon-btn:hover {
+      border-color: var(--accent-indigo);
+      color: var(--text-primary);
+    }
+
+    .icon-btn:focus-visible {
+      outline: 2px solid var(--accent-indigo);
+      outline-offset: 2px;
+    }
+
+    .icon-btn.active {
+      background: var(--accent-indigo-soft);
+      border-color: var(--accent-indigo-border);
+      color: var(--accent-indigo);
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background: var(--bg-surface-subtle);
+      border: 1px solid var(--border-default);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mode-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .mode-btn:focus-visible {
+      outline: 2px solid var(--accent-indigo);
+      outline-offset: 2px;
+    }
+
+    .mode-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .mode-btn[data-mode="attack"] .mode-dot {
+      background: var(--attack-red);
+      opacity: 0.5;
+    }
+
+    .mode-btn[data-mode="zt"] .mode-dot {
+      background: var(--zt-green);
+      opacity: 0.5;
+    }
+
+    .mode-btn.active[data-mode="attack"] {
+      background: var(--attack-red-bg);
+      color: var(--attack-red);
+      border-color: var(--attack-red-border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mode-btn.active[data-mode="attack"] .mode-dot {
+      opacity: 1;
+    }
+
+    .mode-btn.active[data-mode="zt"] {
+      background: var(--zt-green-bg);
+      color: var(--zt-green);
+      border-color: var(--zt-green-border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mode-btn.active[data-mode="zt"] .mode-dot {
+      opacity: 1;
+    }
+
+    .step-progress-meta {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .kbd-hint {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: 4px;
+      padding: 1px 6px;
+      color: var(--text-muted);
+    }
+
+    .step-strip {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .step-pill {
+      appearance: none;
+      text-align: left;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .step-pill:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-surface-subtle);
+    }
+
+    .step-pill:focus-visible {
+      outline: 2px solid var(--accent-indigo);
+      outline-offset: 2px;
+    }
+
+    .step-pill-num {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .step-pill-title {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      line-height: 1.25;
+    }
+
+    .step-pill.visited {
+      border-color: var(--border-strong);
+    }
+
+    [data-view-mode="attack"] .step-pill.active {
+      background: var(--attack-red-bg);
+      border-color: var(--attack-red-border);
+    }
+
+    [data-view-mode="attack"] .step-pill.active .step-pill-num {
+      color: var(--attack-red);
+    }
+
+    [data-view-mode="attack"] .step-pill.active .step-pill-title {
+      color: var(--text-primary);
+    }
+
+    [data-view-mode="attack"] .step-pill.active.is-amber {
+      background: var(--attack-amber-bg);
+      border-color: var(--attack-amber-border);
+    }
+
+    [data-view-mode="attack"] .step-pill.active.is-amber .step-pill-num {
+      color: var(--attack-amber);
+    }
+
+    [data-view-mode="zt"] .step-pill.active {
+      background: var(--zt-green-bg);
+      border-color: var(--zt-green-border);
+    }
+
+    [data-view-mode="zt"] .step-pill.active .step-pill-num {
+      color: var(--zt-green);
+    }
+
+    [data-view-mode="zt"] .step-pill.active .step-pill-title {
+      color: var(--text-primary);
+    }
+
+    [data-view-mode="zt"] .step-pill.active.is-sky {
+      background: var(--zt-sky-bg);
+      border-color: var(--zt-sky-border);
+    }
+
+    [data-view-mode="zt"] .step-pill.active.is-sky .step-pill-num {
+      color: var(--zt-sky);
+    }
+
+    .stage-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.7fr) minmax(300px, 1fr);
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .panel-header {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border-default);
+      background: var(--bg-surface-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .panel-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .status-badge {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .status-badge.red {
+      background: var(--attack-red-bg);
+      color: var(--attack-red);
+      border-color: var(--attack-red-border);
+    }
+
+    .status-badge.amber {
+      background: var(--attack-amber-bg);
+      color: var(--attack-amber);
+      border-color: var(--attack-amber-border);
+    }
+
+    .status-badge.green {
+      background: var(--zt-green-bg);
+      color: var(--zt-green);
+      border-color: var(--zt-green-border);
+    }
+
+    .status-badge.sky {
+      background: var(--zt-sky-bg);
+      color: var(--zt-sky);
+      border-color: var(--zt-sky-border);
+    }
+
+    .diagram-wrap {
+      padding: 14px 12px 10px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: var(--bg-surface);
+    }
+
+    .flow-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .svg-node-box {
+      transition: fill 0.25s ease, stroke 0.25s ease, stroke-width 0.25s ease;
+    }
+
+    .svg-edge {
+      transition: stroke 0.25s ease, opacity 0.25s ease;
+    }
+
+    .svg-flow-animated {
+      stroke-dasharray: 8 6;
+      animation: flowDash 1.15s linear infinite;
+    }
+
+    @keyframes flowDash {
+      from { stroke-dashoffset: 28; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    .svg-pulse-ring {
+      animation: pulseRing 2s ease-out infinite;
+      transform-origin: center;
+      transform-box: fill-box;
+    }
+
+    @keyframes pulseRing {
+      0% { opacity: 0.7; transform: scale(1); }
+      75% { opacity: 0; transform: scale(1.13); }
+      100% { opacity: 0; transform: scale(1.13); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .svg-flow-animated, .svg-pulse-ring {
+        animation: none;
+      }
+    }
+
+    .diagram-legend {
+      padding: 10px 16px;
+      border-top: 1px solid var(--border-default);
+      background: var(--bg-surface-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .legend-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .side-card-body {
+      padding: 18px 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+    }
+
+    .step-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .principle-tag {
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--accent-indigo-border);
+      background: var(--accent-indigo-soft);
+      color: var(--accent-indigo);
+    }
+
+    .principle-tag.zt {
+      border-color: var(--accent-teal-border);
+      background: var(--accent-teal-soft);
+      color: var(--accent-teal);
+    }
+
+    .tier-link-badge {
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s ease;
+    }
+
+    .tier-link-badge.tier1 {
+      background: rgba(19, 122, 99, 0.1);
+      color: #137a63;
+      border: 1px solid rgba(19, 122, 99, 0.3);
+    }
+    .tier-link-badge.tier1:hover {
+      background: #137a63;
+      color: #ffffff;
+    }
+
+    .tier-link-badge.tier2 {
+      background: rgba(63, 81, 181, 0.1);
+      color: #3f51b5;
+      border: 1px solid rgba(63, 81, 181, 0.3);
+    }
+    .tier-link-badge.tier2:hover {
+      background: #3f51b5;
+      color: #ffffff;
+    }
+
+    .tier-link-badge.tier3 {
+      background: rgba(2, 132, 199, 0.1);
+      color: #0284c7;
+      border: 1px solid rgba(2, 132, 199, 0.3);
+    }
+    .tier-link-badge.tier3:hover {
+      background: #0284c7;
+      color: #ffffff;
+    }
+
+    .side-card-heading {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--text-primary);
+    }
+
+    .side-card-text {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.58;
+    }
+
+    .fact-callout {
+      background: var(--bg-surface-subtle);
+      border: 1px solid var(--border-default);
+      border-left: 3px solid var(--accent-indigo);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .fact-callout.red { border-left-color: var(--attack-red); }
+    .fact-callout.amber { border-left-color: var(--attack-amber); }
+    .fact-callout.green { border-left-color: var(--zt-green); }
+    .fact-callout.sky { border-left-color: var(--zt-sky); }
+
+    .fact-callout-label {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .fact-callout-value {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .side-card-footer {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-default);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .nav-btn {
+      appearance: none;
+      border: 1px solid var(--border-default);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.83rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      border-color: var(--accent-indigo);
+      background: var(--accent-indigo-soft);
+      color: var(--accent-indigo);
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    .nav-btn.primary {
+      background: var(--accent-indigo);
+      border-color: var(--accent-indigo);
+      color: #ffffff;
+    }
+
+    .nav-btn.primary:hover:not(:disabled) {
+      opacity: 0.92;
+      background: var(--accent-indigo);
+      color: #ffffff;
+    }
+
+    /* Incident timeline strip */
+    .timeline-strip {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .timeline-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .timeline-date {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent-indigo);
+      margin-bottom: 3px;
+    }
+
+    .timeline-desc {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    /* Related EZ Start Controls Bar */
+    .related-controls-bar {
+      margin-top: 16px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .related-controls-header {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--accent-indigo);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .related-controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
+    }
+
+    .control-item {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    .control-item strong {
+      color: var(--text-primary);
+    }
+
+    .control-item a {
+      color: var(--accent-indigo);
+      text-decoration: underline;
+      font-weight: 600;
+    }
+
+    /* LinkedIn Carousel Slide Deck View */
+    .carousel-deck-section {
+      display: none;
+      margin-top: 8px;
+    }
+
+    .app-shell.carousel-mode .interactive-section {
+      display: none;
+    }
+
+    .app-shell.carousel-mode .carousel-deck-section {
+      display: block;
+    }
+
+    .deck-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      margin-bottom: 18px;
+    }
+
+    .deck-toolbar-text {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    .deck-filter-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .slide-frame {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 28px 30px 24px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-md);
+      aspect-ratio: 16 / 10;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .slide-frame:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    .slide-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid var(--border-default);
+      padding-bottom: 12px;
+    }
+
+    .slide-brand {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--accent-indigo);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .slide-counter {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .slide-title {
+      margin: 14px 0 6px;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+    }
+
+    .slide-diagram-box {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 8px 0;
+    }
+
+    .slide-bottom-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 8px;
+    }
+
+    .slide-callout-box {
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      border: 1px solid var(--border-default);
+      background: var(--bg-surface-subtle);
+    }
+
+    .slide-callout-box.attack {
+      border-color: var(--attack-red-border);
+      background: var(--attack-red-bg);
+    }
+
+    .slide-callout-box.zt {
+      border-color: var(--zt-green-border);
+      background: var(--zt-green-bg);
+    }
+
+    .slide-callout-title {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 5px;
+    }
+
+    .slide-callout-box.attack .slide-callout-title { color: var(--attack-red); }
+    .slide-callout-box.zt .slide-callout-title { color: var(--zt-green); }
+
+    .slide-callout-body {
+      margin: 0;
+      font-size: 0.8rem;
+      line-height: 1.48;
+      color: var(--text-primary);
+    }
+
+    .slide-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-default);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--text-muted);
+    }
+
+    .source-footer {
+      margin-top: 16px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    @media (max-width: 960px) {
+      .stage-grid {
+        grid-template-columns: 1fr;
+      }
+      .step-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .timeline-strip {
+        grid-template-columns: 1fr;
+      }
+      .slide-frame {
+        aspect-ratio: auto;
+      }
+      .slide-bottom-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .app-shell {
+        padding: 14px 12px 28px;
+      }
+      .app-title {
+        font-size: 1.18rem;
+      }
+      .mode-switch {
+        width: 100%;
+        justify-content: stretch;
+      }
+      .mode-btn {
+        flex: 1;
+        justify-content: center;
+        padding: 8px 10px;
+        font-size: 0.78rem;
+      }
+      .step-strip {
+        grid-template-columns: 1fr;
+      }
+      .kbd-hint-wrap {
+        display: none;
+      }
+    }
+
+    @media print {
+      @page {
+        size: landscape;
+        margin: 10mm;
+      }
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      .app-header,
+      .deck-toolbar,
+      .source-footer,
+      .interactive-section {
+        display: none !important;
+      }
+      .app-shell {
+        max-width: none;
+        padding: 0;
+        margin: 0;
+      }
+      .carousel-deck-section {
+        display: block !important;
+      }
+      .slide-frame {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        margin-bottom: 0;
+        height: 185mm;
+        aspect-ratio: auto;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell" id="appShell" data-view-mode="attack">
+    <!-- Header -->
+    <header class="app-header">
+      <div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Incident Advisory · Perimeter &amp; Gateway Exposure</span>
+          <span>·</span>
+          <span>June 2026</span>
+        </div>
+        <h1 class="app-title">FortiBleed — Mass Credential Exposure on Perimeter Devices</h1>
+        <p class="app-subtitle">
+          Interactive step-through contrasting the observed June 2026 attack path (exposed management gateways, credential reuse, offline hash cracking, session persistence) against Zero Trust &amp; EZ Start Tier 1–3 controls.
+        </p>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="carouselToggleBtn" aria-pressed="false" title="Switch to discrete LinkedIn carousel slide frames">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+            <line x1="8" y1="4" x2="8" y2="20"></line>
+            <line x1="16" y1="4" x2="16" y2="20"></line>
+          </svg>
+          <span id="carouselToggleLabel">Carousel Slides</span>
+        </button>
+        <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="Toggle light and dark theme" title="Toggle light or dark mode">
+          <svg id="themeIconSun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg id="themeIconMoon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span id="themeToggleLabel">Dark</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Interactive Mode -->
+    <main class="interactive-section">
+      <!-- Mode Switch & Step Progress -->
+      <div class="controls-bar">
+        <div class="mode-switch" role="tablist" aria-label="Comparison mode">
+          <button type="button" class="mode-btn active" role="tab" aria-selected="true" data-mode="attack" id="modeAttackBtn">
+            <span class="mode-dot" aria-hidden="true"></span>
+            Attack Path
+          </button>
+          <button type="button" class="mode-btn" role="tab" aria-selected="false" data-mode="zt" id="modeZtBtn">
+            <span class="mode-dot" aria-hidden="true"></span>
+            With Zero Trust Principles
+          </button>
+        </div>
+
+        <div class="step-progress-meta">
+          <span id="stepCounterText">Step 1 of 5</span>
+          <span class="kbd-hint-wrap">Use <kbd class="kbd-hint">←</kbd> <kbd class="kbd-hint">→</kbd></span>
+        </div>
+      </div>
+
+      <!-- 5 Clickable Step Indicators -->
+      <nav class="step-strip" aria-label="Incident steps" id="stepStrip">
+        <!-- Populated by JS -->
+      </nav>
+
+      <!-- Main Stage: Flow Diagram + Explanation Card -->
+      <div class="stage-grid">
+        <!-- Diagram Panel -->
+        <section class="panel" aria-label="Perimeter security flow diagram">
+          <div class="panel-header">
+            <span class="panel-label" id="diagramPanelLabel">Perimeter Gateway Exposure Flow</span>
+            <span class="status-badge amber" id="diagramStatusBadge">Exposed Interfaces</span>
+          </div>
+          <div class="diagram-wrap" id="diagramWrap">
+            <!-- Inline SVG rendered dynamically -->
+          </div>
+          <div class="diagram-legend">
+            <div class="legend-items" id="legendItems">
+              <!-- Populated by JS based on mode -->
+            </div>
+            <span style="font-family:var(--font-mono);font-size:0.69rem;" id="legendStageNote">Stage 1: Ingress &amp; Discovery</span>
+          </div>
+        </section>
+
+        <!-- Side Explanation Card -->
+        <aside class="panel" aria-live="polite" aria-label="Step details">
+          <div class="panel-header">
+            <span class="panel-label" id="sideCardModeLabel">What Happened</span>
+            <span class="status-badge amber" id="sideCardStepNum">01 / 05</span>
+          </div>
+          <div class="side-card-body">
+            <div class="step-meta-row">
+              <span class="principle-tag" id="principleTag">Perimeter Trust &amp; Exposed Interfaces</span>
+              <a href="/ez-start/#phase-2-access-blast-radius" target="_blank" rel="noopener" class="tier-link-badge tier2" id="tierBadge">Tier 2: Isolation</a>
+            </div>
+            <h2 class="side-card-heading" id="sideCardTitle">Exposed Management &amp; VPN Gateways</h2>
+            <p class="side-card-text" id="sideCardBody"></p>
+
+            <div class="fact-callout amber" id="factCallout">
+              <span class="fact-callout-label" id="factCalloutLabel">Verified Grounding</span>
+              <span class="fact-callout-value" id="factCalloutValue"></span>
+            </div>
+
+            <div class="side-card-footer">
+              <button type="button" class="nav-btn" id="prevBtn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+                Previous
+              </button>
+              <button type="button" class="nav-btn primary" id="nextBtn">
+                Next
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Grounded Incident Timeline -->
+      <section class="timeline-strip" aria-label="Verified incident timeline">
+        <div class="timeline-card">
+          <div class="timeline-date">June 13–17, 2026</div>
+          <div class="timeline-desc">Researcher Volodymyr "Bob" Diachenko discovers exposed adversary server containing credentials for 86,644 Fortinet devices across 194 countries (~half of internet-facing FortiGates).</div>
+        </div>
+        <div class="timeline-card">
+          <div class="timeline-date">June 18, 2026</div>
+          <div class="timeline-desc">CISA issues urgent alert ordering session termination, total credential rotation, phishing-resistant MFA, and pulling management planes off the open internet.</div>
+        </div>
+        <div class="timeline-card">
+          <div class="timeline-date">July 4, 2026</div>
+          <div class="timeline-desc">OZTP publishes architectural advisory confirming FortiBleed is not a software CVE: boundary enforcement devices are subject to Zero Trust verification, not exempt from it.</div>
+        </div>
+      </section>
+
+      <!-- Related EZ Start Controls Bar -->
+      <section class="related-controls-bar" aria-label="Related EZ Start and Top 10 Zero Trust controls">
+        <div class="related-controls-header">
+          <span>🛡️ Related Zero Trust &amp; EZ Start Controls</span>
+        </div>
+        <div class="related-controls-grid">
+          <div class="control-item">
+            <strong>Tier 1 (Foundations):</strong>
+            <a href="/ez-start/#phase-1-identity-device-gate" target="_blank" rel="noopener">Step 1.1 Phishing-Resistant MFA</a> &middot;
+            <a href="/ez-start/#phase-1-identity-device-gate" target="_blank" rel="noopener">Step 1.3 Session Hygiene &amp; Revocation</a> &middot;
+            <a href="/ez-start/#phase-1-identity-device-gate" target="_blank" rel="noopener">Step 1.4 Hardened Cryptography</a>
+          </div>
+          <div class="control-item">
+            <strong>Tier 2 (Blast Radius):</strong>
+            <a href="/ez-start/#phase-2-access-blast-radius" target="_blank" rel="noopener">Step 2.2 Control-Plane Isolation (ZTNA)</a> &middot;
+            <a href="/ez-start/#phase-2-access-blast-radius" target="_blank" rel="noopener">Step 2.3 Zero Standing Admin</a> &middot;
+            <a href="/ez-start/#phase-2-access-blast-radius" target="_blank" rel="noopener">Step 2.4 Microsegmentation</a>
+          </div>
+          <div class="control-item">
+            <strong>Tier 3 (Visibility):</strong>
+            <a href="/ez-start/#phase-3-visibility-recovery" target="_blank" rel="noopener">Step 3.1 Tamper-Resistant Logging</a> &middot;
+            <a href="/ez-start/#phase-3-visibility-recovery" target="_blank" rel="noopener">Step 3.2 Real-Time Anomaly Alerting</a>
+          </div>
+          <div class="control-item">
+            <strong>OZTP Top 10 Alignment:</strong>
+            <a href="/top10/#1-require-multi-factor-authentication-on-everything" target="_blank" rel="noopener">#1 Require MFA on Everything</a> &middot;
+            <a href="/top10/#3-protect-admin-accounts-like-the-crown-jewels" target="_blank" rel="noopener">#3 Protect Admin Accounts</a> &middot;
+            <a href="/top10/#8-divide-your-network" target="_blank" rel="noopener">#8 Divide Your Network</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- LinkedIn Carousel Export View -->
+    <section class="carousel-deck-section" aria-label="LinkedIn carousel slide frames">
+      <div class="deck-toolbar">
+        <div class="deck-toolbar-text">
+          <strong>LinkedIn Carousel Export View:</strong> 5 discrete landscape frames combining Attack Path and Zero Trust Mitigations. Use Print / Save as PDF in landscape mode for a swipeable carousel.
+        </div>
+        <div class="deck-filter-group">
+          <button type="button" class="icon-btn active" id="deckViewBothBtn" data-deck="both">Side-by-Side (5 Slides)</button>
+          <button type="button" class="icon-btn" id="deckViewAttackBtn" data-deck="attack">Attack Only (5 Slides)</button>
+          <button type="button" class="icon-btn" id="deckViewZtBtn" data-deck="zt">Zero Trust Only (5 Slides)</button>
+          <button type="button" class="nav-btn primary" id="printDeckBtn">Print / Save PDF</button>
+        </div>
+      </div>
+      <div id="carouselFramesContainer">
+        <!-- Discrete slides rendered by JS -->
+      </div>
+    </section>
+
+    <footer class="source-footer">
+      <span>Vendor-neutral Zero Trust educational walkthrough &middot; EZ Start Tiers 1–3, management-plane isolation, and assume-breach architecture</span>
+      <span>oztp.org &middot; Embeddable MkDocs &amp; LinkedIn Carousel Prototype</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =====================================================================
+         Grounded Incident Data (matching verified FortiBleed advisory facts)
+         ===================================================================== */
+      const NODES = [
+        { id: "actor", label: "External Threat Actor", sub: "Internet Botnet / Scanners", x: 20 },
+        { id: "gateway", label: "Perimeter Gateway", sub: "SSL VPN & Web Admin Portals", x: 205 },
+        { id: "auth", label: "Auth & Credential Store", sub: "Local Accounts & Handshakes", x: 390 },
+        { id: "admin", label: "Device Admin Plane", sub: "Firewall OS & Config Engine", x: 575 },
+        { id: "internal", label: "Internal Workloads", sub: "Protected Network & Subnets", x: 760 }
+      ];
+
+      const STEPS = [
+        {
+          id: 1,
+          shortTitle: "Exposed Management Gateways",
+          fullTitle: "Exposed Management & VPN Gateways",
+          stageNote: "Stage 1: Ingress & Discovery",
+          tier: { label: "Tier 2: Isolation", url: "/ez-start/#phase-2-access-blast-radius", cls: "tier2" },
+          attack: {
+            tone: "amber",
+            statusBadge: "Exposed Portals",
+            principleTag: "Perimeter Trust & Exposed Interfaces",
+            heading: "Direct Public Reachability of Control & VPN Planes",
+            body: "Over 86,644 Fortinet devices across 194 countries—representing roughly half of all internet-facing FortiGate firewalls—had administrative web interfaces (HTTPS), SSH management ports, and SSL VPN portals directly reachable on the public internet. Attackers continuously discovered targets via automated port scans.",
+            factLabel: "Verified Exposure Scope",
+            factValue: "86,644 devices · 194 countries · ~50% internet-facing",
+            banner: "ADMIN & VPN MANAGEMENT PLANES DIRECTLY ROUTABLE FROM THE PUBLIC INTERNET",
+            nodeStates: {
+              actor: { state: "red", tag: "SCANNING" },
+              gateway: { state: "amber", tag: "PUBLIC IP" },
+              auth: { state: "neutral", tag: "TARGET" },
+              admin: { state: "neutral", tag: "REACHABLE" },
+              internal: { state: "neutral", tag: "PERIMETER" }
+            },
+            activeEdges: [0],
+            blockedEdge: null,
+            telemetry: "EXPOSURE: Port 443 / 22 / SSL VPN open   |   DISCOVERY: Automated Shodan/Censys scraping   |   REACH: 86k+ nodes"
+          },
+          zt: {
+            tone: "green",
+            statusBadge: "Control Plane Isolated",
+            principleTag: "Tier 2: Management-Plane Isolation",
+            heading: "Management-Plane Isolation & Zero Public Exposure",
+            body: "Remove all administrative interfaces from the public internet entirely. Firewall configuration, API endpoints, and SSH shells must sit behind an identity-aware proxy (ZTNA) or dedicated out-of-band management network. Network infrastructure interfaces are never exposed directly to untrusted ingress.",
+            factLabel: "Zero Trust / EZ Start Control",
+            factValue: "Step 2.2 ZTNA & Step 2.4 Control Plane Isolation",
+            banner: "CONTROL PLANE BROKERED THROUGH IDENTITY PROXY (ZERO INTERNET EXPOSURE)",
+            nodeStates: {
+              actor: { state: "red", tag: "BLOCKED" },
+              gateway: { state: "green", tag: "ZTNA BROKER" },
+              auth: { state: "neutral", tag: "ISOLATED" },
+              admin: { state: "green", tag: "OUT-OF-BAND" },
+              internal: { state: "neutral", tag: "UNREACHABLE" }
+            },
+            activeEdges: [0],
+            blockedEdge: 0,
+            telemetry: "POLICY: Default-deny public management   |   BROKER: Identity & device posture validated   |   EXPOSURE: Zero"
+          }
+        },
+        {
+          id: 2,
+          shortTitle: "Credential Reuse & Stuffing",
+          fullTitle: "Automated Credential Reuse & Default Accounts",
+          stageNote: "Stage 2: Authentication Wave",
+          tier: { label: "Tier 1: Phishing-Resistant MFA", url: "/ez-start/#phase-1-identity-device-gate", cls: "tier1" },
+          attack: {
+            tone: "red",
+            statusBadge: "Stuffing Wave",
+            principleTag: "Shared Secrets & Default Credentials",
+            heading: "1.16 Billion Automated Logins Targeting Default Accounts",
+            body: "Adversaries launched over 1.16 billion automated authentication attempts against 320,000+ target gateways using credential-stuffing botnets. Roughly 63% of exposed accounts were default factory or built-in system accounts (admin/root) whose passwords were never rotated or changed after deployment.",
+            factLabel: "Verified Attack Volume",
+            factValue: "1.16B attempts · 320,000 targets · 63% default/built-in accounts",
+            banner: "MASS AUTOMATED CREDENTIAL-REUSE TESTS FACTORY DEFAULT ACCOUNTS",
+            nodeStates: {
+              actor: { state: "red", tag: "BOTNET 1.16B" },
+              gateway: { state: "red", tag: "FLOODED" },
+              auth: { state: "amber", tag: "DEFAULT ACCTS" },
+              admin: { state: "neutral", tag: "TARGET" },
+              internal: { state: "neutral", tag: "IDLE" }
+            },
+            activeEdges: [0, 1],
+            blockedEdge: null,
+            telemetry: "VOLUME: 1.16 billion login attempts   |   CREDENTIALS: 63% default/factory   |   MFA: Disabled"
+          },
+          zt: {
+            tone: "green",
+            statusBadge: "MFA Enforced",
+            principleTag: "Tier 1: Phishing-Resistant MFA",
+            heading: "Phishing-Resistant MFA & Elimination of Default Credentials",
+            body: "Enforce hardware-backed phishing-resistant MFA (FIDO2 passkeys, WebAuthn, or PKI smart cards) on every administrative and VPN login. Eliminate default system accounts, require unique credentials during provisioning, and enforce non-bypassable secondary authentication so static passwords grant zero access.",
+            factLabel: "Zero Trust / EZ Start Control",
+            factValue: "Step 1.1 Phishing-Resistant MFA on All Consoles",
+            banner: "FIDO2 / PASSKEY ENFORCEMENT NEUTRALIZES STOLEN & REUSED CREDENTIALS",
+            nodeStates: {
+              actor: { state: "red", tag: "PW REUSED" },
+              gateway: { state: "green", tag: "MFA PROMPT" },
+              auth: { state: "green", tag: "FIDO2 REQ" },
+              admin: { state: "sky", tag: "SAFE" },
+              internal: { state: "sky", tag: "UNTOUCHED" }
+            },
+            activeEdges: [0],
+            blockedEdge: 1,
+            telemetry: "MFA: FIDO2 / WebAuthn mandatory   |   RESULT: Stolen credentials rejected without hardware passkey"
+          }
+        },
+        {
+          id: 3,
+          shortTitle: "Offline Hash Cracking",
+          fullTitle: "Offline Cracking of Intercepted VPN Hashes",
+          stageNote: "Stage 3: Hash Extraction & Cracking",
+          tier: { label: "Tier 1: Modern Crypto", url: "/ez-start/#phase-1-identity-device-gate", cls: "tier1" },
+          attack: {
+            tone: "red",
+            statusBadge: "Hashes Cracked",
+            principleTag: "Legacy Crypto & Weak Hashes",
+            heading: "45-GPU Hashtopolis Cluster Cracking Legacy Hashes",
+            body: "Attackers intercepted SSL VPN authentication handshakes and harvested legacy stored hashes. Using an open-source distributed cracking cluster (Hashtopolis) driven by 45 high-end GPUs, the adversary cracked weak, non-salted or outdated hashes offline at billions of guesses per second without alerting the gateway.",
+            factLabel: "Verified Cracking Rig",
+            factValue: "45 GPUs · Hashtopolis cluster · Intercepted handshake hashes",
+            banner: "OFFLINE 45-GPU HASHTOPOLIS CLUSTER EXTRACTS PASSWORDS FROM LEGACY HASHES",
+            nodeStates: {
+              actor: { state: "red", tag: "45 GPUs" },
+              gateway: { state: "red", tag: "INTERCEPTED" },
+              auth: { state: "red", tag: "WEAK HASH" },
+              admin: { state: "amber", tag: "AT RISK" },
+              internal: { state: "neutral", tag: "UNAWARE" }
+            },
+            activeEdges: [0, 1, 2],
+            blockedEdge: null,
+            telemetry: "CRACKING: Hashtopolis distributed rig   |   HASH TYPE: Legacy unsalted/weak   |   RATE: Billions/sec"
+          },
+          zt: {
+            tone: "green",
+            statusBadge: "Memory-Hard Crypto",
+            principleTag: "Tier 1: Modern Key Derivation",
+            heading: "Modern Key Derivation (PBKDF2) & Hardware Vaulting",
+            body: "Upgrade stored credential hashing to modern memory-hard and compute-intensive algorithms (PBKDF2 with high iterations or Argon2id). Enforce scheduled automated credential rotation and eliminate static local administrator hashes in favor of centralized, short-lived cryptographic tokens.",
+            factLabel: "Zero Trust / EZ Start Control",
+            factValue: "Step 1.4 Encryption & PBKDF2 Credential Hardening",
+            banner: "PBKDF2 HASH DERIVATION & TOKEN ROTATION PREVENT OFFLINE DICTIONARY ATTACKS",
+            nodeStates: {
+              actor: { state: "amber", tag: "GPU STALLED" },
+              gateway: { state: "sky", tag: "SECURE TLS" },
+              auth: { state: "green", tag: "PBKDF2 / HSM" },
+              admin: { state: "green", tag: "SHORT TOKEN" },
+              internal: { state: "sky", tag: "PROTECTED" }
+            },
+            activeEdges: [0, 1],
+            blockedEdge: 2,
+            telemetry: "ALGORITHM: PBKDF2 (high rounds) + salt   |   STORAGE: Hardware-bound   |   OFFLINE ATTACK: Infeasible"
+          }
+        },
+        {
+          id: 4,
+          shortTitle: "Perimeter Admin Takeover",
+          fullTitle: "Administrative Compromise & Persistent Sessions",
+          stageNote: "Stage 4: Admin Foothold & Persistence",
+          tier: { label: "Tier 1: Ephemeral Sessions", url: "/ez-start/#phase-1-identity-device-gate", cls: "tier1" },
+          attack: {
+            tone: "red",
+            statusBadge: "Perimeter Root",
+            principleTag: "Standing Access & Indefinite Sessions",
+            heading: "Indefinite Session Persistence on Perimeter Gateway",
+            body: "Once authenticated, threat actors gained full administrative control over the firewall/VPN appliance. Active administrative and remote sessions remained open indefinitely without automatic idle timeouts, allowing attackers to download configurations, export credentials, and maintain persistent backdoors across reboots.",
+            factLabel: "Verified Foothold",
+            factValue: "No CVE/patch · Active admin sessions persistent indefinitely",
+            banner: "ATTACKER INHERITS FULL PERIMETER ADMINISTRATIVE CONTROL & PERSISTENCE",
+            nodeStates: {
+              actor: { state: "red", tag: "ROOT ACCESS" },
+              gateway: { state: "red", tag: "COMPROMISED" },
+              auth: { state: "red", tag: "SESSION OPEN" },
+              admin: { state: "red", tag: "BACKDOORED" },
+              internal: { state: "amber", tag: "TARGET" }
+            },
+            activeEdges: [0, 1, 2, 3],
+            blockedEdge: null,
+            telemetry: "PRIVILEGE: Superuser / Root   |   SESSION LIFETIME: Indefinite / persistent   |   CONFIG: Exfiltrated"
+          },
+          zt: {
+            tone: "green",
+            statusBadge: "Dynamic Revocation",
+            principleTag: "Tier 1: Ephemeral Sessions & Revocation",
+            heading: "Ephemeral Sessions, Dynamic Revocation & Zero Standing Admin",
+            body: "Enforce strict session hygiene: maximum 8–12 hour session lifetimes, automatic idle timeouts, and immediate centralized session termination runbooks. Privileged tasks require just-in-time (JIT) elevation and dual authorization; standing root and indefinite administrator sessions are forbidden.",
+            factLabel: "Zero Trust / EZ Start Control",
+            factValue: "Step 1.3 Session Hygiene & Step 2.3 Zero Standing Admin",
+            banner: "CENTRALIZED SESSION INVALIDATION & JIT ELEVATION TERMINATE ADVERSARY FOOTHOLD",
+            nodeStates: {
+              actor: { state: "red", tag: "REVOKED" },
+              gateway: { state: "green", tag: "TIMEOUT ENF" },
+              auth: { state: "green", tag: "JIT ELEVATION" },
+              admin: { state: "green", tag: "NO STANDING" },
+              internal: { state: "sky", tag: "SECURE" }
+            },
+            activeEdges: [0, 1, 4],
+            blockedEdge: 3,
+            telemetry: "LIFETIME: 8h max + idle timeout   |   REVOCATION: Global CLI killswitch   |   STANDING ACCESS: Zero"
+          }
+        },
+        {
+          id: 5,
+          shortTitle: "Assume Breach & Microsegmentation",
+          fullTitle: "Perimeter Trust Assumption & Blast Radius",
+          stageNote: "Stage 5: Blast Radius & Containment",
+          tier: { label: "Tier 2: Microsegmentation", url: "/ez-start/#phase-2-access-blast-radius", cls: "tier2" },
+          attack: {
+            tone: "red",
+            statusBadge: "Network Pivot",
+            principleTag: "Single Point of Failure (SPOF)",
+            heading: "Implicit Trust Behind the Perimeter Gateway",
+            body: "Traditional perimeter-first network designs treated the firewall as the sole arbiter of trust: once an attacker obtained gateway admin credentials, internal networks extended implicit trust. Attackers pivoted laterally into enterprise servers, databases, and OT devices with zero additional authentication barriers.",
+            factLabel: "Architectural Failure",
+            factValue: "Single point of failure · Unrestricted lateral traversal",
+            banner: "IMPLICIT INTERNAL TRUST ENABLES UNRESTRICTED LATERAL SPREAD",
+            nodeStates: {
+              actor: { state: "red", tag: "PIVOTING" },
+              gateway: { state: "red", tag: "GATEWAY BYPASS" },
+              auth: { state: "red", tag: "INHERITED" },
+              admin: { state: "red", tag: "CONTROLLED" },
+              internal: { state: "red", tag: "COMPROMISED" }
+            },
+            activeEdges: [0, 1, 2, 3, 4],
+            blockedEdge: null,
+            telemetry: "TRUST MODEL: Implicit perimeter trust   |   LATERAL SPREAD: Unrestricted   |   BLAST RADIUS: Enterprise-wide"
+          },
+          zt: {
+            tone: "green",
+            statusBadge: "Contained & Logged",
+            principleTag: "Tier 2: Assume Breach & Microsegmentation",
+            heading: "Assume Breach, Microsegmentation & Tamper-Resistant Telemetry",
+            body: "Zero Trust assumes the perimeter is already compromised. Internal workloads enforce mutual TLS, host-level firewalls, and continuous per-request authorization regardless of network location. Centralized, out-of-band audit logging streams admin actions to an immutable SIEM, alarming on config exports in real time.",
+            factLabel: "Zero Trust / EZ Start Control",
+            factValue: "Step 2.4 Microsegmentation & Step 3.1/3.2 Telemetry",
+            banner: "ASSUME BREACH: INTERNAL WORKLOADS DENY IMPLICIT PERIMETER TRUST",
+            nodeStates: {
+              actor: { state: "amber", tag: "TRAPPED" },
+              gateway: { state: "amber", tag: "CONTAINED" },
+              auth: { state: "sky", tag: "ROTATING" },
+              admin: { state: "sky", tag: "QUARANTINED" },
+              internal: { state: "green", tag: "MICROSEGMENTED" }
+            },
+            activeEdges: [4],
+            blockedEdge: 3,
+            telemetry: "ASSUME BREACH: Active   |   MICROSEGMENTATION: Host firewalls deny lateral flow   |   AUDIT: SIEM alerted"
+          }
+        }
+      ];
+
+      /* =====================================================================
+         State
+         ===================================================================== */
+      const state = {
+        mode: "attack",      // "attack" | "zt"
+        stepIndex: 0,        // 0..4
+        carouselMode: false, // false = interactive embed, true = slide deck
+        deckFilter: "both"   // "both" | "attack" | "zt"
+      };
+
+      /* =====================================================================
+         Safe localStorage theme persistence
+         ===================================================================== */
+      function initTheme() {
+        let saved = "light";
+        try {
+          const val = localStorage.getItem("oztp-fortibleed-theme");
+          if (val === "dark" || val === "light") saved = val;
+        } catch (e) { /* sandbox-safe fallback */ }
+        applyTheme(saved);
+      }
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        const sun = document.getElementById("themeIconSun");
+        const moon = document.getElementById("themeIconMoon");
+        const label = document.getElementById("themeToggleLabel");
+        if (theme === "dark") {
+          sun.style.display = "none";
+          moon.style.display = "inline";
+          label.textContent = "Light";
+        } else {
+          sun.style.display = "inline";
+          moon.style.display = "none";
+          label.textContent = "Dark";
+        }
+        try { localStorage.setItem("oztp-fortibleed-theme", theme); } catch (e) {}
+      }
+
+      /* =====================================================================
+         SVG Color Palette Helper
+         ===================================================================== */
+      function statePalette(nodeState) {
+        switch (nodeState) {
+          case "red":
+            return { fill: "var(--attack-red-bg)", stroke: "var(--attack-red)", text: "var(--attack-red)", badgeBg: "var(--attack-red)", badgeText: "#ffffff" };
+          case "amber":
+            return { fill: "var(--attack-amber-bg)", stroke: "var(--attack-amber)", text: "var(--attack-amber)", badgeBg: "var(--attack-amber)", badgeText: "#ffffff" };
+          case "green":
+            return { fill: "var(--zt-green-bg)", stroke: "var(--zt-green)", text: "var(--zt-green)", badgeBg: "var(--zt-green)", badgeText: "#ffffff" };
+          case "sky":
+            return { fill: "var(--zt-sky-bg)", stroke: "var(--zt-sky)", text: "var(--zt-sky)", badgeBg: "var(--zt-sky)", badgeText: "#ffffff" };
+          default:
+            return { fill: "var(--bg-surface-subtle)", stroke: "var(--border-strong)", text: "var(--text-muted)", badgeBg: "var(--border-strong)", badgeText: "var(--text-primary)" };
+        }
+      }
+
+      function toneStroke(tone) {
+        if (tone === "red") return "var(--attack-red)";
+        if (tone === "amber") return "var(--attack-amber)";
+        if (tone === "green") return "var(--zt-green)";
+        return "var(--zt-sky)";
+      }
+
+      /* =====================================================================
+         Build Animated Inline SVG Flow Diagram
+         ===================================================================== */
+      function buildFlowSVG(step, mode, compact) {
+        const data = step[mode];
+        const edgeColor = toneStroke(data.tone);
+        const bannerPalette = statePalette(data.tone);
+        const uid = "fb_" + mode + "_" + step.id + (compact ? "_c" : "_m");
+        const height = compact ? 255 : 326;
+        const yOffset = compact ? -20 : 0;
+
+        const nodeY = 114 + yOffset;
+        const nodeH = 92;
+        const nodeW = 140;
+        const cy = nodeY + nodeH / 2;
+
+        let edgesSvg = "";
+        for (let i = 0; i < 4; i++) {
+          const x1 = NODES[i].x + nodeW;
+          const x2 = NODES[i + 1].x;
+          const mx = (x1 + x2) / 2;
+          const isActive = data.activeEdges.indexOf(i) !== -1;
+          const isBlocked = data.blockedEdge === i;
+
+          let stroke = "var(--border-strong)";
+          let strokeWidth = 2;
+          let cls = "svg-edge";
+          let marker = "url(#" + uid + "_arr_neutral)";
+
+          if (isActive) {
+            stroke = edgeColor;
+            strokeWidth = 3;
+            cls = compact ? "svg-edge" : "svg-edge svg-flow-animated";
+            marker = "url(#" + uid + "_arr_active)";
+          }
+
+          if (isBlocked) {
+            stroke = "var(--zt-green)";
+            strokeWidth = 2.5;
+            cls = "svg-edge";
+            marker = "url(#" + uid + "_arr_neutral)";
+          }
+
+          edgesSvg += `<line x1="${x1 + 2}" y1="${cy}" x2="${x2 - 6}" y2="${cy}" stroke="${stroke}" stroke-width="${strokeWidth}" class="${cls}" marker-end="${marker}" stroke-linecap="round" />`;
+
+          if (isBlocked) {
+            const shieldStroke = mode === "attack" ? "var(--attack-amber)" : "var(--zt-green)";
+            const shieldFill = mode === "attack" ? "var(--attack-amber-bg)" : "var(--zt-green-bg)";
+            edgesSvg += `
+              <g transform="translate(${mx}, ${cy})">
+                <circle r="13" fill="${shieldFill}" stroke="${shieldStroke}" stroke-width="2" />
+                <line x1="-5" y1="-5" x2="5" y2="5" stroke="${shieldStroke}" stroke-width="2.2" stroke-linecap="round" />
+                <line x1="5" y1="-5" x2="-5" y2="5" stroke="${shieldStroke}" stroke-width="2.2" stroke-linecap="round" />
+              </g>`;
+          }
+        }
+
+        // Secondary Telemetry Arc when edge 4 is active (Out-of-band audit channel)
+        let arcSvg = "";
+        if (data.activeEdges.indexOf(4) !== -1) {
+          const sx = NODES[1].x + nodeW / 2;
+          const ex = NODES[4].x + nodeW / 2;
+          const arcY = nodeY + nodeH + 28;
+          arcSvg = `
+            <path d="M ${sx} ${nodeY + nodeH + 2} Q ${(sx + ex) / 2} ${arcY + 26}, ${ex} ${nodeY + nodeH + 2}"
+                  fill="none" stroke="var(--zt-sky)" stroke-width="2.2" stroke-dasharray="6 5"
+                  class="${compact ? '' : 'svg-flow-animated'}" />
+            <rect x="${(sx + ex) / 2 - 110}" y="${arcY - 2}" width="220" height="19" rx="9.5"
+                  fill="var(--zt-sky-bg)" stroke="var(--zt-sky-border)" stroke-width="1" />
+            <text x="${(sx + ex) / 2}" y="${arcY + 11}" text-anchor="middle"
+                  font-family="var(--font-mono)" font-size="9" font-weight="600" fill="var(--zt-sky)">
+              OUT-OF-BAND SIEM LOGGING &amp; ANOMALY ALERTS
+            </text>`;
+        }
+
+        // Nodes
+        let nodesSvg = "";
+        NODES.forEach((n) => {
+          const stObj = data.nodeStates[n.id];
+          const pal = statePalette(stObj.state);
+          const isPulse = !compact && (stObj.state === "red" || (mode === "zt" && stObj.state === "green" && (step.id === 2 || step.id === 5)));
+          const cx = n.x + nodeW / 2;
+
+          nodesSvg += `
+            <g>
+              ${isPulse ? `<rect x="${n.x - 4}" y="${nodeY - 4}" width="${nodeW + 8}" height="${nodeH + 8}" rx="13" fill="none" stroke="${pal.stroke}" stroke-width="1.8" class="svg-pulse-ring" />` : ""}
+              <rect x="${n.x}" y="${nodeY}" width="${nodeW}" height="${nodeH}" rx="10"
+                    fill="${pal.fill}" stroke="${pal.stroke}" stroke-width="${stObj.state === 'neutral' ? 1.4 : 2.2}" class="svg-node-box" />
+              <!-- Top status pill -->
+              <rect x="${n.x + 10}" y="${nodeY + 10}" width="${nodeW - 20}" height="17" rx="4"
+                    fill="${stObj.state === 'neutral' ? 'var(--bg-surface)' : pal.badgeBg}"
+                    opacity="${stObj.state === 'neutral' ? 0.9 : 0.95}" />
+              <text x="${cx}" y="${nodeY + 21.8}" text-anchor="middle"
+                    font-family="var(--font-mono)" font-size="8.6" font-weight="700" letter-spacing="0.04em"
+                    fill="${stObj.state === 'neutral' ? 'var(--text-muted)' : pal.badgeText}">
+                ${stObj.tag}
+              </text>
+              <!-- Node primary label -->
+              <text x="${cx}" y="${nodeY + 51}" text-anchor="middle"
+                    font-family="var(--font-sans)" font-size="11.2" font-weight="700" fill="var(--text-primary)">
+                ${n.label}
+              </text>
+              <!-- Node sub label -->
+              <text x="${cx}" y="${nodeY + 69}" text-anchor="middle"
+                    font-family="var(--font-mono)" font-size="9.2" fill="var(--text-secondary)">
+                ${n.sub}
+              </text>
+            </g>`;
+        });
+
+        const bannerY = compact ? 16 : 24;
+        const telemetryY = compact ? 210 : 272;
+
+        return `
+          <svg viewBox="0 0 920 ${height}" class="flow-svg" role="img" aria-label="${escapeXml(step.fullTitle + ' — ' + (mode === 'attack' ? 'Attack Path' : 'With Zero Trust Principles'))}">
+            <defs>
+              <marker id="${uid}_arr_neutral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 9 5 L 0 9 z" fill="var(--border-strong)" />
+              </marker>
+              <marker id="${uid}_arr_active" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 9 5 L 0 9 z" fill="${edgeColor}" />
+              </marker>
+            </defs>
+
+            <!-- Background lane -->
+            <rect x="6" y="${nodeY - 22}" width="908" height="${nodeH + 44}" rx="14"
+                  fill="var(--bg-surface-subtle)" opacity="0.55" stroke="var(--border-default)" stroke-width="1" />
+
+            <!-- Top mode banner -->
+            <rect x="20" y="${bannerY}" width="880" height="34" rx="7"
+                  fill="${bannerPalette.fill}" stroke="${bannerPalette.stroke}" stroke-width="1.2" />
+            <circle cx="40" cy="${bannerY + 17}" r="4.5" fill="${bannerPalette.stroke}" />
+            <text x="54" y="${bannerY + 21}" font-family="var(--font-mono)" font-size="11" font-weight="700"
+                  letter-spacing="0.04em" fill="${bannerPalette.text}">
+              ${escapeXml(data.banner)}
+            </text>
+            <text x="886" y="${bannerY + 21}" text-anchor="end" font-family="var(--font-mono)" font-size="10"
+                  font-weight="600" fill="var(--text-muted)">
+              ${mode === "attack" ? "ATTACK PATH" : "ZERO TRUST"}
+            </text>
+
+            <!-- Connecting edges -->
+            ${edgesSvg}
+
+            <!-- Optional secondary arc -->
+            ${arcSvg}
+
+            <!-- Nodes -->
+            ${nodesSvg}
+
+            <!-- Telemetry / posture ticker -->
+            <rect x="20" y="${telemetryY}" width="880" height="30" rx="6"
+                  fill="var(--bg-surface-subtle)" stroke="var(--border-default)" stroke-width="1" />
+            <text x="35" y="${telemetryY + 18}" font-family="var(--font-mono)" font-size="9.8"
+                  fill="var(--text-secondary)">
+              ${escapeXml(data.telemetry)}
+            </text>
+          </svg>`;
+      }
+
+      function escapeXml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&apos;");
+      }
+
+      /* =====================================================================
+         Render Interactive Workspace
+         ===================================================================== */
+      function renderStepStrip() {
+        const strip = document.getElementById("stepStrip");
+        if (!strip) return;
+        strip.innerHTML = "";
+
+        STEPS.forEach((step, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "step-pill" + (idx === state.stepIndex ? " active" : "") + (idx < state.stepIndex ? " visited" : "");
+
+          if (idx === state.stepIndex) {
+            const tone = step[state.mode].tone;
+            if (tone === "amber") btn.classList.add("is-amber");
+            if (tone === "sky") btn.classList.add("is-sky");
+          }
+
+          btn.setAttribute("aria-current", idx === state.stepIndex ? "step" : "false");
+          btn.innerHTML = `
+            <span class="step-pill-num">Step 0${step.id}</span>
+            <span class="step-pill-title">${escapeXml(step.shortTitle)}</span>
+          `;
+
+          btn.addEventListener("click", () => {
+            state.stepIndex = idx;
+            updateView();
+          });
+
+          strip.appendChild(btn);
+        });
+      }
+
+      function updateView() {
+        const step = STEPS[state.stepIndex];
+        const data = step[state.mode];
+        const appShell = document.getElementById("appShell");
+
+        appShell.setAttribute("data-view-mode", state.mode);
+
+        // Counter & Progress
+        document.getElementById("stepCounterText").textContent = `Step ${step.id} of ${STEPS.length}`;
+
+        // Buttons active state
+        document.getElementById("modeAttackBtn").classList.toggle("active", state.mode === "attack");
+        document.getElementById("modeAttackBtn").setAttribute("aria-selected", state.mode === "attack");
+        document.getElementById("modeZtBtn").classList.toggle("active", state.mode === "zt");
+        document.getElementById("modeZtBtn").setAttribute("aria-selected", state.mode === "zt");
+
+        // Diagram panel
+        document.getElementById("diagramPanelLabel").textContent =
+          state.mode === "attack" ? "Perimeter Gateway Exposure Flow" : "Zero Trust Hardened Control Plane";
+
+        const badge = document.getElementById("diagramStatusBadge");
+        badge.className = "status-badge " + data.tone;
+        badge.textContent = data.statusBadge;
+
+        document.getElementById("legendStageNote").textContent = step.stageNote;
+
+        // Render SVG
+        document.getElementById("diagramWrap").innerHTML = buildFlowSVG(step, state.mode, false);
+
+        // Render Legend
+        renderLegend(state.mode);
+
+        // Side card details
+        document.getElementById("sideCardModeLabel").textContent =
+          state.mode === "attack" ? "What Happened" : "Zero Trust Principle";
+
+        const stepNumBadge = document.getElementById("sideCardStepNum");
+        stepNumBadge.className = "status-badge " + data.tone;
+        stepNumBadge.textContent = `0${step.id} / 0${STEPS.length}`;
+
+        const pTag = document.getElementById("principleTag");
+        pTag.className = "principle-tag" + (state.mode === "zt" ? " zt" : "");
+        pTag.textContent = data.principleTag;
+
+        const tierBadge = document.getElementById("tierBadge");
+        if (state.mode === "zt" && step.tier) {
+          tierBadge.style.display = "inline-flex";
+          tierBadge.className = "tier-link-badge " + step.tier.cls;
+          tierBadge.href = step.tier.url;
+          tierBadge.textContent = step.tier.label + " ↗";
+        } else {
+          tierBadge.style.display = "none";
+        }
+
+        document.getElementById("sideCardTitle").textContent = data.heading;
+        document.getElementById("sideCardBody").textContent = data.body;
+
+        const factCallout = document.getElementById("factCallout");
+        factCallout.className = "fact-callout " + data.tone;
+        document.getElementById("factCalloutLabel").textContent = data.factLabel;
+        document.getElementById("factCalloutValue").textContent = data.factValue;
+
+        // Navigation state
+        document.getElementById("prevBtn").disabled = state.stepIndex === 0;
+        document.getElementById("nextBtn").disabled = state.stepIndex === STEPS.length - 1;
+
+        renderStepStrip();
+      }
+
+      function renderLegend(mode) {
+        const container = document.getElementById("legendItems");
+        if (!container) return;
+
+        if (mode === "attack") {
+          container.innerHTML = `
+            <span class="legend-item"><span class="legend-swatch" style="background:var(--attack-red);"></span>Attacker Probe / Exposure</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:var(--attack-amber);"></span>Exposed Gateway / Default Accts</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:var(--border-strong);"></span>Inactive Channel</span>
+          `;
+        } else {
+          container.innerHTML = `
+            <span class="legend-item"><span class="legend-swatch" style="background:var(--zt-green);"></span>ZT Control / Enforced Policy</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:var(--zt-sky);"></span>Continuous Telemetry / Vault</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:var(--attack-red);"></span>Blocked Vector</span>
+          `;
+        }
+      }
+
+      /* =====================================================================
+         LinkedIn Carousel Deck Generator
+         ===================================================================== */
+      function renderCarouselDeck() {
+        const container = document.getElementById("carouselFramesContainer");
+        if (!container) return;
+        container.innerHTML = "";
+
+        STEPS.forEach((step, idx) => {
+          const showAttack = state.deckFilter === "both" || state.deckFilter === "attack";
+          const showZt = state.deckFilter === "both" || state.deckFilter === "zt";
+
+          const frame = document.createElement("article");
+          frame.className = "slide-frame";
+
+          const attackData = step.attack;
+          const ztData = step.zt;
+          const primaryMode = state.deckFilter === "zt" ? "zt" : "attack";
+
+          let bottomGridHtml = "";
+          if (showAttack && showZt) {
+            bottomGridHtml = `
+              <div class="slide-bottom-grid">
+                <div class="slide-callout-box attack">
+                  <div class="slide-callout-title">🔴 Observed Attack Path</div>
+                  <p class="slide-callout-body"><strong>${escapeXml(attackData.heading)}:</strong> ${escapeXml(attackData.body)}</p>
+                </div>
+                <div class="slide-callout-box zt">
+                  <div class="slide-callout-title">🛡️ Zero Trust &amp; EZ Start Control</div>
+                  <p class="slide-callout-body"><strong>${escapeXml(ztData.heading)}:</strong> ${escapeXml(ztData.body)}</p>
+                </div>
+              </div>`;
+          } else if (showAttack) {
+            bottomGridHtml = `
+              <div class="slide-bottom-grid" style="grid-template-columns:1fr;">
+                <div class="slide-callout-box attack">
+                  <div class="slide-callout-title">🔴 Observed Attack Path</div>
+                  <p class="slide-callout-body"><strong>${escapeXml(attackData.heading)}:</strong> ${escapeXml(attackData.body)}</p>
+                </div>
+              </div>`;
+          } else {
+            bottomGridHtml = `
+              <div class="slide-bottom-grid" style="grid-template-columns:1fr;">
+                <div class="slide-callout-box zt">
+                  <div class="slide-callout-title">🛡️ Zero Trust &amp; EZ Start Control</div>
+                  <p class="slide-callout-body"><strong>${escapeXml(ztData.heading)}:</strong> ${escapeXml(ztData.body)}</p>
+                </div>
+              </div>`;
+          }
+
+          frame.innerHTML = `
+            <div>
+              <div class="slide-top">
+                <span class="slide-brand">oztp.org &middot; FortiBleed Perimeter Case Study</span>
+                <span class="slide-counter">Slide 0${idx + 1} of 05</span>
+              </div>
+              <h2 class="slide-title">Step ${step.id}: ${escapeXml(step.fullTitle)}</h2>
+              <div class="slide-diagram-box">
+                ${buildFlowSVG(step, primaryMode, true)}
+              </div>
+              ${bottomGridHtml}
+            </div>
+            <div class="slide-footer">
+              <span>Open Zero Trust Project (OZTP) &middot; Grounded Threat Advisory</span>
+              <span>Ref: CISA June 18, 2026 Alert &middot; EZ Start Tiers 1–3</span>
+            </div>
+          `;
+
+          container.appendChild(frame);
+        });
+      }
+
+      /* =====================================================================
+         Event Listeners
+         ===================================================================== */
+      function setupEvents() {
+        // Mode buttons
+        document.getElementById("modeAttackBtn").addEventListener("click", () => {
+          state.mode = "attack";
+          updateView();
+        });
+
+        document.getElementById("modeZtBtn").addEventListener("click", () => {
+          state.mode = "zt";
+          updateView();
+        });
+
+        // Prev / Next
+        document.getElementById("prevBtn").addEventListener("click", () => {
+          if (state.stepIndex > 0) {
+            state.stepIndex--;
+            updateView();
+          }
+        });
+
+        document.getElementById("nextBtn").addEventListener("click", () => {
+          if (state.stepIndex < STEPS.length - 1) {
+            state.stepIndex++;
+            updateView();
+          }
+        });
+
+        // Keyboard arrows
+        document.addEventListener("keydown", (e) => {
+          if (state.carouselMode) return;
+          if (e.key === "ArrowLeft" && state.stepIndex > 0) {
+            state.stepIndex--;
+            updateView();
+          } else if (e.key === "ArrowRight" && state.stepIndex < STEPS.length - 1) {
+            state.stepIndex++;
+            updateView();
+          }
+        });
+
+        // Carousel View Toggle
+        const carouselBtn = document.getElementById("carouselToggleBtn");
+        const appShell = document.getElementById("appShell");
+
+        carouselBtn.addEventListener("click", () => {
+          state.carouselMode = !state.carouselMode;
+          appShell.classList.toggle("carousel-mode", state.carouselMode);
+          carouselBtn.classList.toggle("active", state.carouselMode);
+          carouselBtn.setAttribute("aria-pressed", state.carouselMode);
+
+          const label = document.getElementById("carouselToggleLabel");
+          label.textContent = state.carouselMode ? "Interactive View" : "Carousel Slides";
+
+          if (state.carouselMode) {
+            renderCarouselDeck();
+          }
+        });
+
+        // Carousel Filters
+        const deckFilters = [
+          { btn: "deckViewBothBtn", val: "both" },
+          { btn: "deckViewAttackBtn", val: "attack" },
+          { btn: "deckViewZtBtn", val: "zt" }
+        ];
+
+        deckFilters.forEach((item) => {
+          const el = document.getElementById(item.btn);
+          if (!el) return;
+          el.addEventListener("click", () => {
+            state.deckFilter = item.val;
+            deckFilters.forEach((f) => document.getElementById(f.btn).classList.toggle("active", f.val === item.val));
+            renderCarouselDeck();
+          });
+        });
+
+        // Print
+        document.getElementById("printDeckBtn").addEventListener("click", () => {
+          window.print();
+        });
+
+        // Theme Toggle
+        document.getElementById("themeToggleBtn").addEventListener("click", () => {
+          const current = document.documentElement.getAttribute("data-theme") || "light";
+          const next = current === "dark" ? "light" : "dark";
+          applyTheme(next);
+        });
+      }
+
+      /* =====================================================================
+         Init
+         ===================================================================== */
+      initTheme();
+      setupEvents();
+      updateView();
+    })();
+  </script>
+</body>
+</html>

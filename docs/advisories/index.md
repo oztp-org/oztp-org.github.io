@@ -36,10 +36,10 @@ Each advisory covers an active or recent cyber incident affecting real organizat
 | Advisory | Date | Status | Affected |
 |----------|------|--------|---------|
 | [PHP - 2026 Vulnerabilities and Supply Chain Exposure](php-vulnerabilities.md) | June 2026 | *ACTIVE* | Web Servers, Development Environments |
-| [FortiBleed — Mass Credential Exposure on Fortinet Devices](fortinet-fortibleed-2026-06.md) | June 2026 | **ACTIVE** | Firewall & VPN Operators, All Sectors |
+| [FortiBleed — Mass Credential Exposure on Fortinet Devices](fortinet-fortibleed-2026-06.md) &nbsp; <a href="/step-throughs/fortibleed/" class="c2a-table-badge" target="_blank" rel="noopener">⚡ Step-Through ↗</a> | June 2026 | **ACTIVE** | Firewall & VPN Operators, All Sectors |
 | [YellowKey — BitLocker Bypass via WinRE](yellowkey-2026-05.md) | May 2026 | **UNPATCHED** | All Windows Organizations |
 | [Canvas LMS Breach — ShinyHunters](canvas-2026-05.md) | May 2026 | **ACTIVE** | K-12, Higher Ed worldwide |
-| [ConnectWise Cloud Backup OAuth Compromise](/step-throughs/connectwise-oauth/) | October 2026 | **SUPPLY CHAIN** | Cloud MSPs, M365 Tenants Globally |
+| [ConnectWise Cloud Backup OAuth Compromise](#card-connectwise) &nbsp; <a href="/step-throughs/connectwise-oauth/" class="c2a-table-badge" target="_blank" rel="noopener">⚡ Step-Through ↗</a> | October 2026 | **SUPPLY CHAIN** | Cloud MSPs, M365 Tenants Globally |
 
 <details class="c2a-card" id="card-php" markdown="1">
 <summary class="c2a-card__summary">
@@ -105,6 +105,7 @@ Each advisory covers an active or recent cyber incident affecting real organizat
       <span class="c2a-pill c2a-pill--sector">Firewall &amp; VPN Operators</span>
       <a href="../ez-start/#phase-1-identity-device-gate" class="c2a-tag c2a-tag--tier1">Tier 1: Phishing-Resistant MFA</a>
       <a href="../ez-start/#phase-2-access-blast-radius" class="c2a-tag c2a-tag--tier2">Tier 2: Zero Standing Admin</a>
+      <a href="/step-throughs/fortibleed/" class="c2a-tag c2a-tag--stepthrough" target="_blank" rel="noopener">⚡ Interactive Step-Through ↗</a>
     </div>
     <h3 class="c2a-card__title">FortiBleed — Mass Credential Exposure on Internet-Facing Fortinet Devices</h3>
     <p class="c2a-card__hook">Over 86,644 Fortinet firewalls and VPN gateways exposed with active credentials circulating; no software patch closes this credential exposure—only session revocation, credential reset, and removing management planes from the public web resolve it.</p>
@@ -138,9 +139,27 @@ Each advisory covers an active or recent cyber incident affecting real organizat
 
 </div>
 
+<div class="c2a-stepthrough" data-stepthrough-src="/step-throughs/fortibleed/" data-stepthrough-title="FortiBleed Credential Exposure Step-Through">
+  <div class="c2a-stepthrough__header">
+    <strong class="c2a-section-title">⚡ Interactive Attack Path vs. Zero Trust Step-Through</strong>
+  </div>
+  <p class="c2a-stepthrough__desc">Walk through the June 2026 Fortinet perimeter credential exposure step-by-step. Contrast the attacker's gateway discovery, credential reuse, and offline hash cracking against Zero Trust &amp; EZ Start Tier 1–3 controls.</p>
+  <div class="c2a-stepthrough__controls">
+    <button type="button" class="c2a-btn--stepthrough" data-c2a-action="mount-stepthrough" aria-expanded="false">
+      <span class="c2a-btn__icon">▶</span>
+      <span class="c2a-btn__text">Open Interactive Step-Through</span>
+    </button>
+    <a href="/step-throughs/fortibleed/" class="c2a-fallback-link" target="_blank" rel="noopener">Open in standalone tab ↗</a>
+  </div>
+  <div class="c2a-stepthrough__stage" hidden>
+    <!-- Iframe is dynamically mounted here on demand to guarantee zero initial network requests -->
+  </div>
+</div>
+
 <div class="c2a-card__footer">
   <div class="c2a-card__links-left">
     <a href="fortinet-fortibleed-2026-06.md" class="c2a-link-button c2a-link-button--primary">Read Full Advisory →</a>
+    <a href="/step-throughs/fortibleed/" class="c2a-link-button c2a-link-button--secondary" target="_blank" rel="noopener">Interactive Standalone ↗</a>
   </div>
   <div class="c2a-card__links-right">
     <span class="c2a-card__date">Source: CISA Alert (June 18, 2026)</span>
@@ -270,6 +289,7 @@ Each advisory covers an active or recent cyber incident affecting real organizat
       <span class="c2a-pill c2a-pill--sector">Cloud MSPs &amp; M365 Tenants</span>
       <a href="../ez-start/#phase-2-access-blast-radius" class="c2a-tag c2a-tag--tier2">Tier 2: Zero Standing Admin</a>
       <a href="../ez-start/#phase-3-visibility-recovery" class="c2a-tag c2a-tag--tier3">Tier 3: Machine Identity Posture</a>
+      <a href="/step-throughs/connectwise-oauth/" class="c2a-tag c2a-tag--stepthrough" target="_blank" rel="noopener">⚡ Interactive Step-Through ↗</a>
     </div>
     <h3 class="c2a-card__title">ConnectWise Cloud Backup (SkyKick) OAuth Supply-Chain Breach</h3>
     <p class="c2a-card__hook">Threat actor Storm-0940 leveraged stolen multi-tenant OAuth application credentials and agentic AI tooling to enumerate customer Microsoft 365 tenants and establish backdoor persistence across 173+ organizations.</p>

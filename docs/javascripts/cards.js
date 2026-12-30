@@ -139,6 +139,46 @@
     });
   }
 
+  /**
+   * Anchor link listener for auto-expanding cards targeted by hash (e.g. from Active Advisories table)
+   */
+  if (!window.__c2aHashBound) {
+    window.__c2aHashBound = true;
+
+    function expandTargetCard(targetId) {
+      if (!targetId) return;
+      const card = document.getElementById(targetId);
+      if (card && card.tagName === "DETAILS" && card.classList.contains("c2a-card")) {
+        card.open = true;
+        const summary = card.querySelector(".c2a-card__summary") || card.querySelector("summary");
+        if (summary) {
+          summary.setAttribute("aria-expanded", "true");
+        }
+      }
+    }
+
+    document.addEventListener("click", function (e) {
+      const link = e.target.closest("a[href^='#card-']");
+      if (link) {
+        const href = link.getAttribute("href");
+        const targetId = href ? href.slice(1) : "";
+        expandTargetCard(targetId);
+      }
+    });
+
+    window.addEventListener("hashchange", function () {
+      if (window.location.hash && window.location.hash.startsWith("#card-")) {
+        expandTargetCard(window.location.hash.slice(1));
+      }
+    });
+
+    if (window.location.hash && window.location.hash.startsWith("#card-")) {
+      setTimeout(function () {
+        expandTargetCard(window.location.hash.slice(1));
+      }, 50);
+    }
+  }
+
   // ── MkDocs Material Navigation Hook ──────────────────────────────────────
   // document$ emits on initial load and every instant navigation transition
   if (typeof document$ !== "undefined") {
