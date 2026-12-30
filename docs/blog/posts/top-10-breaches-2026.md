@@ -109,7 +109,7 @@ Yet across the board, the controls that disrupt these attack vectors are neither
 ## 9. ConnectWise Cloud Backup (SkyKick) OAuth Supply-Chain Breach
 
 * **Sector & Scale:** Cloud MSP Supply Chain · 173+ Microsoft 365 tenants compromised (2,250+ targeted)
-* **What Happened:** Threat actor Storm-0940 leveraged the agentic AI tool ARTEX alongside a compromised ConnectWise OAuth application service principal to rapidly enumerate tenants, escalate to Global Admin, and implant backdoor credentials across M365 environments.
+* **What Happened:** Threat actor Storm-0940 leveraged the agentic AI tool ARTEX alongside a compromised ConnectWise OAuth application service principal to rapidly enumerate tenants, escalate to Global Admin, and implant backdoor credentials across M365 environments. *(See our [ConnectWise Cloud Backup OAuth Compromise](/step-throughs/connectwise-oauth/) interactive step-through.)*
 * **Disruptive EZ Start Controls:**
   * **[Top 10 Control #10 — Non-Human Identity Security](../../top10.md#10-machines-have-identities-too-secure-them):** Mandates continuous posture checks and certificate-based authentication for service principals; eliminates standing multi-tenant application credentials.
   * **[Step 2.1 & Step 2.3 — Least Privilege & Zero Standing Root](../../ez-start.md#phase-2-access-blast-radius):** Eliminates broad OAuth scopes (such as `Directory.AccessAsUser.All`) and standing Global Administrator assignments, requiring scoped JIT elevation.
