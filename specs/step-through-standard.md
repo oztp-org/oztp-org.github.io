@@ -10,10 +10,11 @@ Standardize every future incident step-through in `oztp-org/oztp-org.github.io` 
 ## 2. UI & Content Structure
 - **Shell parity:** 5-step flow strip, **Attack Path** vs. **With Zero Trust Principles** toggle, light/dark theme toggle, `←`/`→` keyboard support, and **Carousel Slides** / print view.
 - **Vendor-neutral framing:** Keep step titles, diagrams, and mitigations vendor-neutral.
-- **Tier 1–3 mapping:** Tag each step's mitigation panel with its primary EZ Start tier:
-  - Tier 1: `/ez-start/#phase-1-identity-device-gate`
-  - Tier 2: `/ez-start/#phase-2-access-blast-radius`
-  - Tier 3: `/ez-start/#phase-3-visibility-recovery`
+- **Posture Tier mapping:** Tag each step's mitigation panel with its standardized posture tier:
+  - Tier 0: Legacy (unmitigated attack state / perimeter trust)
+  - Tier 1: Foundations (`/ez-start/#phase-1-identity-device-gate`)
+  - Tier 2: Enforced (`/ez-start/#phase-2-access-blast-radius`)
+  - Tier 3: Continuous (`/ez-start/#phase-3-visibility-recovery`)
 - **Footer slots:** Compact grounded timeline (dates, scope, attribution) plus a **Related EZ Start Controls** bar linking Tier 1–3 and `/top10/`.
 
 ## 3. Integration & QA

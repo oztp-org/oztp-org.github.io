@@ -600,6 +600,16 @@
       transition: all 0.15s ease;
     }
 
+    .tier-link-badge.tier0 {
+      background: rgba(220, 38, 38, 0.1);
+      color: #dc2626;
+      border: 1px solid rgba(220, 38, 38, 0.3);
+    }
+    .tier-link-badge.tier0:hover {
+      background: #dc2626;
+      color: #ffffff;
+    }
+
     .tier-link-badge.tier1 {
       background: rgba(19, 122, 99, 0.1);
       color: #137a63;
@@ -1144,7 +1154,7 @@
           <div class="side-card-body">
             <div class="step-meta-row">
               <span class="principle-tag" id="principleTag">Perimeter Trust &amp; Exposed Interfaces</span>
-              <a href="/ez-start/#phase-2-access-blast-radius" target="_blank" rel="noopener" class="tier-link-badge tier2" id="tierBadge">Tier 2: Isolation</a>
+              <a href="/ez-start/#phase-2-access-blast-radius" target="_blank" rel="noopener" class="tier-link-badge tier2" id="tierBadge">Tier 2: Enforced</a>
             </div>
             <h2 class="side-card-heading" id="sideCardTitle">Exposed Management &amp; VPN Gateways</h2>
             <p class="side-card-text" id="sideCardBody"></p>
@@ -1195,19 +1205,23 @@
         </div>
         <div class="related-controls-grid">
           <div class="control-item">
+            <strong>Tier 0 (Legacy State):</strong>
+            <span>Perimeter trust, default unrotated credentials, and unsegmented lateral traversal.</span>
+          </div>
+          <div class="control-item">
             <strong>Tier 1 (Foundations):</strong>
             <a href="/ez-start/#phase-1-identity-device-gate" target="_blank" rel="noopener">Step 1.1 Phishing-Resistant MFA</a> &middot;
             <a href="/ez-start/#phase-1-identity-device-gate" target="_blank" rel="noopener">Step 1.3 Session Hygiene &amp; Revocation</a> &middot;
             <a href="/ez-start/#phase-1-identity-device-gate" target="_blank" rel="noopener">Step 1.4 Hardened Cryptography</a>
           </div>
           <div class="control-item">
-            <strong>Tier 2 (Blast Radius):</strong>
+            <strong>Tier 2 (Enforced):</strong>
             <a href="/ez-start/#phase-2-access-blast-radius" target="_blank" rel="noopener">Step 2.2 Control-Plane Isolation (ZTNA)</a> &middot;
             <a href="/ez-start/#phase-2-access-blast-radius" target="_blank" rel="noopener">Step 2.3 Zero Standing Admin</a> &middot;
             <a href="/ez-start/#phase-2-access-blast-radius" target="_blank" rel="noopener">Step 2.4 Microsegmentation</a>
           </div>
           <div class="control-item">
-            <strong>Tier 3 (Visibility):</strong>
+            <strong>Tier 3 (Continuous):</strong>
             <a href="/ez-start/#phase-3-visibility-recovery" target="_blank" rel="noopener">Step 3.1 Tamper-Resistant Logging</a> &middot;
             <a href="/ez-start/#phase-3-visibility-recovery" target="_blank" rel="noopener">Step 3.2 Real-Time Anomaly Alerting</a>
           </div>
@@ -1266,7 +1280,7 @@
           shortTitle: "Exposed Management Gateways",
           fullTitle: "Exposed Management & VPN Gateways",
           stageNote: "Stage 1: Ingress & Discovery",
-          tier: { label: "Tier 2: Isolation", url: "/ez-start/#phase-2-access-blast-radius", cls: "tier2" },
+          tier: { label: "Tier 2: Enforced", url: "/ez-start/#phase-2-access-blast-radius", cls: "tier2" },
           attack: {
             tone: "amber",
             statusBadge: "Exposed Portals",
@@ -1313,7 +1327,7 @@
           shortTitle: "Credential Reuse & Stuffing",
           fullTitle: "Automated Credential Reuse & Default Accounts",
           stageNote: "Stage 2: Authentication Wave",
-          tier: { label: "Tier 1: Phishing-Resistant MFA", url: "/ez-start/#phase-1-identity-device-gate", cls: "tier1" },
+          tier: { label: "Tier 1: Foundations", url: "/ez-start/#phase-1-identity-device-gate", cls: "tier1" },
           attack: {
             tone: "red",
             statusBadge: "Stuffing Wave",
@@ -1360,7 +1374,7 @@
           shortTitle: "Offline Hash Cracking",
           fullTitle: "Offline Cracking of Intercepted VPN Hashes",
           stageNote: "Stage 3: Hash Extraction & Cracking",
-          tier: { label: "Tier 1: Modern Crypto", url: "/ez-start/#phase-1-identity-device-gate", cls: "tier1" },
+          tier: { label: "Tier 1: Foundations", url: "/ez-start/#phase-1-identity-device-gate", cls: "tier1" },
           attack: {
             tone: "red",
             statusBadge: "Hashes Cracked",
@@ -1407,7 +1421,7 @@
           shortTitle: "Perimeter Admin Takeover",
           fullTitle: "Administrative Compromise & Persistent Sessions",
           stageNote: "Stage 4: Admin Foothold & Persistence",
-          tier: { label: "Tier 1: Ephemeral Sessions", url: "/ez-start/#phase-1-identity-device-gate", cls: "tier1" },
+          tier: { label: "Tier 1: Foundations", url: "/ez-start/#phase-1-identity-device-gate", cls: "tier1" },
           attack: {
             tone: "red",
             statusBadge: "Perimeter Root",
@@ -1454,7 +1468,7 @@
           shortTitle: "Assume Breach & Microsegmentation",
           fullTitle: "Perimeter Trust Assumption & Blast Radius",
           stageNote: "Stage 5: Blast Radius & Containment",
-          tier: { label: "Tier 2: Microsegmentation", url: "/ez-start/#phase-2-access-blast-radius", cls: "tier2" },
+          tier: { label: "Tier 2: Enforced", url: "/ez-start/#phase-2-access-blast-radius", cls: "tier2" },
           attack: {
             tone: "red",
             statusBadge: "Network Pivot",
@@ -1815,6 +1829,11 @@
           tierBadge.className = "tier-link-badge " + step.tier.cls;
           tierBadge.href = step.tier.url;
           tierBadge.textContent = step.tier.label + " ↗";
+        } else if (state.mode === "attack") {
+          tierBadge.style.display = "inline-flex";
+          tierBadge.className = "tier-link-badge tier0";
+          tierBadge.href = "/ez-start/#traditional-perimeter-security-implicit-trust-standing-privileges";
+          tierBadge.textContent = "Tier 0: Legacy ↗";
         } else {
           tierBadge.style.display = "none";
         }

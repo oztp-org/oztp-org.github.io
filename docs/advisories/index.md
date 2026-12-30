@@ -48,8 +48,8 @@ Each advisory covers an active or recent cyber incident affecting real organizat
       <span class="c2a-card__date">June 2026</span>
       <span class="c2a-pill c2a-pill--active">Active / Guidance</span>
       <span class="c2a-pill c2a-pill--sector">Web Application Environments</span>
-      <a href="../ez-start/#phase-1-identity-device-gate" class="c2a-tag c2a-tag--tier1">Tier 1: Asset Inventory</a>
-      <a href="../ez-start/#phase-2-access-blast-radius" class="c2a-tag c2a-tag--tier2">Tier 2: Least Privilege &amp; Isolation</a>
+      <a href="../ez-start/#phase-1-identity-device-gate" class="c2a-tag c2a-tag--tier1">Tier 1: Foundations</a>
+      <a href="../ez-start/#phase-2-access-blast-radius" class="c2a-tag c2a-tag--tier2">Tier 2: Enforced</a>
     </div>
     <h3 class="c2a-card__title">PHP — Vulnerabilities &amp; Supply Chain Exposure</h3>
     <p class="c2a-card__hook">Automated exploitation of PHP runtime and extension deserialization flaws; lateral movement contained through unprivileged worker execution and application tier microsegmentation.</p>
@@ -103,8 +103,8 @@ Each advisory covers an active or recent cyber incident affecting real organizat
       <span class="c2a-card__date">June 2026</span>
       <span class="c2a-pill c2a-pill--active">Active — No Patch Applies</span>
       <span class="c2a-pill c2a-pill--sector">Firewall &amp; VPN Operators</span>
-      <a href="../ez-start/#phase-1-identity-device-gate" class="c2a-tag c2a-tag--tier1">Tier 1: Phishing-Resistant MFA</a>
-      <a href="../ez-start/#phase-2-access-blast-radius" class="c2a-tag c2a-tag--tier2">Tier 2: Zero Standing Admin</a>
+      <a href="../ez-start/#phase-1-identity-device-gate" class="c2a-tag c2a-tag--tier1">Tier 1: Foundations</a>
+      <a href="../ez-start/#phase-2-access-blast-radius" class="c2a-tag c2a-tag--tier2">Tier 2: Enforced</a>
       <a href="/step-throughs/fortibleed/" class="c2a-tag c2a-tag--stepthrough" target="_blank" rel="noopener">⚡ Interactive Step-Through ↗</a>
     </div>
     <h3 class="c2a-card__title">FortiBleed — Mass Credential Exposure on Internet-Facing Fortinet Devices</h3>
@@ -176,8 +176,8 @@ Each advisory covers an active or recent cyber incident affecting real organizat
       <span class="c2a-card__date">May 2026</span>
       <span class="c2a-pill c2a-pill--unpatched">Unpatched Zero-Day</span>
       <span class="c2a-pill c2a-pill--sector">All Windows Organizations</span>
-      <a href="../ez-start/#phase-1-identity-device-gate" class="c2a-tag c2a-tag--tier1">Tier 1: Hardware Disk Encryption</a>
-      <a href="../ez-start/#phase-2-access-blast-radius" class="c2a-tag c2a-tag--tier2">Tier 2: Host Boundary &amp; Hardening</a>
+      <a href="../ez-start/#phase-1-identity-device-gate" class="c2a-tag c2a-tag--tier1">Tier 1: Foundations</a>
+      <a href="../ez-start/#phase-2-access-blast-radius" class="c2a-tag c2a-tag--tier2">Tier 2: Enforced</a>
     </div>
     <h3 class="c2a-card__title">YellowKey — BitLocker Bypass via WinRE</h3>
     <p class="c2a-card__hook">Public proof-of-concept exploit defeating TPM-only BitLocker encryption on Windows 11 and Server via crafted USB recovery environment; mitigated by enforcing TPM + startup PIN.</p>
@@ -230,9 +230,9 @@ Each advisory covers an active or recent cyber incident affecting real organizat
       <span class="c2a-card__date">May 2026</span>
       <span class="c2a-pill c2a-pill--active">Active Incident</span>
       <span class="c2a-pill c2a-pill--sector">K-12 &amp; Higher Education</span>
-      <a href="../ez-start/#phase-1-identity-device-gate" class="c2a-tag c2a-tag--tier1">Tier 1: Identity Gate</a>
-      <a href="../ez-start/#phase-2-access-blast-radius" class="c2a-tag c2a-tag--tier2">Tier 2: Least Privilege</a>
-      <a href="../ez-start/#phase-3-visibility-recovery" class="c2a-tag c2a-tag--tier3">Tier 3: Audit Logging</a>
+      <a href="../ez-start/#phase-1-identity-device-gate" class="c2a-tag c2a-tag--tier1">Tier 1: Foundations</a>
+      <a href="../ez-start/#phase-2-access-blast-radius" class="c2a-tag c2a-tag--tier2">Tier 2: Enforced</a>
+      <a href="../ez-start/#phase-3-visibility-recovery" class="c2a-tag c2a-tag--tier3">Tier 3: Continuous</a>
     </div>
     <h3 class="c2a-card__title">Canvas LMS Breach — ShinyHunters Extortion Campaign</h3>
     <p class="c2a-card__hook">Exfiltration of personal records affecting 275M users across 8,800 institutions worldwide; requires immediate tenant scoping, session revocation, and extortion response defense.</p>
@@ -287,8 +287,8 @@ Each advisory covers an active or recent cyber incident affecting real organizat
       <span class="c2a-card__date">October 2026</span>
       <span class="c2a-pill c2a-pill--active">Supply Chain Compromise</span>
       <span class="c2a-pill c2a-pill--sector">Cloud MSPs &amp; M365 Tenants</span>
-      <a href="../ez-start/#phase-2-access-blast-radius" class="c2a-tag c2a-tag--tier2">Tier 2: Zero Standing Admin</a>
-      <a href="../ez-start/#phase-3-visibility-recovery" class="c2a-tag c2a-tag--tier3">Tier 3: Machine Identity Posture</a>
+      <a href="../ez-start/#phase-2-access-blast-radius" class="c2a-tag c2a-tag--tier2">Tier 2: Enforced</a>
+      <a href="../ez-start/#phase-3-visibility-recovery" class="c2a-tag c2a-tag--tier3">Tier 3: Continuous</a>
       <a href="/step-throughs/connectwise-oauth/" class="c2a-tag c2a-tag--stepthrough" target="_blank" rel="noopener">⚡ Interactive Step-Through ↗</a>
     </div>
     <h3 class="c2a-card__title">ConnectWise Cloud Backup (SkyKick) OAuth Supply-Chain Breach</h3>
@@ -368,9 +368,9 @@ Federal guidance and threat intelligence translated into ZT action steps.
       <span class="c2a-card__date">June 2026</span>
       <span class="c2a-pill c2a-pill--ongoing">Ongoing Nation-State Threat</span>
       <span class="c2a-pill c2a-pill--sector">Critical Infrastructure &amp; OT/ICS</span>
-      <a href="../ez-start/#phase-1-identity-device-gate" class="c2a-tag c2a-tag--tier1">Tier 1: Gateway MFA</a>
-      <a href="../ez-start/#phase-2-access-blast-radius" class="c2a-tag c2a-tag--tier2">Tier 2: Network Microsegmentation</a>
-      <a href="../ez-start/#phase-3-visibility-recovery" class="c2a-tag c2a-tag--tier3">Tier 3: Immutable Backups</a>
+      <a href="../ez-start/#phase-1-identity-device-gate" class="c2a-tag c2a-tag--tier1">Tier 1: Foundations</a>
+      <a href="../ez-start/#phase-2-access-blast-radius" class="c2a-tag c2a-tag--tier2">Tier 2: Enforced</a>
+      <a href="../ez-start/#phase-3-visibility-recovery" class="c2a-tag c2a-tag--tier3">Tier 3: Continuous</a>
     </div>
     <h3 class="c2a-card__title">CISA ZT for OT — Volt Typhoon &amp; the IT/OT Trust Gap</h3>
     <p class="c2a-card__hook">State-sponsored actors prepositioning inside critical infrastructure using Living-off-the-Land techniques and shared Active Directory identities; requires dismantling implicit trust between IT networks and operational control planes.</p>
@@ -430,9 +430,9 @@ Federal guidance and threat intelligence translated into ZT action steps.
       <span class="c2a-card__date">May 2026</span>
       <span class="c2a-pill c2a-pill--lessons">Lessons Learned</span>
       <span class="c2a-pill c2a-pill--sector">All Organizations</span>
-      <a href="../ez-start/#phase-1-identity-device-gate" class="c2a-tag c2a-tag--tier1">Tier 1: Device Posture &amp; Encryption</a>
-      <a href="../ez-start/#phase-2-access-blast-radius" class="c2a-tag c2a-tag--tier2">Tier 2: Privileged Account Separation</a>
-      <a href="../ez-start/#phase-3-visibility-recovery" class="c2a-tag c2a-tag--tier3">Tier 3: Immutable Backups</a>
+      <a href="../ez-start/#phase-1-identity-device-gate" class="c2a-tag c2a-tag--tier1">Tier 1: Foundations</a>
+      <a href="../ez-start/#phase-2-access-blast-radius" class="c2a-tag c2a-tag--tier2">Tier 2: Enforced</a>
+      <a href="../ez-start/#phase-3-visibility-recovery" class="c2a-tag c2a-tag--tier3">Tier 3: Continuous</a>
     </div>
     <h3 class="c2a-card__title">LastPass Supply Chain Breach — Password Manager Risk</h3>
     <p class="c2a-card__hook">Two-stage developer endpoint compromise led to cloud backup theft and offline vault cracking ($150M+ drained); demonstrates why password vaults without hardware keys and zero standing privileges remain high-value single points of failure.</p>

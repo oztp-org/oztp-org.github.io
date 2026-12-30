@@ -186,6 +186,16 @@ summary.c2a-card__summary:focus-visible {
   white-space: nowrap;
 }
 
+.c2a-tag--tier0 {
+  background: rgba(220, 38, 38, 0.08);
+  color: #b91c1c !important;
+  border: 1px solid rgba(220, 38, 38, 0.28);
+}
+.c2a-tag--tier0:hover {
+  background: #b91c1c;
+  color: #ffffff !important;
+}
+
 .c2a-tag--tier1 {
   background: var(--oztp-wintergreen-light, rgba(19, 122, 99, 0.08));
   color: var(--oztp-wintergreen, #137a63) !important;
@@ -213,6 +223,16 @@ summary.c2a-card__summary:focus-visible {
 }
 .c2a-tag--tier3:hover {
   background: #7c3aed;
+  color: #ffffff !important;
+}
+
+[data-md-color-scheme="slate"] .c2a-tag--tier0 {
+  background: rgba(248, 113, 113, 0.14);
+  color: #fca5a5 !important;
+  border-color: rgba(248, 113, 113, 0.32);
+}
+[data-md-color-scheme="slate"] .c2a-tag--tier0:hover {
+  background: #dc2626;
   color: #ffffff !important;
 }
 
