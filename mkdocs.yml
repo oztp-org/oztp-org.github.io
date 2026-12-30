@@ -53,10 +53,12 @@ theme:
 
 extra_css:
   - stylesheets/extra.css
+  - stylesheets/cards.css
 
 extra_javascript:
   - javascripts/extra.js
   - javascripts/lab-launcher.js
+  - javascripts/cards.js
 
 markdown_extensions:
   - admonition

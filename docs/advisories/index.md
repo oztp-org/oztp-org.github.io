@@ -39,6 +39,299 @@ Each advisory covers an active or recent cyber incident affecting real organizat
 | [FortiBleed — Mass Credential Exposure on Fortinet Devices](fortinet-fortibleed-2026-06.md) | June 2026 | **ACTIVE** | Firewall & VPN Operators, All Sectors |
 | [YellowKey — BitLocker Bypass via WinRE](yellowkey-2026-05.md) | May 2026 | **UNPATCHED** | All Windows Organizations |
 | [Canvas LMS Breach — ShinyHunters](canvas-2026-05.md) | May 2026 | **ACTIVE** | K-12, Higher Ed worldwide |
+| [ConnectWise Cloud Backup OAuth Compromise](/step-throughs/connectwise-oauth/) | October 2026 | **SUPPLY CHAIN** | Cloud MSPs, M365 Tenants Globally |
+
+<details class="c2a-card" id="card-php" markdown="1">
+<summary class="c2a-card__summary">
+  <div class="c2a-card__summary-main">
+    <div class="c2a-card__meta">
+      <span class="c2a-card__date">June 2026</span>
+      <span class="c2a-pill c2a-pill--active">Active / Guidance</span>
+      <span class="c2a-pill c2a-pill--sector">Web Application Environments</span>
+      <a href="../ez-start/#phase-1-identity-device-gate" class="c2a-tag c2a-tag--tier1">Tier 1: Asset Inventory</a>
+      <a href="../ez-start/#phase-2-access-blast-radius" class="c2a-tag c2a-tag--tier2">Tier 2: Least Privilege &amp; Isolation</a>
+    </div>
+    <h3 class="c2a-card__title">PHP — Vulnerabilities &amp; Supply Chain Exposure</h3>
+    <p class="c2a-card__hook">Automated exploitation of PHP runtime and extension deserialization flaws; lateral movement contained through unprivileged worker execution and application tier microsegmentation.</p>
+  </div>
+  <div class="c2a-card__toggle-hint">
+    <span>Briefing</span>
+    <svg class="c2a-card__chevron" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+  </div>
+</summary>
+
+<div class="c2a-card__body" id="card-php-body" markdown="1">
+
+<div class="c2a-actions-box" markdown="1">
+
+**🔴 Immediate Actions (Within 24 Hours)**
+
+- **Inventory Runtimes & Frameworks:** Catalog every active PHP runtime, Composer dependency, and web extension across production and staging.
+- **Apply Urgent Patches:** Update core interpreters (PHP 8.x) and critical frameworks (Laravel, Symfony, CMS plugins) to latest vendor releases.
+- **Enforce File Execution Restrictions:** Disable write-and-execute permissions on upload directories (`/uploads`, `/var/www/html`) in Nginx/Apache.
+- **Audit Process Spawning:** Inspect web server access logs for anomalous POST payloads and unexpected child processes under `www-data` or `apache`.
+
+</div>
+
+<div class="c2a-controls-box" markdown="1">
+
+**🛡️ Zero Trust Controls &amp; Framework Mapping**
+
+- **NIST SP 800-207 (Micro-Segmentation &amp; Least Privilege):** Isolate the PHP web tier from database clusters; execute PHP-FPM under dedicated non-root accounts.
+- **CIS Controls v8 (Control 7 — Continuous Vulnerability Management):** Enforce automated `composer audit` and SCA dependency scanning in CI/CD pipelines.
+- **CISA Zero Trust Maturity Model (Applications):** Implement continuous workload runtime monitoring and out-of-band behavioral alerting.
+- **OZTP Top 10 Alignment:** [Control #5 (Application Control)](../top10.md#5-control-what-software-can-run) &middot; [Control #6 (Least Privilege)](../top10.md#6-give-everyone-the-minimum-access-they-need).
+
+</div>
+
+<div class="c2a-card__footer">
+  <div class="c2a-card__links-left">
+    <a href="php-vulnerabilities.md" class="c2a-link-button c2a-link-button--primary">Read Full Advisory →</a>
+  </div>
+  <div class="c2a-card__links-right">
+    <span class="c2a-card__date">Ref: CVE-2026 Tracking</span>
+  </div>
+</div>
+
+</div>
+</details>
+
+<details class="c2a-card" id="card-fortinet" markdown="1">
+<summary class="c2a-card__summary">
+  <div class="c2a-card__summary-main">
+    <div class="c2a-card__meta">
+      <span class="c2a-card__date">June 2026</span>
+      <span class="c2a-pill c2a-pill--active">Active — No Patch Applies</span>
+      <span class="c2a-pill c2a-pill--sector">Firewall &amp; VPN Operators</span>
+      <a href="../ez-start/#phase-1-identity-device-gate" class="c2a-tag c2a-tag--tier1">Tier 1: Phishing-Resistant MFA</a>
+      <a href="../ez-start/#phase-2-access-blast-radius" class="c2a-tag c2a-tag--tier2">Tier 2: Zero Standing Admin</a>
+    </div>
+    <h3 class="c2a-card__title">FortiBleed — Mass Credential Exposure on Internet-Facing Fortinet Devices</h3>
+    <p class="c2a-card__hook">Over 86,644 Fortinet firewalls and VPN gateways exposed with active credentials circulating; no software patch closes this credential exposure—only session revocation, credential reset, and removing management planes from the public web resolve it.</p>
+  </div>
+  <div class="c2a-card__toggle-hint">
+    <span>Briefing</span>
+    <svg class="c2a-card__chevron" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+  </div>
+</summary>
+
+<div class="c2a-card__body" id="card-fortinet-body" markdown="1">
+
+<div class="c2a-actions-box" markdown="1">
+
+**🔴 Immediate Actions (Within 24 Hours)**
+
+- **Reset All FortiGate Credentials:** Immediately change passwords for every administrator and SSL VPN user account.
+- **Terminate Active Sessions:** Revoke all current admin and VPN user sessions via the FortiGate CLI or console.
+- **Disable Public Management Access:** Remove HTTPS and SSH administrative access from all internet-facing interfaces.
+- **Enforce Phishing-Resistant MFA:** Require hardware security keys or authenticator apps for all administrative and remote user access.
+
+</div>
+
+<div class="c2a-controls-box" markdown="1">
+
+**🛡️ Zero Trust Controls &amp; Framework Mapping**
+
+- **NIST SP 800-207 (Never Trust, Always Verify):** Eliminate implicit trust in perimeter gateway appliances; restrict control-plane exposure.
+- **CISA ZTMM (Identity Pillar):** Mandatory phishing-resistant MFA and dynamic session revocation on anomalous access.
+- **OZTP Top 10 Alignment:** [Control #1 (Require MFA on Everything)](../top10.md#1-require-multi-factor-authentication-on-everything) &middot; [Control #3 (Protect Admin Accounts)](../top10.md#3-protect-admin-accounts-like-the-crown-jewels).
+
+</div>
+
+<div class="c2a-card__footer">
+  <div class="c2a-card__links-left">
+    <a href="fortinet-fortibleed-2026-06.md" class="c2a-link-button c2a-link-button--primary">Read Full Advisory →</a>
+  </div>
+  <div class="c2a-card__links-right">
+    <span class="c2a-card__date">Source: CISA Alert (June 18, 2026)</span>
+  </div>
+</div>
+
+</div>
+</details>
+
+<details class="c2a-card" id="card-yellowkey" markdown="1">
+<summary class="c2a-card__summary">
+  <div class="c2a-card__summary-main">
+    <div class="c2a-card__meta">
+      <span class="c2a-card__date">May 2026</span>
+      <span class="c2a-pill c2a-pill--unpatched">Unpatched Zero-Day</span>
+      <span class="c2a-pill c2a-pill--sector">All Windows Organizations</span>
+      <a href="../ez-start/#phase-1-identity-device-gate" class="c2a-tag c2a-tag--tier1">Tier 1: Hardware Disk Encryption</a>
+      <a href="../ez-start/#phase-2-access-blast-radius" class="c2a-tag c2a-tag--tier2">Tier 2: Host Boundary &amp; Hardening</a>
+    </div>
+    <h3 class="c2a-card__title">YellowKey — BitLocker Bypass via WinRE</h3>
+    <p class="c2a-card__hook">Public proof-of-concept exploit defeating TPM-only BitLocker encryption on Windows 11 and Server via crafted USB recovery environment; mitigated by enforcing TPM + startup PIN.</p>
+  </div>
+  <div class="c2a-card__toggle-hint">
+    <span>Briefing</span>
+    <svg class="c2a-card__chevron" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+  </div>
+</summary>
+
+<div class="c2a-card__body" id="card-yellowkey-body" markdown="1">
+
+<div class="c2a-actions-box" markdown="1">
+
+**🔴 Immediate Actions (Within 24 Hours)**
+
+- **Enforce TPM + Startup PIN:** Mandate pre-boot PIN protection via Intune or Group Policy across all BitLocker-encrypted endpoints.
+- **Lock Down Windows Recovery (WinRE):** Password-protect or temporarily disable unauthenticated WinRE access on high-risk laptops.
+- **Disable Booting from Removable Media:** Configure UEFI/BIOS passwords and enforce Secure Boot with USB boot disabled.
+- **Block Untrusted Removable Devices:** Deploy endpoint policy restrictions against unapproved USB mass storage peripherals.
+
+</div>
+
+<div class="c2a-controls-box" markdown="1">
+
+**🛡️ Zero Trust Controls &amp; Framework Mapping**
+
+- **NIST SP 800-207 (Device Posture &amp; Attestation):** Physical access must be assumed; cryptographic protection cannot rely solely on automated platform measurements without user authorization.
+- **CISA ZTMM (Device Pillar):** Multi-factor device attestation (TPM + PIN) before decryption keys are unsealed.
+- **OZTP Top 10 Alignment:** [Control #4 (Encrypt What Matters Everywhere It Lives)](../top10.md#4-encrypt-what-matters-everywhere-it-lives) &middot; [Control #2 (Know Every Device)](../top10.md#2-know-every-device-on-your-network).
+
+</div>
+
+<div class="c2a-card__footer">
+  <div class="c2a-card__links-left">
+    <a href="yellowkey-2026-05.md" class="c2a-link-button c2a-link-button--primary">Read Full Advisory →</a>
+  </div>
+  <div class="c2a-card__links-right">
+    <span class="c2a-card__date">Ref: Chaotic Eclipse PoC</span>
+  </div>
+</div>
+
+</div>
+</details>
+
+<details class="c2a-card" id="card-canvas" markdown="1">
+<summary class="c2a-card__summary">
+  <div class="c2a-card__summary-main">
+    <div class="c2a-card__meta">
+      <span class="c2a-card__date">May 2026</span>
+      <span class="c2a-pill c2a-pill--active">Active Incident</span>
+      <span class="c2a-pill c2a-pill--sector">K-12 &amp; Higher Education</span>
+      <a href="../ez-start/#phase-1-identity-device-gate" class="c2a-tag c2a-tag--tier1">Tier 1: Identity Gate</a>
+      <a href="../ez-start/#phase-2-access-blast-radius" class="c2a-tag c2a-tag--tier2">Tier 2: Least Privilege</a>
+      <a href="../ez-start/#phase-3-visibility-recovery" class="c2a-tag c2a-tag--tier3">Tier 3: Audit Logging</a>
+    </div>
+    <h3 class="c2a-card__title">Canvas LMS Breach — ShinyHunters Extortion Campaign</h3>
+    <p class="c2a-card__hook">Exfiltration of personal records affecting 275M users across 8,800 institutions worldwide; requires immediate tenant scoping, session revocation, and extortion response defense.</p>
+  </div>
+  <div class="c2a-card__toggle-hint">
+    <span>Briefing</span>
+    <svg class="c2a-card__chevron" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+  </div>
+</summary>
+
+<div class="c2a-card__body" id="card-canvas-body" markdown="1">
+
+<div class="c2a-actions-box" markdown="1">
+
+**🔴 Immediate Actions (Within 24 Hours)**
+
+- **Verify Institutional Scope:** Check your institution domain and LMS tenant ID against verified breach records.
+- **Rotate Administrative Credentials:** Force password reset and session invalidation across all Canvas LMS admin accounts.
+- **Audit Third-Party Integrations:** Review all LTI (Learning Tools Interoperability) tools and OAuth API developer tokens.
+- **Deploy Student & Staff Guidance:** Alert campus users to expect targeted extortion and credential harvesting phishing emails.
+
+</div>
+
+<div class="c2a-controls-box" markdown="1">
+
+**🛡️ Zero Trust Controls &amp; Framework Mapping**
+
+- **NIST SP 800-207 (SaaS &amp; Application Trust):** Never extend standing broad permissions to third-party LMS plugins; enforce contextual session limits.
+- **CISA ZTMM (Data &amp; Identity Pillars):** Least privilege token scoping, multi-factor authentication on all educational service portals.
+- **OZTP Top 10 Alignment:** [Control #6 (Least Privilege)](../top10.md#6-give-everyone-the-minimum-access-they-need) &middot; [Control #7 (Audit Logging)](../top10.md#7-log-everything-you-will-need-it-later).
+
+</div>
+
+<div class="c2a-card__footer">
+  <div class="c2a-card__links-left">
+    <a href="canvas-2026-05.md" class="c2a-link-button c2a-link-button--primary">Read Full Advisory →</a>
+    <a href="canvas-2026-05-brief.html" class="c2a-link-button c2a-link-button--secondary" target="_blank" rel="noopener">Printable 2-Page Brief 📄</a>
+    <a href="checklists/canvas-ir.html" class="c2a-link-button c2a-link-button--secondary" target="_blank" rel="noopener">Incident Checklist ✅</a>
+  </div>
+  <div class="c2a-card__links-right">
+    <span class="c2a-card__date">FBI IC3 Active Case</span>
+  </div>
+</div>
+
+</div>
+</details>
+
+<details class="c2a-card" id="card-connectwise" markdown="1">
+<summary class="c2a-card__summary">
+  <div class="c2a-card__summary-main">
+    <div class="c2a-card__meta">
+      <span class="c2a-card__date">October 2026</span>
+      <span class="c2a-pill c2a-pill--active">Supply Chain Compromise</span>
+      <span class="c2a-pill c2a-pill--sector">Cloud MSPs &amp; M365 Tenants</span>
+      <a href="../ez-start/#phase-2-access-blast-radius" class="c2a-tag c2a-tag--tier2">Tier 2: Zero Standing Admin</a>
+      <a href="../ez-start/#phase-3-visibility-recovery" class="c2a-tag c2a-tag--tier3">Tier 3: Machine Identity Posture</a>
+    </div>
+    <h3 class="c2a-card__title">ConnectWise Cloud Backup (SkyKick) OAuth Supply-Chain Breach</h3>
+    <p class="c2a-card__hook">Threat actor Storm-0940 leveraged stolen multi-tenant OAuth application credentials and agentic AI tooling to enumerate customer Microsoft 365 tenants and establish backdoor persistence across 173+ organizations.</p>
+  </div>
+  <div class="c2a-card__toggle-hint">
+    <span>Briefing</span>
+    <svg class="c2a-card__chevron" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+  </div>
+</summary>
+
+<div class="c2a-card__body" id="card-connectwise-body" markdown="1">
+
+<div class="c2a-actions-box" markdown="1">
+
+**🔴 Immediate Actions (Within 24 Hours)**
+
+- **Audit M365 Enterprise Applications:** Search Microsoft Entra ID audit logs for unauthorized OAuth application registrations and certificate additions.
+- **Revoke High-Privilege OAuth Scopes:** Remove standing `Directory.ReadWrite.All` or `RoleManagement.ReadWrite.Directory` permissions from multi-tenant backup service principals.
+- **Enforce Just-in-Time Administrative Roles:** Eliminate standing Global Administrator assignments across partner-managed tenants; mandate Microsoft Entra PIM with step-up verification.
+- **Inspect Machine Identity Telemetry:** Alert on anomalous API traffic patterns, high-frequency tenant queries, or token requests originating from non-approved IP ranges.
+
+</div>
+
+<div class="c2a-controls-box" markdown="1">
+
+**🛡️ Zero Trust Controls &amp; Framework Mapping**
+
+- **NIST SP 800-207 (Machine &amp; Non-Human Identity Trust):** Service principals and multi-tenant OAuth tokens must be subject to continuous posture verification and scoped lifetime controls.
+- **CISA ZTMM (Identity &amp; Governance):** Zero standing access for service principals; cryptographically bound tokens replacing persistent client secrets.
+- **OZTP Top 10 Alignment:** [Control #10 (Machines Have Identities Too)](../top10.md#10-machines-have-identities-too-secure-them) &middot; [Control #3 (Protect Admin Accounts)](../top10.md#3-protect-admin-accounts-like-the-crown-jewels).
+
+</div>
+
+<div class="c2a-stepthrough" data-stepthrough-src="/step-throughs/connectwise-oauth/" data-stepthrough-title="ConnectWise Cloud Backup OAuth Breach Step-Through">
+  <div class="c2a-stepthrough__header">
+    <strong class="c2a-section-title">⚡ Interactive Attack Path vs. Zero Trust Step-Through</strong>
+  </div>
+  <p class="c2a-stepthrough__desc">Walk through the October 2026 OAuth supply-chain compromise step-by-step. Compare the attacker's multi-tenant pivot against non-human identity Zero Trust controls.</p>
+  <div class="c2a-stepthrough__controls">
+    <button type="button" class="c2a-btn--stepthrough" data-c2a-action="mount-stepthrough" aria-expanded="false">
+      <span class="c2a-btn__icon">▶</span>
+      <span class="c2a-btn__text">Open Interactive Step-Through</span>
+    </button>
+    <a href="/step-throughs/connectwise-oauth/" class="c2a-fallback-link" target="_blank" rel="noopener">Open in standalone tab ↗</a>
+  </div>
+  <div class="c2a-stepthrough__stage" hidden>
+    <!-- Iframe is dynamically mounted here on demand to guarantee zero initial network requests -->
+  </div>
+</div>
+
+<div class="c2a-card__footer">
+  <div class="c2a-card__links-left">
+    <a href="../blog/2026/05/20/top-10-breaches-2026/#9-connectwise-cloud-backup-skykick-oauth-supply-chain-breach" class="c2a-link-button c2a-link-button--primary">Read Breach Analysis →</a>
+    <a href="/step-throughs/connectwise-oauth/" class="c2a-link-button c2a-link-button--secondary" target="_blank" rel="noopener">Interactive Standalone ↗</a>
+  </div>
+  <div class="c2a-card__links-right">
+    <span class="c2a-card__date">Ref: Storm-0940 / SkyKick</span>
+  </div>
+</div>
+
+</div>
+</details>
 
 ## Guidance Advisories
 
@@ -48,11 +341,122 @@ Federal guidance and threat intelligence translated into ZT action steps.
 |----------|------|--------|---------|
 | [CISA ZT for OT — Volt Typhoon & the IT/OT Trust Gap](cisa-zt-ot-2026.md) | June 2026 | **ONGOING THREAT** | Critical Infrastructure, OT/ICS Operators |
 
+<details class="c2a-card" id="card-cisa-ot" markdown="1">
+<summary class="c2a-card__summary">
+  <div class="c2a-card__summary-main">
+    <div class="c2a-card__meta">
+      <span class="c2a-card__date">June 2026</span>
+      <span class="c2a-pill c2a-pill--ongoing">Ongoing Nation-State Threat</span>
+      <span class="c2a-pill c2a-pill--sector">Critical Infrastructure &amp; OT/ICS</span>
+      <a href="../ez-start/#phase-1-identity-device-gate" class="c2a-tag c2a-tag--tier1">Tier 1: Gateway MFA</a>
+      <a href="../ez-start/#phase-2-access-blast-radius" class="c2a-tag c2a-tag--tier2">Tier 2: Network Microsegmentation</a>
+      <a href="../ez-start/#phase-3-visibility-recovery" class="c2a-tag c2a-tag--tier3">Tier 3: Immutable Backups</a>
+    </div>
+    <h3 class="c2a-card__title">CISA ZT for OT — Volt Typhoon &amp; the IT/OT Trust Gap</h3>
+    <p class="c2a-card__hook">State-sponsored actors prepositioning inside critical infrastructure using Living-off-the-Land techniques and shared Active Directory identities; requires dismantling implicit trust between IT networks and operational control planes.</p>
+  </div>
+  <div class="c2a-card__toggle-hint">
+    <span>Briefing</span>
+    <svg class="c2a-card__chevron" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+  </div>
+</summary>
+
+<div class="c2a-card__body" id="card-cisa-ot-body" markdown="1">
+
+<div class="c2a-actions-box" markdown="1">
+
+**🔴 Immediate Actions (Within 24 Hours)**
+
+- **Sever Implicit IT-to-OT Routes:** Isolate corporate IT networks from operational industrial networks; eliminate shared Active Directory domain trusts.
+- **Enforce Phishing-Resistant MFA on Remote Gateways:** Mandate FIDO2 passkeys or hardware tokens for all third-party vendor and engineering remote maintenance access.
+- **Rotate Factory Credentials on Industrial Controllers:** Audit all programmable logic controllers (PLCs), RTUs, and HMIs; replace default vendor passwords.
+- **Monitor Living-off-the-Land Telemetry:** Deploy enhanced command-line logging (PowerShell script block logging, WMI execution) across IT/OT jump servers.
+
+</div>
+
+<div class="c2a-controls-box" markdown="1">
+
+**🛡️ Zero Trust Controls &amp; Framework Mapping**
+
+- **NIST SP 800-207 &amp; CISA ZT for OT Guidance:** Hard protocol-break proxies, isolated authentication boundaries, and dual-homed jump hosts.
+- **CISA ZTMM (Network &amp; Device Pillars):** Micro-perimeters around critical physical processes; continuous lateral movement telemetry.
+- **OZTP Top 10 Alignment:** [Control #8 (Divide Your Network)](../top10.md#8-divide-your-network) &middot; [Control #1 (Require MFA on Everything)](../top10.md#1-require-multi-factor-authentication-on-everything).
+
+</div>
+
+<div class="c2a-card__footer">
+  <div class="c2a-card__links-left">
+    <a href="cisa-zt-ot-2026.md" class="c2a-link-button c2a-link-button--primary">Read Full Advisory →</a>
+    <a href="cisa-zt-ot-2026-brief.html" class="c2a-link-button c2a-link-button--secondary" target="_blank" rel="noopener">Printable 2-Page Brief 📄</a>
+  </div>
+  <div class="c2a-card__links-right">
+    <span class="c2a-card__date">Joint CISA/DoD/FBI Guidance</span>
+  </div>
+</div>
+
+</div>
+</details>
+
 ## Lessons Learned
 
 | Advisory | Date | Status | Affected |
 |----------|------|--------|---------|
 | [LastPass Supply Chain Breach — Password Manager Risk](lastpass-2022.md) | May 2026 | **LESSONS LEARNED** | All Organizations |
+
+<details class="c2a-card" id="card-lastpass" markdown="1">
+<summary class="c2a-card__summary">
+  <div class="c2a-card__summary-main">
+    <div class="c2a-card__meta">
+      <span class="c2a-card__date">May 2026</span>
+      <span class="c2a-pill c2a-pill--lessons">Lessons Learned</span>
+      <span class="c2a-pill c2a-pill--sector">All Organizations</span>
+      <a href="../ez-start/#phase-1-identity-device-gate" class="c2a-tag c2a-tag--tier1">Tier 1: Device Posture &amp; Encryption</a>
+      <a href="../ez-start/#phase-2-access-blast-radius" class="c2a-tag c2a-tag--tier2">Tier 2: Privileged Account Separation</a>
+      <a href="../ez-start/#phase-3-visibility-recovery" class="c2a-tag c2a-tag--tier3">Tier 3: Immutable Backups</a>
+    </div>
+    <h3 class="c2a-card__title">LastPass Supply Chain Breach — Password Manager Risk</h3>
+    <p class="c2a-card__hook">Two-stage developer endpoint compromise led to cloud backup theft and offline vault cracking ($150M+ drained); demonstrates why password vaults without hardware keys and zero standing privileges remain high-value single points of failure.</p>
+  </div>
+  <div class="c2a-card__toggle-hint">
+    <span>Briefing</span>
+    <svg class="c2a-card__chevron" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+  </div>
+</summary>
+
+<div class="c2a-card__body" id="card-lastpass-body" markdown="1">
+
+<div class="c2a-actions-box" markdown="1">
+
+**🔴 Immediate Actions (Within 24 Hours)**
+
+- **Eliminate Root Keys in Vaults:** Remove cloud infrastructure root credentials, decryption keys, and production API tokens from commercial password vaults.
+- **Mandate Hardware Keys for Master Authentication:** Require FIDO2/WebAuthn security keys for vault decryption and console access.
+- **Isolate Developer &amp; Production Environments:** Enforce dedicated Privileged Access Workstations (PAWs) with strict posture validation for production cloud access.
+- **Enforce Immutable Out-of-Band Backups:** Protect critical data stores and backups with write-once-read-many (WORM) storage isolated from production cloud IAM.
+
+</div>
+
+<div class="c2a-controls-box" markdown="1">
+
+**🛡️ Zero Trust Controls &amp; Framework Mapping**
+
+- **NIST SP 800-207 (Device Attestation &amp; Blast Radius):** Unmanaged personal devices must never hold production decryption privileges.
+- **CISA ZTMM (Data &amp; Device Pillars):** Hardware-enforced access controls; elimination of single points of failure (SPOFs) in credential storage.
+- **OZTP Top 10 Alignment:** [Control #3 (Protect Admin Accounts)](../top10.md#3-protect-admin-accounts-like-the-crown-jewels) &middot; [Control #10 (Immutable Backups)](../top10.md#10-machines-have-identities-too-secure-them).
+
+</div>
+
+<div class="c2a-card__footer">
+  <div class="c2a-card__links-left">
+    <a href="lastpass-2022.md" class="c2a-link-button c2a-link-button--primary">Read Full Advisory →</a>
+  </div>
+  <div class="c2a-card__links-right">
+    <span class="c2a-card__date">Incident: Aug–Dec 2022</span>
+  </div>
+</div>
+
+</div>
+</details>
 
 ---
 
