@@ -1,0 +1,1874 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ConnectWise Cloud Backup OAuth Breach — Interactive Zero Trust Step-Through</title>
+  <style>
+    /* =====================================================================
+       Self-contained CSS Variables (MkDocs Material / oztp.org palette)
+       Zero external JS or font network dependencies.
+       ===================================================================== */
+    :root {
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+
+      /* Light mode surfaces (MkDocs Material inspired) */
+      --bg-page: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-surface-subtle: #f1f5f9;
+      --bg-surface-elevated: #ffffff;
+      --border-default: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+
+      /* Brand & neutral accents */
+      --accent-indigo: #4051b5;
+      --accent-indigo-soft: #eef0fb;
+      --accent-indigo-border: #c5cbe9;
+      --accent-teal: #0f766e;
+      --accent-teal-soft: #f0fdfa;
+      --accent-teal-border: #99f6e4;
+
+      /* Semantic: Attack Path (red / amber) */
+      --attack-red: #b91c1c;
+      --attack-red-bg: #fef2f2;
+      --attack-red-border: #fecaca;
+      --attack-amber: #b45309;
+      --attack-amber-bg: #fffbeb;
+      --attack-amber-border: #fde68a;
+
+      /* Semantic: Zero Trust Mitigated (green / sky blue) */
+      --zt-green: #15803d;
+      --zt-green-bg: #f0fdf4;
+      --zt-green-border: #bbf7d0;
+      --zt-sky: #0369a1;
+      --zt-sky-bg: #f0f9ff;
+      --zt-sky-border: #bae6fd;
+
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #0f141e;
+      --bg-surface: #171e2b;
+      --bg-surface-subtle: #1f293b;
+      --bg-surface-elevated: #1e2636;
+      --border-default: #2c384e;
+      --border-strong: #3d4d68;
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+
+      --accent-indigo: #7c8ce0;
+      --accent-indigo-soft: #1e2542;
+      --accent-indigo-border: #3d4c8c;
+      --accent-teal: #2dd4bf;
+      --accent-teal-soft: #112a29;
+      --accent-teal-border: #1e5954;
+
+      --attack-red: #f87171;
+      --attack-red-bg: #311518;
+      --attack-red-border: #7f1d1d;
+      --attack-amber: #fbbf24;
+      --attack-amber-bg: #2d210f;
+      --attack-amber-border: #78350f;
+
+      --zt-green: #4ade80;
+      --zt-green-bg: #102a1d;
+      --zt-green-border: #166534;
+      --zt-sky: #38bdf8;
+      --zt-sky-bg: #0f2638;
+      --zt-sky-border: #075985;
+
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* Main embeddable container */
+    .app-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px 16px 36px;
+    }
+
+    /* Top bar: title + utility controls */
+    .app-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-default);
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-indigo);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-teal);
+      display: inline-block;
+    }
+
+    .app-title {
+      margin: 0;
+      font-size: 1.38rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .app-subtitle {
+      margin: 4px 0 0;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      max-width: 680px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .icon-btn {
+      appearance: none;
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-sm);
+      padding: 7px 11px;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .icon-btn:hover {
+      border-color: var(--accent-indigo);
+      color: var(--text-primary);
+    }
+
+    .icon-btn:focus-visible {
+      outline: 2px solid var(--accent-indigo);
+      outline-offset: 2px;
+    }
+
+    .icon-btn.active {
+      background: var(--accent-indigo-soft);
+      border-color: var(--accent-indigo-border);
+      color: var(--accent-indigo);
+    }
+
+    /* Controls bar: Mode Toggle + Step indicator */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    /* Prominent Attack Path vs. With Zero Trust Principles toggle */
+    .mode-switch {
+      display: inline-flex;
+      background: var(--bg-surface-subtle);
+      border: 1px solid var(--border-default);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mode-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .mode-btn:focus-visible {
+      outline: 2px solid var(--accent-indigo);
+      outline-offset: 2px;
+    }
+
+    .mode-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .mode-btn[data-mode="attack"] .mode-dot {
+      background: var(--attack-red);
+      opacity: 0.5;
+    }
+
+    .mode-btn[data-mode="zt"] .mode-dot {
+      background: var(--zt-green);
+      opacity: 0.5;
+    }
+
+    .mode-btn.active[data-mode="attack"] {
+      background: var(--attack-red-bg);
+      color: var(--attack-red);
+      border-color: var(--attack-red-border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mode-btn.active[data-mode="attack"] .mode-dot {
+      opacity: 1;
+    }
+
+    .mode-btn.active[data-mode="zt"] {
+      background: var(--zt-green-bg);
+      color: var(--zt-green);
+      border-color: var(--zt-green-border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mode-btn.active[data-mode="zt"] .mode-dot {
+      opacity: 1;
+    }
+
+    .step-progress-meta {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .kbd-hint {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: 4px;
+      padding: 1px 6px;
+      color: var(--text-muted);
+    }
+
+    /* Clickable 5-step indicator strip */
+    .step-strip {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .step-pill {
+      appearance: none;
+      text-align: left;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .step-pill:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-surface-subtle);
+    }
+
+    .step-pill:focus-visible {
+      outline: 2px solid var(--accent-indigo);
+      outline-offset: 2px;
+    }
+
+    .step-pill-num {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .step-pill-title {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      line-height: 1.25;
+    }
+
+    .step-pill.visited {
+      border-color: var(--border-strong);
+    }
+
+    [data-view-mode="attack"] .step-pill.active {
+      background: var(--attack-red-bg);
+      border-color: var(--attack-red-border);
+    }
+
+    [data-view-mode="attack"] .step-pill.active .step-pill-num {
+      color: var(--attack-red);
+    }
+
+    [data-view-mode="attack"] .step-pill.active .step-pill-title {
+      color: var(--text-primary);
+    }
+
+    [data-view-mode="attack"] .step-pill.active.is-amber {
+      background: var(--attack-amber-bg);
+      border-color: var(--attack-amber-border);
+    }
+
+    [data-view-mode="attack"] .step-pill.active.is-amber .step-pill-num {
+      color: var(--attack-amber);
+    }
+
+    [data-view-mode="zt"] .step-pill.active {
+      background: var(--zt-green-bg);
+      border-color: var(--zt-green-border);
+    }
+
+    [data-view-mode="zt"] .step-pill.active .step-pill-num {
+      color: var(--zt-green);
+    }
+
+    [data-view-mode="zt"] .step-pill.active .step-pill-title {
+      color: var(--text-primary);
+    }
+
+    [data-view-mode="zt"] .step-pill.active.is-sky {
+      background: var(--zt-sky-bg);
+      border-color: var(--zt-sky-border);
+    }
+
+    [data-view-mode="zt"] .step-pill.active.is-sky .step-pill-num {
+      color: var(--zt-sky);
+    }
+
+    /* Main Workspace Grid: Diagram + Side Card */
+    .stage-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.7fr) minmax(300px, 1fr);
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .panel-header {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border-default);
+      background: var(--bg-surface-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .panel-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .status-badge {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .status-badge.red {
+      background: var(--attack-red-bg);
+      color: var(--attack-red);
+      border-color: var(--attack-red-border);
+    }
+
+    .status-badge.amber {
+      background: var(--attack-amber-bg);
+      color: var(--attack-amber);
+      border-color: var(--attack-amber-border);
+    }
+
+    .status-badge.green {
+      background: var(--zt-green-bg);
+      color: var(--zt-green);
+      border-color: var(--zt-green-border);
+    }
+
+    .status-badge.sky {
+      background: var(--zt-sky-bg);
+      color: var(--zt-sky);
+      border-color: var(--zt-sky-border);
+    }
+
+    .diagram-wrap {
+      padding: 14px 12px 10px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: var(--bg-surface);
+    }
+
+    .flow-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* SVG Transitions & Animations */
+    .svg-node-box {
+      transition: fill 0.25s ease, stroke 0.25s ease, stroke-width 0.25s ease;
+    }
+
+    .svg-edge {
+      transition: stroke 0.25s ease, opacity 0.25s ease;
+    }
+
+    .svg-flow-animated {
+      stroke-dasharray: 8 6;
+      animation: flowDash 1.15s linear infinite;
+    }
+
+    @keyframes flowDash {
+      from { stroke-dashoffset: 28; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    .svg-pulse-ring {
+      animation: pulseRing 2s ease-out infinite;
+      transform-origin: center;
+      transform-box: fill-box;
+    }
+
+    @keyframes pulseRing {
+      0% { opacity: 0.7; transform: scale(1); }
+      75% { opacity: 0; transform: scale(1.13); }
+      100% { opacity: 0; transform: scale(1.13); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .svg-flow-animated, .svg-pulse-ring {
+        animation: none;
+      }
+    }
+
+    .diagram-legend {
+      padding: 10px 16px;
+      border-top: 1px solid var(--border-default);
+      background: var(--bg-surface-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .legend-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    /* Side card */
+    .side-card-body {
+      padding: 18px 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+    }
+
+    .step-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .principle-tag {
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--accent-indigo-border);
+      background: var(--accent-indigo-soft);
+      color: var(--accent-indigo);
+    }
+
+    .principle-tag.zt {
+      border-color: var(--accent-teal-border);
+      background: var(--accent-teal-soft);
+      color: var(--accent-teal);
+    }
+
+    .side-card-heading {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--text-primary);
+    }
+
+    .side-card-text {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.58;
+    }
+
+    .fact-callout {
+      background: var(--bg-surface-subtle);
+      border: 1px solid var(--border-default);
+      border-left: 3px solid var(--accent-indigo);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .fact-callout.red { border-left-color: var(--attack-red); }
+    .fact-callout.amber { border-left-color: var(--attack-amber); }
+    .fact-callout.green { border-left-color: var(--zt-green); }
+    .fact-callout.sky { border-left-color: var(--zt-sky); }
+
+    .fact-callout-label {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .fact-callout-value {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .side-card-footer {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-default);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .nav-btn {
+      appearance: none;
+      border: 1px solid var(--border-default);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.83rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      border-color: var(--accent-indigo);
+      background: var(--accent-indigo-soft);
+      color: var(--accent-indigo);
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    .nav-btn.primary {
+      background: var(--accent-indigo);
+      border-color: var(--accent-indigo);
+      color: #ffffff;
+    }
+
+    .nav-btn.primary:hover:not(:disabled) {
+      opacity: 0.92;
+      background: var(--accent-indigo);
+      color: #ffffff;
+    }
+
+    /* Incident timeline strip below main stage */
+    .timeline-strip {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .timeline-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .timeline-date {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent-indigo);
+      margin-bottom: 3px;
+    }
+
+    .timeline-desc {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    /* =====================================================================
+       LinkedIn Carousel Slide Deck Export View (discrete printable frames)
+       ===================================================================== */
+    .carousel-deck-section {
+      display: none;
+      margin-top: 8px;
+    }
+
+    .app-shell.carousel-mode .interactive-section {
+      display: none;
+    }
+
+    .app-shell.carousel-mode .carousel-deck-section {
+      display: block;
+    }
+
+    .deck-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      margin-bottom: 18px;
+    }
+
+    .deck-toolbar-text {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    .deck-filter-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .slide-frame {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 28px 30px 24px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-md);
+      aspect-ratio: 16 / 10;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .slide-frame:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    .slide-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid var(--border-default);
+      padding-bottom: 12px;
+    }
+
+    .slide-brand {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--accent-indigo);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .slide-counter {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .slide-title {
+      margin: 14px 0 6px;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+    }
+
+    .slide-diagram-box {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 8px 0;
+    }
+
+    .slide-bottom-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 8px;
+    }
+
+    .slide-callout-box {
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      border: 1px solid var(--border-default);
+      background: var(--bg-surface-subtle);
+    }
+
+    .slide-callout-box.attack {
+      border-color: var(--attack-red-border);
+      background: var(--attack-red-bg);
+    }
+
+    .slide-callout-box.zt {
+      border-color: var(--zt-green-border);
+      background: var(--zt-green-bg);
+    }
+
+    .slide-callout-title {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 5px;
+    }
+
+    .slide-callout-box.attack .slide-callout-title { color: var(--attack-red); }
+    .slide-callout-box.zt .slide-callout-title { color: var(--zt-green); }
+
+    .slide-callout-body {
+      margin: 0;
+      font-size: 0.8rem;
+      line-height: 1.48;
+      color: var(--text-primary);
+    }
+
+    .slide-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-default);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--text-muted);
+    }
+
+    /* Footer note */
+    .source-footer {
+      margin-top: 16px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 960px) {
+      .stage-grid {
+        grid-template-columns: 1fr;
+      }
+      .step-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .timeline-strip {
+        grid-template-columns: 1fr;
+      }
+      .slide-frame {
+        aspect-ratio: auto;
+      }
+      .slide-bottom-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .app-shell {
+        padding: 14px 12px 28px;
+      }
+      .app-title {
+        font-size: 1.18rem;
+      }
+      .mode-switch {
+        width: 100%;
+        justify-content: stretch;
+      }
+      .mode-btn {
+        flex: 1;
+        justify-content: center;
+        padding: 8px 10px;
+        font-size: 0.78rem;
+      }
+      .step-strip {
+        grid-template-columns: 1fr;
+      }
+      .kbd-hint-wrap {
+        display: none;
+      }
+    }
+
+    /* Print / PDF Carousel Rules */
+    @media print {
+      @page {
+        size: landscape;
+        margin: 10mm;
+      }
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      .app-header,
+      .deck-toolbar,
+      .source-footer,
+      .interactive-section {
+        display: none !important;
+      }
+      .app-shell {
+        max-width: none;
+        padding: 0;
+        margin: 0;
+      }
+      .carousel-deck-section {
+        display: block !important;
+      }
+      .slide-frame {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        margin-bottom: 0;
+        height: 185mm;
+        aspect-ratio: auto;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell" id="appShell" data-view-mode="attack">
+    <!-- Header -->
+    <header class="app-header">
+      <div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Incident Advisory · OAuth Supply Chain</span>
+          <span>·</span>
+          <span>October 2026</span>
+        </div>
+        <h1 class="app-title">ConnectWise Cloud Backup OAuth Compromise</h1>
+        <p class="app-subtitle">
+          Interactive step-through contrasting the observed October 2026 attack path against vendor-neutral Zero Trust principles for non-human identities and standing privilege.
+        </p>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="carouselToggleBtn" aria-pressed="false" title="Switch to discrete LinkedIn carousel slide frames">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+            <line x1="8" y1="4" x2="8" y2="20"></line>
+            <line x1="16" y1="4" x2="16" y2="20"></line>
+          </svg>
+          <span id="carouselToggleLabel">Carousel Slides</span>
+        </button>
+        <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="Toggle light and dark theme" title="Toggle light or dark mode">
+          <svg id="themeIconSun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg id="themeIconMoon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span id="themeToggleLabel">Dark</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Interactive Mode (oztp.org MkDocs Embed) -->
+    <main class="interactive-section">
+      <!-- Mode Switch & Step Progress -->
+      <div class="controls-bar">
+        <div class="mode-switch" role="tablist" aria-label="Comparison mode">
+          <button type="button" class="mode-btn active" role="tab" aria-selected="true" data-mode="attack" id="modeAttackBtn">
+            <span class="mode-dot" aria-hidden="true"></span>
+            Attack Path
+          </button>
+          <button type="button" class="mode-btn" role="tab" aria-selected="false" data-mode="zt" id="modeZtBtn">
+            <span class="mode-dot" aria-hidden="true"></span>
+            With Zero Trust Principles
+          </button>
+        </div>
+
+        <div class="step-progress-meta">
+          <span id="stepCounterText">Step 1 of 5</span>
+          <span class="kbd-hint-wrap">Use <kbd class="kbd-hint">←</kbd> <kbd class="kbd-hint">→</kbd></span>
+        </div>
+      </div>
+
+      <!-- 5 Clickable Step Indicators -->
+      <nav class="step-strip" aria-label="Incident steps" id="stepStrip">
+        <!-- Populated by JS -->
+      </nav>
+
+      <!-- Main Stage: Flow Diagram + Concise Explanation Card -->
+      <div class="stage-grid">
+        <!-- Diagram Panel -->
+        <section class="panel" aria-label="Animated identity flow diagram">
+          <div class="panel-header">
+            <span class="panel-label" id="diagramPanelLabel">Non-Human Identity Trust Flow</span>
+            <span class="status-badge amber" id="diagramStatusBadge">Standing Access</span>
+          </div>
+          <div class="diagram-wrap" id="diagramWrap">
+            <!-- Inline SVG rendered dynamically -->
+          </div>
+          <div class="diagram-legend">
+            <div class="legend-items" id="legendItems">
+              <!-- Populated by JS based on mode -->
+            </div>
+            <span style="font-family:var(--font-mono);font-size:0.69rem;" id="legendStageNote">Stage 1: Trust Boundary</span>
+          </div>
+        </section>
+
+        <!-- Side Explanation Card -->
+        <aside class="panel" aria-live="polite" aria-label="Step details">
+          <div class="panel-header">
+            <span class="panel-label" id="sideCardModeLabel">What Happened</span>
+            <span class="status-badge amber" id="sideCardStepNum">01 / 05</span>
+          </div>
+          <div class="side-card-body">
+            <div class="step-meta-row">
+              <span class="principle-tag" id="principleTag">Broad Standing Permissions</span>
+            </div>
+            <h2 class="side-card-heading" id="sideCardTitle">Trusted App &amp; Standing Access</h2>
+            <p class="side-card-text" id="sideCardBody"></p>
+
+            <div class="fact-callout amber" id="factCallout">
+              <span class="fact-callout-label" id="factCalloutLabel">Verified Context</span>
+              <span class="fact-callout-value" id="factCalloutValue"></span>
+            </div>
+
+            <div class="side-card-footer">
+              <button type="button" class="nav-btn" id="prevBtn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+                Previous
+              </button>
+              <button type="button" class="nav-btn primary" id="nextBtn">
+                Next
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Verified Incident Timeline -->
+      <section class="timeline-strip" aria-label="Verified incident dates">
+        <div class="timeline-card">
+          <div class="timeline-date">Oct 15, 2026</div>
+          <div class="timeline-desc">Stolen ConnectWise OAuth credentials used against roughly 162–173 customer Microsoft 365 tenants globally.</div>
+        </div>
+        <div class="timeline-card">
+          <div class="timeline-date">Oct 17, 2026</div>
+          <div class="timeline-desc">Cloud Backup, SaaS Security, and Cloud Management suspended for several thousand MSPs; certificates rotated across 4,000+ Azure services.</div>
+        </div>
+        <div class="timeline-card">
+          <div class="timeline-date">Nov 30, 2026</div>
+          <div class="timeline-desc">Microsoft Threat Intelligence attributed the compromise to Storm-0940 (a China-state aligned actor).</div>
+        </div>
+      </section>
+    </main>
+
+    <!-- LinkedIn Carousel Export View -->
+    <section class="carousel-deck-section" aria-label="LinkedIn carousel slide frames">
+      <div class="deck-toolbar">
+        <div class="deck-toolbar-text">
+          <strong>LinkedIn Carousel Export View:</strong> 5 discrete landscape frames combining Attack Path and Zero Trust Mitigations. Use Print / Save as PDF in landscape mode for a swipeable carousel.
+        </div>
+        <div class="deck-filter-group">
+          <button type="button" class="icon-btn active" id="deckViewBothBtn" data-deck="both">Side-by-Side (5 Slides)</button>
+          <button type="button" class="icon-btn" id="deckViewAttackBtn" data-deck="attack">Attack Only (5 Slides)</button>
+          <button type="button" class="icon-btn" id="deckViewZtBtn" data-deck="zt">Zero Trust Only (5 Slides)</button>
+          <button type="button" class="nav-btn primary" id="printDeckBtn">Print / Save PDF</button>
+        </div>
+      </div>
+      <div id="carouselFramesContainer">
+        <!-- Discrete slides rendered by JS -->
+      </div>
+    </section>
+
+    <footer class="source-footer">
+      <span>Vendor-neutral Zero Trust educational walkthrough · Zero Standing Privilege (ZSP), non-human identity governance, and non-root principles</span>
+      <span>oztp.org · Embeddable MkDocs &amp; LinkedIn Carousel Prototype</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =====================================================================
+         Grounded Incident Data (strictly matching verified incident facts)
+         ===================================================================== */
+      const NODES = [
+        { id: "msp", label: "MSP / Vendor App", sub: "Cloud Backup App", x: 20 },
+        { id: "entra", label: "Entra ID / OAuth", sub: "Service Principal", x: 205 },
+        { id: "dir", label: "Tenant Directory", sub: "M365 Graph API", x: 390 },
+        { id: "priv", label: "Global Admin /", sub: "Other Apps", x: 575 },
+        { id: "vault", label: "Backups & Logs", sub: "Vault & Audit", x: 760 }
+      ];
+
+      const STEPS = [
+        {
+          id: 1,
+          shortTitle: "Trusted App & Standing Access",
+          fullTitle: "Trusted App & Standing Access",
+          stageNote: "Stage 1: Trust Boundary",
+          attack: {
+            tone: "amber",
+            statusBadge: "Standing Access",
+            principleTag: "Broad Standing Permissions",
+            heading: "Over-Privileged Enterprise Application",
+            body: "ConnectWise Cloud Backup registers as a trusted Azure/Entra Enterprise Application inside customer Microsoft 365 tenants. It is often granted broad standing permissions such as Directory.ReadWrite.All to back up mailboxes, files, and directory data—creating a permanent, high-trust entry point.",
+            factLabel: "Verified Trust Boundary",
+            factValue: "Scope: Directory.ReadWrite.All (standing)",
+            banner: "BROAD STANDING OAUTH GRANT ACTIVE ACROSS TENANT",
+            nodeStates: {
+              msp: { state: "amber", tag: "TRUSTED" },
+              entra: { state: "amber", tag: "REGISTERED" },
+              dir: { state: "amber", tag: "RW.ALL" },
+              priv: { state: "neutral", tag: "EXPOSED" },
+              vault: { state: "neutral", tag: "TARGET" }
+            },
+            activeEdges: [0, 1],
+            blockedEdge: null,
+            telemetry: "AUTH MODEL: Non-human app registration   |   PERMISSIONS: Standing Directory.ReadWrite.All   |   EXPIRY: None"
+          },
+          zt: {
+            tone: "green",
+            statusBadge: "Scoped Grant",
+            principleTag: "Least-Privilege Scopes",
+            heading: "Scoped, Time-Bound OAuth Permissions",
+            body: "Replace broad standing directory-wide permissions with least-privilege OAuth scopes limited strictly to the backup resources required. Under Zero Standing Privilege (ZSP), non-human identities hold no permanent write authority over directory configuration or tenant role assignments.",
+            factLabel: "Zero Trust Control",
+            factValue: "Least-privilege scopes + periodic attestation",
+            banner: "LEAST-PRIVILEGE OAUTH BOUNDARY ENFORCED",
+            nodeStates: {
+              msp: { state: "sky", tag: "VERIFIED" },
+              entra: { state: "green", tag: "SCOPED" },
+              dir: { state: "green", tag: "READ-ONLY" },
+              priv: { state: "neutral", tag: "ISOLATED" },
+              vault: { state: "sky", tag: "SEPARATE KEY" }
+            },
+            activeEdges: [0],
+            blockedEdge: 1,
+            telemetry: "AUTH MODEL: Workload identity   |   PERMISSIONS: Scoped backup-only access   |   ATTESTATION: Continuous review"
+          }
+        },
+        {
+          id: 2,
+          shortTitle: "Stolen OAuth Credential Sign-In",
+          fullTitle: "Stolen OAuth Credential Sign-In",
+          stageNote: "Stage 2: Oct 15, 2026",
+          attack: {
+            tone: "red",
+            statusBadge: "Compromised Login",
+            principleTag: "Unverified Workload Credential",
+            heading: "Direct App Authentication via Stolen Secrets",
+            body: "On Oct 15, 2026, attackers used stolen ConnectWise OAuth application credentials to authenticate directly into customer Microsoft 365 tenants as ConnectWise's own app. Roughly 162–173 tenants were confirmed impacted globally without exploiting any individual user password.",
+            factLabel: "Verified Initial Access",
+            factValue: "Oct 15, 2026 · 162–173 tenants confirmed",
+            banner: "STOLEN OAUTH CREDENTIAL USED DIRECTLY AS VENDOR APP",
+            nodeStates: {
+              msp: { state: "red", tag: "STOLEN KEY" },
+              entra: { state: "red", tag: "VALID TOKEN" },
+              dir: { state: "amber", tag: "ACCESS" },
+              priv: { state: "neutral", tag: "AT RISK" },
+              vault: { state: "neutral", tag: "IDLE" }
+            },
+            activeEdges: [0, 1],
+            blockedEdge: null,
+            telemetry: "EVENT: OAuth app sign-in (Oct 15, 2026)   |   IDENTITY: ConnectWise service principal   |   REACH: ~162–173 tenants"
+          },
+          zt: {
+            tone: "green",
+            statusBadge: "Blocked Sign-In",
+            principleTag: "Non-Human Identity Governance",
+            heading: "Workload Identity Conditional Access",
+            body: "Treat non-human identities with the same verification discipline as privileged human accounts. Enforce Conditional Access for workload identities—binding tokens to expected egress IPs, short-lived certificates or federated credentials, and risk checks—so a stolen secret alone cannot open a tenant session.",
+            factLabel: "Zero Trust Control",
+            factValue: "Federated credentials + IP/location policy",
+            banner: "ANOMALOUS ORIGIN BLOCKED AT ENTRA ID POLICY GATE",
+            nodeStates: {
+              msp: { state: "red", tag: "LEAKED KEY" },
+              entra: { state: "green", tag: "CA BLOCKED" },
+              dir: { state: "sky", tag: "PROTECTED" },
+              priv: { state: "sky", tag: "UNREACHABLE" },
+              vault: { state: "sky", tag: "UNTOUCHED" }
+            },
+            activeEdges: [0],
+            blockedEdge: 1,
+            telemetry: "POLICY: Conditional Access for Workload IDs   |   CHECK: Egress IP & cert lifetime   |   RESULT: Token denied"
+          }
+        },
+        {
+          id: 3,
+          shortTitle: "Blind Spot (No MFA / Hidden Logs)",
+          fullTitle: "Blind Spot (No MFA / Hidden Logs)",
+          stageNote: "Stage 3: Detection Gap",
+          attack: {
+            tone: "amber",
+            statusBadge: "Invisible Session",
+            principleTag: "Telemetry & MFA Blind Spot",
+            heading: "User MFA Skipped & Logs Absent from User Tab",
+            body: "Because authentication occurred as a non-human service principal, interactive user MFA never triggered. Worse, the sign-ins did not appear in the standard User sign-ins tab—leaving defenders who monitor only human login streams blind to active unauthorized sessions.",
+            factLabel: "Verified Visibility Gap",
+            factValue: "User MFA: N/A · Standard User tab: no record",
+            banner: "NON-HUMAN SIGN-IN BYPASSES USER MFA & USER LOG TAB",
+            nodeStates: {
+              msp: { state: "red", tag: "ACTIVE" },
+              entra: { state: "amber", tag: "NO MFA" },
+              dir: { state: "amber", tag: "SILENT API" },
+              priv: { state: "neutral", tag: "NEXT" },
+              vault: { state: "red", tag: "BLIND SPOT" }
+            },
+            activeEdges: [0, 1, 2],
+            blockedEdge: null,
+            telemetry: "USER MFA: Not triggered (service principal)   |   USER SIGN-INS TAB: Empty   |   RISK: Prolonged dwell time"
+          },
+          zt: {
+            tone: "sky",
+            statusBadge: "Alert Triggered",
+            principleTag: "Non-Human Identity Monitoring",
+            heading: "Continuous Service-Principal Sign-In Monitoring",
+            body: "Ingest Service Principal and Managed Identity sign-in logs into SIEM detection pipelines with equal priority to human logins. Continuous telemetry flags anomalous token issuance, unexpected Autonomous System Numbers (ASNs), or unusual Microsoft Graph API bursts within minutes.",
+            factLabel: "Zero Trust Control",
+            factValue: "Dedicated SP log ingestion + behavioral alerts",
+            banner: "CONTINUOUS SERVICE-PRINCIPAL TELEMETRY FLAGS ANOMALY",
+            nodeStates: {
+              msp: { state: "amber", tag: "FLAGGED" },
+              entra: { state: "sky", tag: "SP LOGGED" },
+              dir: { state: "sky", tag: "THROTTLED" },
+              priv: { state: "green", tag: "FROZEN" },
+              vault: { state: "green", tag: "ALERT SENT" }
+            },
+            activeEdges: [0, 1, 4],
+            blockedEdge: 2,
+            telemetry: "MONITORING: Service principal logs live   |   DETECTION: Anomalous ASN + API spike   |   ACTION: Auto-alert SOC"
+          }
+        },
+        {
+          id: 4,
+          shortTitle: "Privilege Escalation & Backdoor Secrets",
+          fullTitle: "Privilege Escalation & Backdoor Secrets",
+          stageNote: "Stage 4: Persistence",
+          attack: {
+            tone: "red",
+            statusBadge: "Admin Escalation",
+            principleTag: "Unchecked Role & Secret Mutation",
+            heading: "Global Admin Loops & Cross-App Backdoors",
+            body: "Using scripted loops, the attacker escalated privileges by assigning Global Administrator roles to a ConnectWise-managed app and planted backdoor secrets on other trusted third-party applications—allowing access to persist even if the original compromised app was disabled.",
+            factLabel: "Verified Persistence Vector",
+            factValue: "Global Admin assignment + third-party secrets",
+            banner: "SCRIPTED LOOPS GRANT GLOBAL ADMIN & PLANT APP SECRETS",
+            nodeStates: {
+              msp: { state: "red", tag: "SCRIPTING" },
+              entra: { state: "red", tag: "TOKEN LOOP" },
+              dir: { state: "red", tag: "ESCALATED" },
+              priv: { state: "red", tag: "GLOBAL ADMIN" },
+              vault: { state: "amber", tag: "PERSISTENT" }
+            },
+            activeEdges: [0, 1, 2, 3],
+            blockedEdge: null,
+            telemetry: "MUTATION: Global Admin assigned via loop   |   PERSISTENCE: Backdoor secrets on other apps   |   EVASION: Survives app disable"
+          },
+          zt: {
+            tone: "green",
+            statusBadge: "Elevation Blocked",
+            principleTag: "Zero Standing Privilege & JIT",
+            heading: "JIT Elevation & Non-Root App Separation",
+            body: "Enforce Zero Standing Privilege (ZSP) and Just-In-Time (JIT) elevation so no workload identity holds permanent authority to assign Global Administrator roles. Apply non-root separation so a compromised backup app cannot mint secrets or credentials on unrelated third-party applications.",
+            factLabel: "Zero Trust Control",
+            factValue: "ZSP + JIT approval + secret-addition alerting",
+            banner: "JIT & NON-ROOT SEPARATION BLOCK ROLE & SECRET ABUSE",
+            nodeStates: {
+              msp: { state: "amber", tag: "CONTAINED" },
+              entra: { state: "sky", tag: "JIT GATE" },
+              dir: { state: "green", tag: "DENIED" },
+              priv: { state: "green", tag: "NO ADMIN" },
+              vault: { state: "sky", tag: "NO BACKDOOR" }
+            },
+            activeEdges: [0, 1],
+            blockedEdge: 2,
+            telemetry: "ZSP POLICY: No standing role-grant rights   |   NON-ROOT: Cross-app secret writes blocked   |   OUTCOME: Zero persistence"
+          }
+        },
+        {
+          id: 5,
+          shortTitle: "Containment & Recovery",
+          fullTitle: "Containment & Recovery",
+          stageNote: "Stage 5: Oct 17 – Nov 30, 2026",
+          attack: {
+            tone: "amber",
+            statusBadge: "Platform Shutdown",
+            principleTag: "Broad Blast Radius",
+            heading: "Emergency Suspension & Global Cert Rotation",
+            body: "On Oct 17, 2026, ConnectWise suspended Cloud Backup, SaaS Security, and Cloud Management for several thousand MSPs to revoke access and rotate certificates across over 4,000 Azure services. Archived backup data used a separate encryption mechanism. On Nov 30, 2026, Microsoft Threat Intelligence attributed the compromise to Storm-0940 (a China-state aligned actor).",
+            factLabel: "Verified Containment & Attribution",
+            factValue: "4,000+ services rotated · Storm-0940 (Nov 30)",
+            banner: "EMERGENCY SUSPENSION ACROSS THOUSANDS OF MSPs",
+            nodeStates: {
+              msp: { state: "amber", tag: "SUSPENDED" },
+              entra: { state: "amber", tag: "REVOKED" },
+              dir: { state: "amber", tag: "ROTATING" },
+              priv: { state: "amber", tag: "AUDITED" },
+              vault: { state: "sky", tag: "SEPARATE ENC" }
+            },
+            activeEdges: [0, 1, 2, 3],
+            blockedEdge: 3,
+            telemetry: "OCT 17: 3 platforms suspended; 4,000+ services rotated   |   BACKUPS: Separate encryption   |   NOV 30: Attributed to Storm-0940"
+          },
+          zt: {
+            tone: "green",
+            statusBadge: "Contained Cleanly",
+            principleTag: "Non-Root Blast-Radius Containment",
+            heading: "Isolated Vaults & Surgical Revocation",
+            body: "Separating backup encryption keys and archive control planes from the tenant identity plane mirrors core non-root design: recovery data remains intact even during identity compromise. Combined with scoped app credentials and rehearsed revocation runbooks, containment isolates one integration instead of forcing broad platform shutdowns.",
+            factLabel: "Zero Trust Resilience",
+            factValue: "Isolated backup keys + per-app rapid revoke",
+            banner: "NON-ROOT SEPARATION PRESERVES RECOVERY INTEGRITY",
+            nodeStates: {
+              msp: { state: "sky", tag: "REVOKED" },
+              entra: { state: "green", tag: "CLEAN ROTATE" },
+              dir: { state: "green", tag: "INTACT" },
+              priv: { state: "green", tag: "VERIFIED" },
+              vault: { state: "green", tag: "IMMUTABLE" }
+            },
+            activeEdges: [4],
+            blockedEdge: 0,
+            telemetry: "BLAST RADIUS: Single scoped integration   |   RECOVERY: Separate encryption verified   |   POSTURE: Resumption ready"
+          }
+        }
+      ];
+
+      /* =====================================================================
+         State
+         ===================================================================== */
+      const state = {
+        mode: "attack",      // "attack" | "zt"
+        stepIndex: 0,        // 0..4
+        carouselMode: false, // false = interactive embed, true = slide deck
+        deckFilter: "both"   // "both" | "attack" | "zt"
+      };
+
+      /* =====================================================================
+         Safe localStorage theme persistence
+         ===================================================================== */
+      function initTheme() {
+        let saved = "light";
+        try {
+          const val = localStorage.getItem("oztp-cw-theme");
+          if (val === "dark" || val === "light") saved = val;
+        } catch (e) { /* sandbox-safe fallback */ }
+        applyTheme(saved);
+      }
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        const sun = document.getElementById("themeIconSun");
+        const moon = document.getElementById("themeIconMoon");
+        const label = document.getElementById("themeToggleLabel");
+        if (theme === "dark") {
+          sun.style.display = "none";
+          moon.style.display = "inline";
+          label.textContent = "Light";
+        } else {
+          sun.style.display = "inline";
+          moon.style.display = "none";
+          label.textContent = "Dark";
+        }
+        try { localStorage.setItem("oztp-cw-theme", theme); } catch (e) {}
+      }
+
+      /* =====================================================================
+         SVG Color Palette Helper (CSS variable based for seamless theming)
+         ===================================================================== */
+      function statePalette(nodeState) {
+        switch (nodeState) {
+          case "red":
+            return { fill: "var(--attack-red-bg)", stroke: "var(--attack-red)", text: "var(--attack-red)", badgeBg: "var(--attack-red)", badgeText: "#ffffff" };
+          case "amber":
+            return { fill: "var(--attack-amber-bg)", stroke: "var(--attack-amber)", text: "var(--attack-amber)", badgeBg: "var(--attack-amber)", badgeText: "#ffffff" };
+          case "green":
+            return { fill: "var(--zt-green-bg)", stroke: "var(--zt-green)", text: "var(--zt-green)", badgeBg: "var(--zt-green)", badgeText: "#ffffff" };
+          case "sky":
+            return { fill: "var(--zt-sky-bg)", stroke: "var(--zt-sky)", text: "var(--zt-sky)", badgeBg: "var(--zt-sky)", badgeText: "#ffffff" };
+          default:
+            return { fill: "var(--bg-surface-subtle)", stroke: "var(--border-strong)", text: "var(--text-muted)", badgeBg: "var(--border-strong)", badgeText: "var(--text-primary)" };
+        }
+      }
+
+      function toneStroke(tone) {
+        if (tone === "red") return "var(--attack-red)";
+        if (tone === "amber") return "var(--attack-amber)";
+        if (tone === "green") return "var(--zt-green)";
+        return "var(--zt-sky)";
+      }
+
+      /* =====================================================================
+         Build Animated Inline SVG Flow Diagram
+         ===================================================================== */
+      function buildFlowSVG(step, mode, compact) {
+        const data = step[mode];
+        const edgeColor = toneStroke(data.tone);
+        const bannerPalette = statePalette(data.tone);
+        const uid = "cw_" + mode + "_" + step.id + (compact ? "_c" : "_m");
+        const height = compact ? 255 : 326;
+        const yOffset = compact ? -20 : 0;
+
+        const nodeY = 114 + yOffset;
+        const nodeH = 92;
+        const nodeW = 140;
+        const cy = nodeY + nodeH / 2;
+
+        // Edges: 0 (msp->entra), 1 (entra->dir), 2 (dir->priv), 3 (priv->vault)
+        // Special index 4 in ZT monitoring/containment indicates direct log/vault integrity channel
+        let edgesSvg = "";
+        for (let i = 0; i < 4; i++) {
+          const x1 = NODES[i].x + nodeW;
+          const x2 = NODES[i + 1].x;
+          const mx = (x1 + x2) / 2;
+          const isActive = data.activeEdges.indexOf(i) !== -1;
+          const isBlocked = data.blockedEdge === i;
+
+          let stroke = "var(--border-strong)";
+          let strokeWidth = 2;
+          let cls = "svg-edge";
+          let marker = "url(#" + uid + "_arr_neutral)";
+
+          if (isActive) {
+            stroke = edgeColor;
+            strokeWidth = 3;
+            cls = compact ? "svg-edge" : "svg-edge svg-flow-animated";
+            marker = "url(#" + uid + "_arr_active)";
+          }
+
+          if (isBlocked) {
+            stroke = "var(--zt-green)";
+            strokeWidth = 2.5;
+            cls = "svg-edge";
+            marker = "url(#" + uid + "_arr_neutral)";
+          }
+
+          edgesSvg += `<line x1="${x1 + 2}" y1="${cy}" x2="${x2 - 6}" y2="${cy}" stroke="${stroke}" stroke-width="${strokeWidth}" class="${cls}" marker-end="${marker}" stroke-linecap="round" />`;
+
+          if (isBlocked) {
+            const shieldStroke = mode === "attack" ? "var(--attack-amber)" : "var(--zt-green)";
+            const shieldFill = mode === "attack" ? "var(--attack-amber-bg)" : "var(--zt-green-bg)";
+            edgesSvg += `
+              <g transform="translate(${mx}, ${cy})">
+                <circle r="13" fill="${shieldFill}" stroke="${shieldStroke}" stroke-width="2" />
+                <line x1="-5" y1="-5" x2="5" y2="5" stroke="${shieldStroke}" stroke-width="2.2" stroke-linecap="round" />
+                <line x1="5" y1="-5" x2="-5" y2="5" stroke="${shieldStroke}" stroke-width="2.2" stroke-linecap="round" />
+              </g>`;
+          }
+        }
+
+        // Secondary SIEM/Audit arc when edge 4 is active (Entra ID -> Backups & Logs)
+        let arcSvg = "";
+        if (data.activeEdges.indexOf(4) !== -1) {
+          const sx = NODES[1].x + nodeW / 2;
+          const ex = NODES[4].x + nodeW / 2;
+          const arcY = nodeY + nodeH + 28;
+          arcSvg = `
+            <path d="M ${sx} ${nodeY + nodeH + 2} Q ${(sx + ex) / 2} ${arcY + 26}, ${ex} ${nodeY + nodeH + 2}"
+                  fill="none" stroke="var(--zt-sky)" stroke-width="2.2" stroke-dasharray="6 5"
+                  class="${compact ? '' : 'svg-flow-animated'}" />
+            <rect x="${(sx + ex) / 2 - 96}" y="${arcY - 2}" width="192" height="19" rx="9.5"
+                  fill="var(--zt-sky-bg)" stroke="var(--zt-sky-border)" stroke-width="1" />
+            <text x="${(sx + ex) / 2}" y="${arcY + 11}" text-anchor="middle"
+                  font-family="var(--font-mono)" font-size="9" font-weight="600" fill="var(--zt-sky)">
+              CONTINUOUS SP TELEMETRY / ISOLATION
+            </text>`;
+        }
+
+        // Nodes
+        let nodesSvg = "";
+        NODES.forEach((n) => {
+          const stObj = data.nodeStates[n.id];
+          const pal = statePalette(stObj.state);
+          const isPulse = !compact && (stObj.state === "red" || (mode === "zt" && stObj.state === "green" && (step.id === 2 || step.id === 4)));
+          const cx = n.x + nodeW / 2;
+
+          nodesSvg += `
+            <g>
+              ${isPulse ? `<rect x="${n.x - 4}" y="${nodeY - 4}" width="${nodeW + 8}" height="${nodeH + 8}" rx="13" fill="none" stroke="${pal.stroke}" stroke-width="1.8" class="svg-pulse-ring" />` : ""}
+              <rect x="${n.x}" y="${nodeY}" width="${nodeW}" height="${nodeH}" rx="10"
+                    fill="${pal.fill}" stroke="${pal.stroke}" stroke-width="${stObj.state === 'neutral' ? 1.4 : 2.2}" class="svg-node-box" />
+              <!-- Top status pill -->
+              <rect x="${n.x + 12}" y="${nodeY + 10}" width="${nodeW - 24}" height="17" rx="4"
+                    fill="${stObj.state === 'neutral' ? 'var(--bg-surface)' : pal.badgeBg}"
+                    opacity="${stObj.state === 'neutral' ? 0.9 : 0.95}" />
+              <text x="${cx}" y="${nodeY + 21.8}" text-anchor="middle"
+                    font-family="var(--font-mono)" font-size="8.6" font-weight="700" letter-spacing="0.04em"
+                    fill="${stObj.state === 'neutral' ? 'var(--text-muted)' : pal.badgeText}">
+                ${stObj.tag}
+              </text>
+              <!-- Node primary label -->
+              <text x="${cx}" y="${nodeY + 51}" text-anchor="middle"
+                    font-family="var(--font-sans)" font-size="11.6" font-weight="700" fill="var(--text-primary)">
+                ${n.label}
+              </text>
+              <!-- Node sub label -->
+              <text x="${cx}" y="${nodeY + 69}" text-anchor="middle"
+                    font-family="var(--font-mono)" font-size="9.6" fill="var(--text-secondary)">
+                ${n.sub}
+              </text>
+            </g>`;
+        });
+
+        // Top banner & step callout bar
+        const bannerY = compact ? 16 : 24;
+        const telemetryY = compact ? 210 : 272;
+
+        return `
+          <svg viewBox="0 0 920 ${height}" class="flow-svg" role="img" aria-label="${escapeXml(step.fullTitle + ' — ' + (mode === 'attack' ? 'Attack Path' : 'With Zero Trust Principles'))}">
+            <defs>
+              <marker id="${uid}_arr_neutral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 9 5 L 0 9 z" fill="var(--border-strong)" />
+              </marker>
+              <marker id="${uid}_arr_active" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 9 5 L 0 9 z" fill="${edgeColor}" />
+              </marker>
+            </defs>
+
+            <!-- Background lane -->
+            <rect x="6" y="${nodeY - 22}" width="908" height="${nodeH + 44}" rx="14"
+                  fill="var(--bg-surface-subtle)" opacity="0.55" stroke="var(--border-default)" stroke-width="1" />
+
+            <!-- Top mode banner -->
+            <rect x="20" y="${bannerY}" width="880" height="34" rx="7"
+                  fill="${bannerPalette.fill}" stroke="${bannerPalette.stroke}" stroke-width="1.2" />
+            <circle cx="40" cy="${bannerY + 17}" r="4.5" fill="${bannerPalette.stroke}" />
+            <text x="54" y="${bannerY + 21}" font-family="var(--font-mono)" font-size="11" font-weight="700"
+                  letter-spacing="0.04em" fill="${bannerPalette.text}">
+              ${escapeXml(data.banner)}
+            </text>
+            <text x="886" y="${bannerY + 21}" text-anchor="end" font-family="var(--font-mono)" font-size="10"
+                  font-weight="600" fill="var(--text-muted)">
+              ${mode === "attack" ? "ATTACK PATH" : "ZERO TRUST"}
+            </text>
+
+            <!-- Connecting edges -->
+            ${edgesSvg}
+
+            <!-- Optional secondary arc -->
+            ${arcSvg}
+
+            <!-- 5 Flow Nodes -->
+            ${nodesSvg}
+
+            <!-- Bottom telemetry strip -->
+            <rect x="20" y="${telemetryY}" width="880" height="34" rx="6"
+                  fill="var(--bg-surface-subtle)" stroke="var(--border-default)" stroke-width="1" />
+            <text x="34" y="${telemetryY + 21}" font-family="var(--font-mono)" font-size="10.2"
+                  font-weight="500" fill="var(--text-secondary)">
+              ${escapeXml(data.telemetry)}
+            </text>
+          </svg>
+        `;
+      }
+
+      function escapeXml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      /* =====================================================================
+         Render Step Pills
+         ===================================================================== */
+      function renderStepStrip() {
+        const strip = document.getElementById("stepStrip");
+        strip.innerHTML = STEPS.map((s, idx) => {
+          const isActive = idx === state.stepIndex;
+          const tone = s[state.mode].tone;
+          const extraToneClass = (tone === "amber") ? "is-amber" : (tone === "sky" ? "is-sky" : "");
+          return `
+            <button type="button"
+                    class="step-pill ${isActive ? "active " + extraToneClass : ""} ${idx < state.stepIndex ? "visited" : ""}"
+                    data-step="${idx}"
+                    aria-current="${isActive ? "step" : "false"}">
+              <span class="step-pill-num">Step 0${s.id}</span>
+              <span class="step-pill-title">${s.shortTitle}</span>
+            </button>
+          `;
+        }).join("");
+
+        strip.querySelectorAll(".step-pill").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.stepIndex = Number(btn.getAttribute("data-step"));
+            renderInteractive();
+          });
+        });
+      }
+
+      /* =====================================================================
+         Render Interactive Stage
+         ===================================================================== */
+      function renderInteractive() {
+        const shell = document.getElementById("appShell");
+        shell.setAttribute("data-view-mode", state.mode);
+
+        const step = STEPS[state.stepIndex];
+        const data = step[state.mode];
+
+        // Mode toggle buttons
+        const attackBtn = document.getElementById("modeAttackBtn");
+        const ztBtn = document.getElementById("modeZtBtn");
+        attackBtn.classList.toggle("active", state.mode === "attack");
+        attackBtn.setAttribute("aria-selected", String(state.mode === "attack"));
+        ztBtn.classList.toggle("active", state.mode === "zt");
+        ztBtn.setAttribute("aria-selected", String(state.mode === "zt"));
+
+        // Counter & pills
+        document.getElementById("stepCounterText").textContent = "Step " + step.id + " of " + STEPS.length;
+        renderStepStrip();
+
+        // Diagram panel
+        document.getElementById("diagramPanelLabel").textContent =
+          state.mode === "attack" ? "Attack Progression Diagram" : "Zero Trust Enforcement Diagram";
+
+        const badge = document.getElementById("diagramStatusBadge");
+        badge.className = "status-badge " + data.tone;
+        badge.textContent = data.statusBadge;
+
+        document.getElementById("diagramWrap").innerHTML = buildFlowSVG(step, state.mode, false);
+        document.getElementById("legendStageNote").textContent = step.stageNote;
+
+        const legend = document.getElementById("legendItems");
+        if (state.mode === "attack") {
+          legend.innerHTML = `
+            <span class="legend-item"><span class="legend-swatch" style="background:var(--attack-red)"></span>Active compromise</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:var(--attack-amber)"></span>Standing exposure / blind spot</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:var(--zt-sky)"></span>Separate encryption</span>
+          `;
+        } else {
+          legend.innerHTML = `
+            <span class="legend-item"><span class="legend-swatch" style="background:var(--zt-green)"></span>Blocked / enforced control</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:var(--zt-sky)"></span>Monitored / isolated asset</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:var(--attack-amber)"></span>Contained signal</span>
+          `;
+        }
+
+        // Side card
+        document.getElementById("sideCardModeLabel").textContent =
+          state.mode === "attack" ? "What Happened" : "Zero Trust Mitigation";
+
+        const stepNumBadge = document.getElementById("sideCardStepNum");
+        stepNumBadge.className = "status-badge " + data.tone;
+        stepNumBadge.textContent = "0" + step.id + " / 05";
+
+        const tagEl = document.getElementById("principleTag");
+        tagEl.textContent = data.principleTag;
+        tagEl.className = "principle-tag" + (state.mode === "zt" ? " zt" : "");
+
+        document.getElementById("sideCardTitle").textContent = data.heading;
+        document.getElementById("sideCardBody").textContent = data.body;
+
+        const callout = document.getElementById("factCallout");
+        callout.className = "fact-callout " + data.tone;
+        document.getElementById("factCalloutLabel").textContent = data.factLabel;
+        document.getElementById("factCalloutValue").textContent = data.factValue;
+
+        // Prev / Next buttons
+        document.getElementById("prevBtn").disabled = state.stepIndex === 0;
+        const nextBtn = document.getElementById("nextBtn");
+        nextBtn.disabled = state.stepIndex === STEPS.length - 1;
+        nextBtn.innerHTML = state.stepIndex === STEPS.length - 1
+          ? "Completed"
+          : `Next <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>`;
+      }
+
+      /* =====================================================================
+         Render Discrete LinkedIn Carousel Slide Frames
+         ===================================================================== */
+      function renderCarouselDeck() {
+        const container = document.getElementById("carouselFramesContainer");
+        const filter = state.deckFilter;
+
+        document.getElementById("deckViewBothBtn").classList.toggle("active", filter === "both");
+        document.getElementById("deckViewAttackBtn").classList.toggle("active", filter === "attack");
+        document.getElementById("deckViewZtBtn").classList.toggle("active", filter === "zt");
+
+        container.innerHTML = STEPS.map((step) => {
+          const svgMode = filter === "zt" ? "zt" : "attack";
+          const svgMarkup = buildFlowSVG(step, svgMode, true);
+
+          let calloutsHtml = "";
+          if (filter === "both") {
+            calloutsHtml = `
+              <div class="slide-bottom-grid">
+                <div class="slide-callout-box attack">
+                  <div class="slide-callout-title">What Happened · ${step.attack.principleTag}</div>
+                  <p class="slide-callout-body">${step.attack.body}</p>
+                </div>
+                <div class="slide-callout-box zt">
+                  <div class="slide-callout-title">Zero Trust Mitigation · ${step.zt.principleTag}</div>
+                  <p class="slide-callout-body">${step.zt.body}</p>
+                </div>
+              </div>`;
+          } else if (filter === "attack") {
+            calloutsHtml = `
+              <div class="slide-callout-box attack" style="margin-top:8px;">
+                <div class="slide-callout-title">What Happened · ${step.attack.principleTag}</div>
+                <p class="slide-callout-body">${step.attack.body}</p>
+              </div>`;
+          } else {
+            calloutsHtml = `
+              <div class="slide-callout-box zt" style="margin-top:8px;">
+                <div class="slide-callout-title">Zero Trust Mitigation · ${step.zt.principleTag}</div>
+                <p class="slide-callout-body">${step.zt.body}</p>
+              </div>`;
+          }
+
+          return `
+            <article class="slide-frame">
+              <div>
+                <div class="slide-top">
+                  <span class="slide-brand">oztp.org · ConnectWise Cloud Backup OAuth Case Study</span>
+                  <span class="slide-counter">SLIDE 0${step.id} / 05</span>
+                </div>
+                <h2 class="slide-title">${step.id}. ${step.fullTitle}</h2>
+              </div>
+              <div class="slide-diagram-box">
+                ${svgMarkup}
+              </div>
+              <div>
+                ${calloutsHtml}
+                <div class="slide-footer">
+                  <span>${step.stageNote} · ${filter === "zt" ? step.zt.factValue : step.attack.factValue}</span>
+                  <span>Vendor-Neutral Zero Trust Principles</span>
+                </div>
+              </div>
+            </article>`;
+        }).join("");
+      }
+
+      /* =====================================================================
+         Wire Event Listeners
+         ===================================================================== */
+      document.getElementById("modeAttackBtn").addEventListener("click", () => {
+        state.mode = "attack";
+        renderInteractive();
+      });
+
+      document.getElementById("modeZtBtn").addEventListener("click", () => {
+        state.mode = "zt";
+        renderInteractive();
+      });
+
+      document.getElementById("prevBtn").addEventListener("click", () => {
+        if (state.stepIndex > 0) {
+          state.stepIndex -= 1;
+          renderInteractive();
+        }
+      });
+
+      document.getElementById("nextBtn").addEventListener("click", () => {
+        if (state.stepIndex < STEPS.length - 1) {
+          state.stepIndex += 1;
+          renderInteractive();
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (state.carouselMode) return;
+        const tag = (e.target && e.target.tagName) || "";
+        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+        if (e.key === "ArrowRight") {
+          if (state.stepIndex < STEPS.length - 1) {
+            state.stepIndex += 1;
+            renderInteractive();
+          }
+        } else if (e.key === "ArrowLeft") {
+          if (state.stepIndex > 0) {
+            state.stepIndex -= 1;
+            renderInteractive();
+          }
+        }
+      });
+
+      document.getElementById("themeToggleBtn").addEventListener("click", () => {
+        const current = document.documentElement.getAttribute("data-theme") || "light";
+        applyTheme(current === "light" ? "dark" : "light");
+      });
+
+      document.getElementById("carouselToggleBtn").addEventListener("click", () => {
+        state.carouselMode = !state.carouselMode;
+        const shell = document.getElementById("appShell");
+        const btn = document.getElementById("carouselToggleBtn");
+        const lbl = document.getElementById("carouselToggleLabel");
+        shell.classList.toggle("carousel-mode", state.carouselMode);
+        btn.classList.toggle("active", state.carouselMode);
+        btn.setAttribute("aria-pressed", String(state.carouselMode));
+        lbl.textContent = state.carouselMode ? "Interactive View" : "Carousel Slides";
+        if (state.carouselMode) {
+          renderCarouselDeck();
+        }
+      });
+
+      ["deckViewBothBtn", "deckViewAttackBtn", "deckViewZtBtn"].forEach((id) => {
+        document.getElementById(id).addEventListener("click", (e) => {
+          state.deckFilter = e.currentTarget.getAttribute("data-deck");
+          renderCarouselDeck();
+        });
+      });
+
+      document.getElementById("printDeckBtn").addEventListener("click", () => {
+        window.print();
+      });
+
+      // Initialize
+      initTheme();
+      renderInteractive();
+    })();
+  </script>
+</body>
+</html>
