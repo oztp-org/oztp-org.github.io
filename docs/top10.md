@@ -12,7 +12,7 @@ description: Ten high-impact, achievable Zero Trust controls — ranked by phase
 This list cuts through that. Ten controls, reorganized into a maturity-based progression: **Foundational Hygiene, System Hardening, and Zero Trust Architecture.**
 
 !!! note "EZ Start On-Ramp & Hands-On Engineering"
-    These ten controls serve as the technical catalog underpinning the **[EZ Start Framework](ez-start.md)**, which organizes foundational deployment into a lightweight 3-phase &times; up to 4-step sequence (anchoring Tier 1 Foundations of the [Absolute Zero Academy](absolute-zero-academy.md)).
+    These ten controls serve as the technical catalog underpinning the **[EZ Start Framework](ez-start.md)**, which organizes foundational deployment into a lightweight 3-phase &times; up to 4-step sequence (anchoring Tier 1 Foundations of the [Absolute Zero Academy](absolute-zero-academy.md)). Note: OZTP is actively standardizing this foundation into the **Top 12 Controls / SOC 2 On-Ramp**; all existing Top 10 control anchors remain stable and supported during this evolution.
 
 !!! note "How OZTP helps"
     Each entry notes our role honestly: where the [Control Platform](https://oztp.org/products/control-platform/) or [Agent Zeta](https://oztp.org/products/agent-zeta/) help directly, where we advise, and where we point the way to other solutions.
