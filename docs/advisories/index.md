@@ -88,7 +88,7 @@ Each advisory covers an active or recent cyber incident affecting real organizat
 - **NIST SP 800-207 (Micro-Segmentation &amp; Least Privilege):** Isolate the PHP web tier from database clusters; execute PHP-FPM under dedicated non-root accounts.
 - **CIS Controls v8 (Control 7 — Continuous Vulnerability Management):** Enforce automated `composer audit` and SCA dependency scanning in CI/CD pipelines.
 - **CISA Zero Trust Maturity Model (Applications):** Implement continuous workload runtime monitoring and out-of-band behavioral alerting.
-- **OZTP Top 10 Alignment:** [Control #5 (Application Control)](../top10.md#5-control-what-software-can-run) &middot; [Control #6 (Least Privilege)](../top10.md#6-give-everyone-the-minimum-access-they-need).
+- **OZTP Top 12 Alignment:** [Control #5 (Application Control)](../top10.md#5-control-what-software-can-run) &middot; [Control #6 (Least Privilege)](../top10.md#6-give-everyone-the-minimum-access-they-need).
 
 </div>
 
@@ -143,7 +143,7 @@ Each advisory covers an active or recent cyber incident affecting real organizat
 
 - **NIST SP 800-207 (Never Trust, Always Verify):** Eliminate implicit trust in perimeter gateway appliances; restrict control-plane exposure.
 - **CISA ZTMM (Identity Pillar):** Mandatory phishing-resistant MFA and dynamic session revocation on anomalous access.
-- **OZTP Top 10 Alignment:** [Control #1 (Require MFA on Everything)](../top10.md#1-require-multi-factor-authentication-on-everything) &middot; [Control #3 (Protect Admin Accounts)](../top10.md#3-protect-admin-accounts-like-the-crown-jewels).
+- **OZTP Top 12 Alignment:** [Control #1 (Require MFA on Everything)](../top10.md#1-require-multi-factor-authentication-on-everything) &middot; [Control #3 (Protect Admin Accounts)](../top10.md#3-protect-admin-accounts-like-the-crown-jewels).
 
 </div>
 
@@ -215,7 +215,7 @@ Each advisory covers an active or recent cyber incident affecting real organizat
 
 - **NIST SP 800-207 (Device Posture &amp; Attestation):** Physical access must be assumed; cryptographic protection cannot rely solely on automated platform measurements without user authorization.
 - **CISA ZTMM (Device Pillar):** Multi-factor device attestation (TPM + PIN) before decryption keys are unsealed.
-- **OZTP Top 10 Alignment:** [Control #4 (Encrypt What Matters Everywhere It Lives)](../top10.md#4-encrypt-what-matters-everywhere-it-lives) &middot; [Control #2 (Know Every Device)](../top10.md#2-know-every-device-on-your-network).
+- **OZTP Top 12 Alignment:** [Control #4 (Encrypt What Matters Everywhere It Lives)](../top10.md#4-encrypt-what-matters-everywhere-it-lives) &middot; [Control #2 (Know Every Device)](../top10.md#2-know-every-device-on-your-network).
 
 </div>
 
@@ -270,7 +270,7 @@ Each advisory covers an active or recent cyber incident affecting real organizat
 
 - **NIST SP 800-207 (SaaS &amp; Application Trust):** Never extend standing broad permissions to third-party LMS plugins; enforce contextual session limits.
 - **CISA ZTMM (Data &amp; Identity Pillars):** Least privilege token scoping, multi-factor authentication on all educational service portals.
-- **OZTP Top 10 Alignment:** [Control #6 (Least Privilege)](../top10.md#6-give-everyone-the-minimum-access-they-need) &middot; [Control #7 (Audit Logging)](../top10.md#7-log-everything-you-will-need-it-later).
+- **OZTP Top 12 Alignment:** [Control #6 (Least Privilege)](../top10.md#6-give-everyone-the-minimum-access-they-need) &middot; [Control #7 (Audit Logging)](../top10.md#7-log-everything-you-will-need-it-later).
 
 </div>
 
@@ -327,7 +327,7 @@ Each advisory covers an active or recent cyber incident affecting real organizat
 
 - **NIST SP 800-207 (Machine &amp; Non-Human Identity Trust):** Service principals and multi-tenant OAuth tokens must be subject to continuous posture verification and scoped lifetime controls.
 - **CISA ZTMM (Identity &amp; Governance):** Zero standing access for service principals; cryptographically bound tokens replacing persistent client secrets.
-- **OZTP Top 10 Alignment:** [Control #10 (Machines Have Identities Too)](../top10.md#10-machines-have-identities-too-secure-them) &middot; [Control #3 (Protect Admin Accounts)](../top10.md#3-protect-admin-accounts-like-the-crown-jewels).
+- **OZTP Top 12 Alignment:** [Control #10 (Machines Have Identities Too)](../top10.md#10-machines-have-identities-too-secure-them) &middot; [Control #3 (Protect Admin Accounts)](../top10.md#3-protect-admin-accounts-like-the-crown-jewels).
 
 </div>
 
@@ -411,7 +411,7 @@ Federal guidance and threat intelligence translated into ZT action steps.
 - **NIST SP 800-207 (Access &amp; Attestation):** Per-session EHR/PACS authorization, continuous device health checks, and elimination of implicit network trust.
 - **CISA ZTMM (Network &amp; Device Pillars):** Microsegmented clinical IoT (infusion pumps, monitors, imaging) and automated lateral movement containment.
 - **HIPAA Security Rule &amp; OCR Alignment:** Operationalizes 45 CFR §164.308/312 technical access controls, emergency downtime access, and tamper-proof audit trails.
-- **OZTP Top 10 Alignment:** [Control #1 (Require MFA)](../top10.md#1-require-multi-factor-authentication-on-everything) &middot; [Control #8 (Divide Your Network)](../top10.md#8-divide-your-network) &middot; [Control #10 / Phase 3 (Immutable Backups)](../ez-start.md#phase-3-visibility-recovery).
+- **OZTP Top 12 Alignment:** [Control #1 (Require MFA)](../top10.md#1-require-multi-factor-authentication-on-everything) &middot; [Control #8 (Divide Your Network)](../top10.md#8-divide-your-network) &middot; [Control #10 / Phase 3 (Immutable Backups)](../ez-start.md#phase-3-visibility-recovery).
 
 </div>
 
@@ -468,7 +468,7 @@ Federal guidance and threat intelligence translated into ZT action steps.
 
 - **NIST SP 800-207 &amp; CISA ZT for OT Guidance:** Hard protocol-break proxies, isolated authentication boundaries, and dual-homed jump hosts.
 - **CISA ZTMM (Network &amp; Device Pillars):** Micro-perimeters around critical physical processes; continuous lateral movement telemetry.
-- **OZTP Top 10 Alignment:** [Control #8 (Divide Your Network)](../top10.md#8-divide-your-network) &middot; [Control #1 (Require MFA on Everything)](../top10.md#1-require-multi-factor-authentication-on-everything).
+- **OZTP Top 12 Alignment:** [Control #8 (Divide Your Network)](../top10.md#8-divide-your-network) &middot; [Control #1 (Require MFA on Everything)](../top10.md#1-require-multi-factor-authentication-on-everything).
 
 </div>
 
@@ -530,7 +530,7 @@ Federal guidance and threat intelligence translated into ZT action steps.
 
 - **NIST SP 800-207 (Device Attestation &amp; Blast Radius):** Unmanaged personal devices must never hold production decryption privileges.
 - **CISA ZTMM (Data &amp; Device Pillars):** Hardware-enforced access controls; elimination of single points of failure (SPOFs) in credential storage.
-- **OZTP Top 10 Alignment:** [Control #3 (Protect Admin Accounts)](../top10.md#3-protect-admin-accounts-like-the-crown-jewels) &middot; [Control #10 (Immutable Backups)](../top10.md#10-machines-have-identities-too-secure-them).
+- **OZTP Top 12 Alignment:** [Control #3 (Protect Admin Accounts)](../top10.md#3-protect-admin-accounts-like-the-crown-jewels) &middot; [Control #10 / Phase 3 (Immutable Backups)](../ez-start.md#phase-3-visibility-recovery).
 
 </div>
 
