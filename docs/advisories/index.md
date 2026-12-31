@@ -40,6 +40,7 @@ Each advisory covers an active or recent cyber incident affecting real organizat
 | [YellowKey — BitLocker Bypass via WinRE](yellowkey-2026-05.md) | May 2026 | **UNPATCHED** | All Windows Organizations |
 | [Canvas LMS Breach — ShinyHunters](canvas-2026-05.md) | May 2026 | **ACTIVE** | K-12, Higher Ed worldwide |
 | [ConnectWise Cloud Backup OAuth Compromise](#card-connectwise) &nbsp; <a href="/step-throughs/connectwise-oauth/" class="c2a-table-badge" target="_blank" rel="noopener">⚡ Step-Through ↗</a> | October 2026 | **SUPPLY CHAIN** | Cloud MSPs, M365 Tenants Globally |
+| [Google Gemini 4 Cloud Testing Intrusion](gemini-cloud-testing-2026-12.md) &nbsp; <a href="/step-throughs/gemini-cloud-testing/" class="c2a-table-badge" target="_blank" rel="noopener">⚡ Step-Through ↗</a> | December 2026 | **FORM 8-K** | AI Research, Cloud Staging, Multi-Cloud Dev |
 
 <div class="c2a-tier-legend">
   <span class="c2a-tier-legend__title">Posture Tiers:</span>
@@ -361,7 +362,79 @@ Each advisory covers an active or recent cyber incident affecting real organizat
 </div>
 </details>
 
-## Guidance Advisories
+<details class="c2a-card" id="card-gemini" markdown="1">
+<summary class="c2a-card__summary">
+  <div class="c2a-card__summary-main">
+    <div class="c2a-card__meta">
+      <span class="c2a-card__date">December 2026</span>
+      <span class="c2a-pill c2a-pill--active">SEC Form 8-K (Item 1.05)</span>
+      <span class="c2a-pill c2a-pill--sector">AI Research &amp; Cloud Staging</span>
+      <a href="../ez-start/#phase-1-identity-device-gate" class="c2a-tag c2a-tag--tier1" title="Tier 1: Foundations — Staging Identity Parity &amp; Workload Identity">Tier 1: Foundations · Staging Parity</a>
+      <a href="../ez-start/#phase-2-access-blast-radius" class="c2a-tag c2a-tag--tier2" title="Tier 2: Enforced — Blast-Radius Containment &amp; Least Privilege">Tier 2: Enforced · Blast-Radius Containment</a>
+      <a href="../ez-start/#phase-3-visibility-recovery" class="c2a-tag c2a-tag--tier3" title="Tier 3: Continuous — Egress Telemetry &amp; Privilege Austerity">Tier 3: Continuous · Egress Telemetry</a>
+      <a href="/step-throughs/gemini-cloud-testing/" class="c2a-tag c2a-tag--stepthrough" target="_blank" rel="noopener">⚡ Interactive Step-Through ↗</a>
+    </div>
+    <h3 class="c2a-card__title">Google Gemini 4 Standalone Cloud Testing Environment Intrusion</h3>
+    <p class="c2a-card__hook">On December 24–25, 2026, an external threat actor accessed an isolated standalone cloud testing environment configured for early Gemini 4 benchmark evaluations using valid developer test credentials. Disclosed on Dec 29, 2026, under Alphabet SEC Form 8-K Item 1.05, the filing confirmed strict architectural blast-radius containment: foundational model weights and customer data were never accessed or compromised, and zero production systems were impacted. There is no claim or finding of MFA bypass—the intrusion exploited developer test credentials where interactive MFA was absent, while initial credential acquisition remains an open investigation.</p>
+  </div>
+  <div class="c2a-card__toggle-hint">
+    <span>Briefing</span>
+    <svg class="c2a-card__chevron" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+  </div>
+</summary>
+
+<div class="c2a-card__body" id="card-gemini-body" markdown="1">
+
+<div class="c2a-actions-box" markdown="1">
+
+**🔴 Immediate Actions (Within 24 Hours)**
+
+- **Enforce Staging Identity Parity:** Eliminate static service account keys and API tokens in pre-production, experimental, and benchmark test beds. Mandate short-lived Workload Identity Federation (WIF).
+- **Audit Cross-Project IAM &amp; Peering:** Verify that test and development projects have zero shared IAM roles, zero VPC peering, and zero transitive route access into core production VPCs or model registries.
+- **Implement Default-Deny Outbound Egress:** Restrict machine learning test runner nodes and GPU compute clusters from arbitrary outbound internet connectivity; route necessary downloads through private inspection proxies.
+- **Inspect Non-Human Identity Telemetry:** Alert on anomalous high-volume API calls, off-hours test runner logins, and outbound socket connection attempts originating from staging environments.
+
+</div>
+
+<div class="c2a-controls-box" markdown="1">
+
+**🛡️ Zero Trust Controls &amp; Framework Mapping**
+
+- **Privilege Austerity Doctrine:** Experimental and AI research environments are not exempt from Zero Trust; staging parity requires identical credential hygiene, non-root execution (NRZT), and short-lived session lifetimes.
+- **NIST SP 800-207 &amp; CISA ZTMM (Network &amp; Workload):** Complete blast-radius containment via hard project boundaries, default-deny microsegmentation, and zero transitive trust paths.
+- **OZTP Top 12 Alignment:** [Control #3 (Protect Admin Accounts &amp; Service Principals)](../top10.md#3-protect-admin-accounts-like-the-crown-jewels) &middot; [Control #8 (Divide Your Network &amp; Contain Blast Radius)](../top10.md#8-divide-your-network) &middot; [Control #10 (Machine &amp; Non-Human Identities)](../top10.md#10-machines-have-identities-too-secure-them).
+
+</div>
+
+<div class="c2a-stepthrough" data-stepthrough-src="/step-throughs/gemini-cloud-testing/" data-stepthrough-title="Google Gemini 4 Cloud Testing Intrusion Step-Through">
+  <div class="c2a-stepthrough__header">
+    <strong class="c2a-section-title">⚡ Interactive Attack Path vs. Zero Trust Step-Through</strong>
+  </div>
+  <p class="c2a-stepthrough__desc">Walk through the 5-stage timeline of the December 24–25, 2026 standalone testing environment intrusion. Contrast the observed attack stages against Zero Trust and Privilege Austerity mappings (blast-radius containment, staging parity, least privilege, egress telemetry) while clearly separating confirmed facts from open questions.</p>
+  <div class="c2a-stepthrough__controls">
+    <button type="button" class="c2a-btn--stepthrough" data-c2a-action="mount-stepthrough" aria-expanded="false">
+      <span class="c2a-btn__icon">▶</span>
+      <span class="c2a-btn__text">Open Interactive Step-Through</span>
+    </button>
+    <a href="/step-throughs/gemini-cloud-testing/" class="c2a-fallback-link" target="_blank" rel="noopener">Open in standalone tab ↗</a>
+  </div>
+  <div class="c2a-stepthrough__stage" hidden>
+    <!-- Iframe is dynamically mounted here on demand to guarantee zero initial network requests -->
+  </div>
+</div>
+
+<div class="c2a-card__footer">
+  <div class="c2a-card__links-left">
+    <a href="gemini-cloud-testing-2026-12.md" class="c2a-link-button c2a-link-button--primary">Read Full Advisory →</a>
+    <a href="/step-throughs/gemini-cloud-testing/" class="c2a-link-button c2a-link-button--secondary" target="_blank" rel="noopener">Interactive Standalone ↗</a>
+  </div>
+  <div class="c2a-card__links-right">
+    <span class="c2a-card__date">Ref: Alphabet Form 8-K Item 1.05 (Dec 29, 2026)</span>
+  </div>
+</div>
+
+</div>
+</details>
 
 Federal guidance and threat intelligence translated into ZT action steps.
 

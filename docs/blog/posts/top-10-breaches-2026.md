@@ -128,6 +128,17 @@ Yet across the board, the controls that disrupt these attack vectors are neither
 
 ---
 
+## December 2026 Addendum: Google Gemini 4 Standalone Cloud Testing Intrusion
+
+* **Sector & Scale:** Cloud AI / Advanced Research · Standalone evaluation cluster (Zero customer data or core model weights compromised)
+* **What Happened:** On December 24–25, 2026, an external threat actor used valid developer test credentials to access an isolated cloud testing environment provisioned for early benchmark evaluations of next-generation Gemini 4 models. Disclosed on December 29, 2026, via Alphabet SEC Form 8-K Item 1.05, the filing confirmed key public facts: the intrusion was strictly confined to the standalone testing cluster, zero customer data was accessed, and core Gemini 4 model weights and training checkpoints were never present in or compromised from the environment. Open questions remain regarding how the developer test credentials were initially acquired, but there is no claim or finding that multi-factor authentication was bypassed—the environment utilized automation and developer API credentials where interactive MFA was not configured or applicable. Core production infrastructure and commercial Google Cloud systems remained completely insulated by architectural blast-radius containment. *(See our dedicated [Gemini 4 Cloud Testing Advisory](../../advisories/gemini-cloud-testing-2026-12.md) and [Google Gemini 4 Standalone Cloud Testing Intrusion](/step-throughs/gemini-cloud-testing/) interactive step-through, plus the hands-on lab [Staging Under Siege: Containing a Compromised Credential](../../labs/az-lin-11-staging.md).)*
+* **Disruptive EZ Start & Privilege Austerity Controls:**
+  * **[Step 1.3 & Step 2.1 — Staging Parity & Ephemeral Workload Identity](../../ez-start.md#phase-1-identity-device-gate):** Enforces identical identity baselines between staging and production, eliminating static test credentials in favor of short-lived Workload Identity Federation (WIF).
+  * **[Step 2.2 & Step 2.4 — Blast-Radius Containment & Architectural Air-Gap](../../ez-start.md#phase-2-access-blast-radius):** Strict multi-project segregation with zero network peering, zero shared IAM trust, and zero transitive routes ensures contained compromise cannot reach production infrastructure or core model vaults.
+  * **[Step 3.2 — Egress Telemetry & Real-Time Alerting](../../ez-start.md#phase-3-visibility-recovery):** Default-deny outbound egress on GPU/evaluation nodes and high-velocity anomaly detection triggers immediate containment on unauthorized socket connections.
+
+---
+
 ## The Takeaway: Stop the SPOF
 
 Whether analyzing the 500-million-record SSA exposure, agentic AI exploiting third-party OAuth tokens at ConnectWise, or default credentials on municipal water PLCs, the pattern is consistent: **perimeter trust creates single points of failure (SPOFs).**

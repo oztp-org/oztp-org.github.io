@@ -519,6 +519,7 @@
     { id: "az-lin-08-segment", title: "Control #8: OS-Native UFW Microsegmentation", pillar: "Networks", path: "az-lin-08-segment/", os: "Linux" },
     { id: "az-lin-09-audit", title: "Control #9: Auditd & Tamper-Resistant Logging", pillar: "Visibility", path: "az-lin-09-audit/", os: "Linux" },
     { id: "az-lin-10-backup", title: "Control #10: Immutable Backups & Recovery Drill", pillar: "Data", path: "az-lin-10-backup/", os: "Linux" },
+    { id: "az-lin-11-staging", title: "Special Edition: Staging Under Siege (AI Testbeds)", pillar: "Cloud / Staging", path: "az-lin-11-staging/", os: "Linux" },
   ];
 
   function buildStudentDashboard(container) {

@@ -124,9 +124,11 @@ nav:
       - "Control #8 (Windows Core): Host Network Microsegmentation": labs/az-win-02-firewall.md
       - "Control #9: Audit Logging": labs/az-lin-09-audit.md
       - "Control #10: Immutable Backups": labs/az-lin-10-backup.md
+      - "Special Edition: Staging Under Siege": labs/az-lin-11-staging.md
   - Advisories & Blog:
     - ZT Advisories:
       - Overview: advisories/index.md
+      - "Google Gemini 4 Cloud Testing Intrusion (Dec 2026)": advisories/gemini-cloud-testing-2026-12.md
       - Healthcare Clinical Continuity & Zero Trust Guidance: advisories/healthcare-continuity-guidance.md
       - PHP - 2026 Vulnerabilities and Supply Chain Exposure: advisories/php-vulnerabilities.md
       - FortiBleed — Fortinet Credential Exposure (June 2026): advisories/fortinet-fortibleed-2026-06.md
@@ -134,6 +136,11 @@ nav:
       - YellowKey BitLocker Bypass (May 2026): advisories/yellowkey-2026-05.md
       - Canvas Breach (May 2026): advisories/canvas-2026-05.md
       - LastPass Breach (2022): advisories/lastpass-2022.md
+    - Incident Step-Throughs:
+      - "Google Gemini 4 Cloud Testing Intrusion": /step-throughs/gemini-cloud-testing/
+      - "ConnectWise Cloud Backup OAuth": /step-throughs/connectwise-oauth/
+      - "FortiBleed Credential Exposure": /step-throughs/fortibleed/
+      - "Healthcare Ransomware Continuity": /step-throughs/healthcare-continuity/
     - Blog:
       - blog/index.md
   - About:

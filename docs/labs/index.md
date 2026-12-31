@@ -38,6 +38,7 @@ Starting with **Control #1 ("Enforce Phishing-Resistant MFA &amp; Harden Remote 
 | **#8** | Host Network Microsegmentation | Networks | <span class="oztp-badge--pass">LIVE</span> [az-lin-08-segment](az-lin-08-segment.md) | <span class="oztp-badge--pass">LIVE</span> [az-win-02-firewall](az-win-02-firewall.md) |
 | **#9** | Tamper-Resistant Logging | Visibility | <span class="oztp-badge--pass">LIVE</span> [az-lin-09-audit](az-lin-09-audit.md) | <span class="oztp-badge--pending">COMING SOON (Sysmon &amp; Event Forwarding)</span> |
 | **#10** | Immutable Backups &amp; Recovery | Data | <span class="oztp-badge--pass">LIVE</span> [az-lin-10-backup](az-lin-10-backup.md) | <span class="oztp-badge--pending">COMING SOON (VSS Immutability)</span> |
+| **SE** | Staging Under Siege: AI Testbed Isolation | Cloud / Staging | <span class="oztp-badge--pass">LIVE</span> [az-lin-11-staging](az-lin-11-staging.md) | <span class="oztp-badge--pending">ROADMAP</span> |
 
 ---
 
@@ -315,6 +316,27 @@ All labs map directly to the [OZTP Top 10 Controls](../top10.md) and the [AZ Fou
     </div>
   </a>
 
+  <!-- Lab 11 - Special Edition: Staging Under Siege -->
+  <a href="az-lin-11-staging/" id="upcoming-labs" class="oztp-lab-card" style="border: 2px solid var(--accent-indigo, #4051b5);">
+    <div class="oztp-lab-card__eyebrow">
+      <span class="oztp-lab-card__num">Special Edition &bull; AI Testbed Defense</span>
+      <span class="oztp-badge--pillar">Cloud / Staging</span>
+    </div>
+    <h3 class="oztp-lab-card__title">Staging Under Siege: Containing a Compromised Credential</h3>
+    <p class="oztp-lab-card__desc">
+      Harden AI evaluation testbeds against credential compromise. Enforce No-Root Zero Trust (NRZT), isolate mock Gemini 4 Hydrogen/Carbon artifacts from production using POSIX ACLs, block outbound data exfiltration with kernel default-deny <code>nftables</code> egress, and deploy canary tripwires.
+    </p>
+    <div class="oztp-lab-card__meta">
+      <span class="oztp-badge--zone">🐧 Ubuntu 24.04</span>
+      <span class="oztp-badge--pass">LINUX LIVE</span>
+      <span class="oztp-badge--zone">45 Mins</span>
+      <span class="oztp-badge--zone">az-lin-11-staging</span>
+    </div>
+    <div class="oztp-lab-card__footer">
+      <span class="oztp-lab-card__action">Launch Linux Lab &amp; Guide &rarr;</span>
+    </div>
+  </a>
+
 </div>
 
 ---
@@ -373,6 +395,7 @@ All labs run on isolated, disposable infrastructure. To prevent runaway compute 
 | **az-win-02-firewall** | Windows Core 2022 | #8 — Network Microsegmentation | Networks | 12.1, 12.2 | Tenet 5 |
 | **az-lin-09-audit** | Ubuntu 24.04 | #9 — Tamper-Resistant Logging | Visibility &amp; Analytics | 8.2, 8.5 | Tenet 7 |
 | **az-lin-10-backup** | Ubuntu 24.04 | #10 — Immutable Backups | Data | 11.1, 11.2 | Tenet 4 |
+| **az-lin-11-staging** | Ubuntu 24.04 | Special Edition — Staging Under Siege | Cloud / Networks / Identity | 3.3, 5.4, 9.2, 12.1 | Tenet 1, 3, 5 |
 
 ---
 
