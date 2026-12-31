@@ -13,37 +13,34 @@ Zero Trust is not a product you install. It is a discipline you build — increm
 
 The Academy is built around the same principle as [Absolute Zero](absolute-zero.md) itself. The goal is not to pass a test and stop. The goal is to develop the knowledge and instincts to keep pursuing the ideal — and to help the organizations you work with do the same.
 
-## The 3-Tier Academy Spine &amp; Sidecar Tracks
+## The 3-Tier Academy Spine &amp; Specialization Tracks
 
-The Academy establishes a clean, **3-tier engineering spine** decoupled from external compliance audits and linear maturity traps. Sidecar tracks and compliance bridges attach as practical modules rather than blocking prerequisites.
+The Academy establishes a clean, **3-tier individual progression** decoupled from organizational rollout frameworks and compliance audits. Each tier represents personal mastery—progressing from foundational knowledge to hands-on engineering labs, culminating in comprehensive system design. Specialized tracks attach as modular extensions rather than blocking prerequisites.
 
 ```
 +------------------------------------------------------------------------+
 |                      ABSOLUTE ZERO ACADEMY SPINE                       |
 +------------------------------------------------------------------------+
-|  Tier 1 — Foundations (EZ Start Spine)                                 |
-|  * Fast, low-friction wins on real endpoints and accounts              |
-|  * 3 phases × up to 4 steps (Identity/Device, Access, Visibility)      |
+|  Tier 1 — Foundations                                                  |
+|  * Knowledge of AZ Foundations Learning Objectives & Study Guide       |
+|  * Core tenets, architectural principles & major ZT frameworks         |
 +------------------------------------------------------------------------+
                                    │
                                    ▼
 +------------------------------------------------------------------------+
-|  Tier 2 — Practitioner (Frameworks & Bridges Spine)                    |
-|  * Operationalizing NIST SP 800-207, CISA ZTMM v2, CIS Controls v8    |
-|  * Scoping via ETSI TS 104 102 (ZT-Kipling iterative flow mapping)     |
+|  Tier 2 — Practitioner                                                 |
+|  * Foundations Knowledge Objectives + Hands-On Engineering Labs        |
+|  * Practical attack disruption, enforcement & automated verification   |
 +------------------------------------------------------------------------+
-        │                                             │
-        ▼ (attached sidecar bridge)                   │
-┌───────────────────────────────┐                     │
-│ SOC 2 Compliance Bridge       │                     │
-│ * AICPA Trust Services overlay│                     │
-│ * Audit evidence automation   │                     │
-└───────────────────────────────┘                     ▼
+                                   │
+                                   ▼
 +------------------------------------------------------------------------+
-|  Tier 3 — Architect (Deep Containment & Delivery Security)             |
+|  Tier 3 — Architect                                                    |
+|  * Foundations Knowledge + Hands-On Labs + System Design / Capstone    |
+|  * Design complete, production-ready Zero Trust enterprise systems     |
 |                                                                        |
 |  ┌──────────────────────────────────┬────────────────────────────────┐ |
-|  │ Sibling Track A:                 │ Sibling Track B:               │ |
+|  │ Specialization Track A:          │ Specialization Track B:        │ |
 |  │ No Root Zero Trust (NRZT)        │ CI/CD & Pipeline Security      │ |
 |  │ * Zero Standing Privilege (ZSP)  │ * Workload identity (OIDC)     │ |
 |  │ * Ephemeral JIT elevation        │ * Ephemeral build runners      │ |
@@ -54,21 +51,21 @@ The Academy establishes a clean, **3-tier engineering spine** decoupled from ext
 
 ---
 
-### Tier 1 — Foundations (EZ Start)
+### Tier 1 — Foundations
 
 **For:** Security practitioners, systems administrators, IT professionals, and developers beginning their Zero Trust journey.
 
-**Focus:** Fast, low-friction wins on real endpoints and user accounts, grounded directly in the [EZ Start Framework](ez-start.md) (3 phases &times; up to 4 concrete steps, with a strict ceiling of 12 steps).
+**Focus:** Comprehensive mastery of core Zero Trust principles, architectural models, and control domains defined in the [AZ Foundations Learning Objectives](objectives.md) and the printable study guide.
 
 **Curriculum Covers:**
 
 - What Zero Trust is — and why perimeter-based security failed
 - The core tenets of Zero Trust (NIST SP 800-207) and CISA ZTMM v2 pillar fundamentals
-- Phase 1: Identity & Device Gate (phishing-resistant MFA, verified hardware inventory, session hygiene, and TPM full-disk encryption)
-- Phase 2: Access & Blast Radius (least privilege, standard user baselines, app-level access vs. network access, admin account separation, and host firewalls)
-- Phase 3: Visibility & Recovery (centralized tamper-resistant audit logging, actionable alerting, immutable backups, and scheduled restore drills)
-- Recognizing supply chain and living-off-the-land attacks, defeating them with OS-native application control (WDAC, AppArmor)
-- How to read and act on a baseline posture assessment and build an actionable remediation roadmap
+- Introduction to major ZT frameworks: NIST SP 800-207, CISA ZTMM v2, CIS Controls v8, and ISO/IEC 27001
+- The OZTP Top 10 Zero Trust Controls
+- Recognizing supply chain and living-off-the-land attacks, defeating them with Default Deny and application control
+- OS-native application control — WDAC, AppArmor/SELinux, Gatekeeper — as free, underused Devices pillar controls
+- How to evaluate Zero Trust posture and build an actionable remediation roadmap
 
 **Earns:** AZ Foundations Certificate
 
@@ -77,43 +74,55 @@ The Academy establishes a clean, **3-tier engineering spine** decoupled from ext
 
 ---
 
-### Tier 2 — Practitioner (Frameworks &amp; Bridges)
+### Tier 2 — Practitioner
 
 **For:** Security engineers, cloud architects, and blue team operators responsible for implementing, configuring, and assessing Zero Trust across multi-system environments.
 
-**Focus:** Operationalizing Zero Trust across the enterprise against federal and international standards (NIST SP 800-207, CISA ZTMM v2, CIS Controls v8, and ISO/IEC 27001).
+**Focus:** Practical engineering and enforcement. Tier 2 builds directly on the Tier 1 Foundations knowledge objectives by requiring completion of hands-on security engineering labs—proving the ability to configure, defend, and verify controls in live environments.
 
-**Curriculum Covers:**
+**Curriculum & Requirements:**
 
-- Deep cross-pillar engineering across CISA ZTMM v2 (Identity, Devices, Networks, Applications & Workloads, Data)
-- NIST SP 800-207 component deployment: Policy Engines (PE), Policy Administrators (PA), and Policy Enforcement Points (PEP)
-- Iterative protect-surface and transaction-flow mapping (**ETSI TS 104 102 / Kipling Method**) as a tactical scoping technique to map Data, Assets, Applications, and Services (DAAS) without fragmenting framework alignment
-- Micro-segmentation and Zero Trust Network Access (ZTNA) architectures replacing legacy network-level VPNs
-- Automated posture verification, continuous device attestation, and data loss prevention (DLP)
-- CIS Controls v8 (Implementation Groups 1 & 2) in live operational environments
-- Conducting formal Zero Trust maturity evaluations using the OZTP Assessment engine
-
-**Attached Sidecar Module: SOC 2 Compliance Bridge:**
-Attached as an operational business overlay—*not* a sequential blocker in the technical spine. Translates technical EZ Start and framework controls into AICPA Trust Services Criteria (CC6/CC7/CC8) for audit readiness, automated evidence gathering, and stakeholder assurance.
+- **Foundations Knowledge:** Complete mastery of the AZ Foundations Learning Objectives.
+- **Hands-On Engineering Labs:** Successful completion of the [Hands-On Security Engineering Labs](#hands-on-security-engineering-labs) across disposable Linux and Windows sandboxes (phishing-resistant MFA, asset inventory, least privilege, data encryption, application control, patching, access revocation, network microsegmentation, audit logging, and immutable backups).
+- Deep cross-pillar engineering across CISA ZTMM v2 (Identity, Devices, Networks, Applications & Workloads, Data).
+- NIST SP 800-207 component deployment: Policy Engines (PE), Policy Administrators (PA), and Policy Enforcement Points (PEP).
+- Iterative protect-surface and transaction-flow mapping (**ETSI TS 104 102 / Kipling Method**) as a tactical scoping technique to map Data, Assets, Applications, and Services (DAAS) without fragmenting framework alignment.
+- Micro-segmentation and Zero Trust Network Access (ZTNA) architectures replacing legacy network-level VPNs.
+- Automated posture verification, continuous device attestation, and data loss prevention (DLP).
+- CIS Controls v8 (Implementation Groups 1 & 2) in live operational environments.
+- Conducting formal Zero Trust maturity evaluations using the OZTP Assessment engine.
 
 **Earns:** AZ Practitioner Certificate
 
 ---
 
-### Tier 3 — Architect (NRZT &amp; Pipelines)
+### Tier 3 — Architect
 
 **For:** Senior security engineers, enterprise architects, and technical leaders designing containment architectures and leading Zero Trust programs — including future Absolute Zero recognition assessors.
 
-**Focus:** Deep containment, privilege austerity, and delivery security. Rather than a sequential ladder, Tier 3 is organized into **two peer sibling tracks / specializations**:
+**Focus:** End-to-end Zero Trust architecture and system design. Tier 3 synthesizes Foundations knowledge (Tier 1) and practical lab engineering (Tier 2) into a comprehensive **System Design / Capstone Project**, requiring candidates to design a complete, production-ready Zero Trust system architecture.
 
-#### Sibling Track A: No Root Zero Trust (NRZT) &amp; Host Containment
+**Curriculum & Requirements:**
+
+- **Prerequisites:** Tier 1 Foundations knowledge objectives + Tier 2 hands-on security engineering labs.
+- **System Design / Capstone Project:** Complete an architectural capstone project designing an end-to-end Zero Trust system for an enterprise environment:
+    - Designing distributed policy engines, policy administrators, and enforcement points across hybrid and multi-cloud environments
+    - Formulating cross-framework gap analyses and multi-year roadmaps (NIST SP 800-207, CISA ZTMM Optimal, CIS Controls IG3, ISO/IEC 27001)
+    - Architecting identity federation, continuous attestation, and containment boundaries
+    - Threat intelligence integration, automated guardrails, and fail-closed incident response architecture
+    - Third-party risk governance and supply chain Zero Trust assurance
+
+**Attached Specialization Tracks (Optional Deep Dives):**
+Candidates can tailor their capstone or deepen their architectural focus through specialized sibling tracks:
+
+#### Specialization Track A: No Root Zero Trust (NRZT) &amp; Host Containment
 - Eradication of standing root and superuser privileges across production infrastructure
 - Zero Standing Privilege (ZSP) and ephemeral Just-In-Time (JIT) access broker architectures
 - Hypervisor-Protected Code Integrity (HVCI) and Windows Defender Application Control (WDAC / App Control for Business)
 - Linux kernel enforcement via strict AppArmor/SELinux profiles and unprivileged user namespaces
 - Real-time kernel privilege drift detection and telemetry using the OZTP Privilege Monitor
 
-#### Sibling Track B: CI/CD Pipeline &amp; Supply Chain Security
+#### Specialization Track B: CI/CD Pipeline &amp; Supply Chain Security
 - Securing the software delivery pipeline from commit to deployment
 - Workload identity federation using OpenID Connect (OIDC) with cloud IAM, eliminating static deployment tokens
 - Ephemeral, isolated build runners with zero persistent credentials
@@ -146,13 +155,13 @@ Theory alone does not build Zero Trust instincts. The Absolute Zero Academy feat
 
 ## How It Connects
 
-The Academy certifies **individuals**, while the [Absolute Zero recognition program](absolute-zero.md#the-absolute-zero-recognition-program) evaluates **organizations**. Decoupling training levels from organizational maturity ensures practitioners can master technical controls without getting trapped in organizational compliance cycles.
+The Academy certifies **individuals**, while the [Absolute Zero recognition program](absolute-zero.md#the-absolute-zero-recognition-program) evaluates **organizations**. Decoupling individual education from organizational maturity ensures practitioners can master technical controls without getting trapped in organizational compliance cycles.
 
-| Academy Individual Spine | Attached Sidecars &amp; Sibling Tracks | Aligns with Org Recognition |
+| Academy Individual Spine | Core Focus &amp; Specialization Tracks | Aligns with Org Recognition |
 |---|---|---|
-| **Tier 1 — Foundations (EZ Start)** | Low-friction 3-phase &times; 4-step endpoint hygiene | Absolute Zero Foundations (CIS IG1 / Baseline) |
-| **Tier 2 — Practitioner** | **SOC 2 Compliance Bridge** (Sidecar Module)<br>Iterative Protect-Surface Scoping (ETSI TS 104 102) | Absolute Zero Advanced (CISA ZTMM Initial/Advanced, CIS IG2) |
-| **Tier 3 — Architect** | **Sibling Track A:** No Root Zero Trust (NRZT)<br>**Sibling Track B:** CI/CD & Pipeline Security | Absolute Zero Designation (CISA Optimal, CIS IG3, Assessor Eligibility) |
+| **Tier 1 — Foundations**<br>Foundations Objectives (Study Guide) | Core framework mastery (NIST SP 800-207, CISA ZTMM v2) | Absolute Zero Foundations (CIS IG1 / Baseline) |
+| **Tier 2 — Practitioner**<br>Objectives + Hands-On Labs | Multi-system engineering &amp; protect-surface scoping (ETSI TS 104 102) | Absolute Zero Advanced (CISA ZTMM Initial/Advanced, CIS IG2) |
+| **Tier 3 — Architect**<br>Objectives + Labs + System Design / Capstone | **Specialization Track A:** No Root Zero Trust (NRZT)<br>**Specialization Track B:** CI/CD &amp; Pipeline Security | Absolute Zero Designation (CISA Optimal, CIS IG3, Assessor Eligibility) |
 
 ---
 
