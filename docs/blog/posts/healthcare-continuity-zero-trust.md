@@ -30,7 +30,7 @@ In the wake of any major healthcare IT disruption, public discourse quickly beco
 * **Clinical Prioritization:** Emergency departments and urgent care centers remained operational throughout the containment window, though non-urgent outpatient procedures and diagnostic imaging faced delays due to manual record processing.
 * **Sector-Wide Threat Pattern:** The event reflects the persistent targeting of healthcare organizations documented by the **Department of Health and Human Services (HHS)** and the **Cybersecurity and Infrastructure Security Agency (CISA)**, where automated ransomware gangs specifically target hospital digital workflows to maximize extortion leverage.
 
-### Unverified Claims & Premature Allegations
+ ### Unverified Claims & Premature Allegations
 * **Early Class-Action Allegations:** Following public notice of the disruption, plaintiff law firms filed early class-action lawsuits alleging wide-scale exposure of patient Protected Health Information (PHI) and Social Security numbers. Under federal reporting standards, until forensic investigations conclude and formal filings appear on the **HHS Office for Civil Rights (OCR) Breach Portal**, claims of specific exfiltration volumes remain unverified legal assertions.
 * **Threat Group Attribution:** Anonymous dark-web extortion forums frequently claim responsibility for high-profile healthcare outages to build extortion leverage, even when incidents stem from upstream clearinghouses, automated credential attacks, or isolated network misconfigurations. Third-party attribution remains speculative until confirmed by state/federal law enforcement or official institutional disclosures.
 
