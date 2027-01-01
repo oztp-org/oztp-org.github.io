@@ -682,6 +682,34 @@ a.framework-badge:hover {
   --oztp-badge-deep-text: #3f51b5;
   --oztp-badge-deep-border: rgba(63, 81, 181, 0.25);
 
+  --oztp-badge-blog-bg: rgba(63, 81, 181, 0.1);
+  --oztp-badge-blog-text: #3f51b5;
+  --oztp-badge-blog-border: rgba(63, 81, 181, 0.25);
+
+  --oztp-badge-advisory-bg: rgba(239, 68, 68, 0.12);
+  --oztp-badge-advisory-text: #dc2626;
+  --oztp-badge-advisory-border: rgba(239, 68, 68, 0.3);
+
+  --oztp-badge-tools-bg: rgba(19, 122, 99, 0.12);
+  --oztp-badge-tools-text: #137a63;
+  --oztp-badge-tools-border: rgba(19, 122, 99, 0.3);
+
+  --oztp-badge-labs-bg: rgba(13, 148, 136, 0.12);
+  --oztp-badge-labs-text: #0f766e;
+  --oztp-badge-labs-border: rgba(13, 148, 136, 0.3);
+
+  --oztp-badge-doctrine-bg: rgba(100, 116, 139, 0.1);
+  --oztp-badge-doctrine-text: #475569;
+  --oztp-badge-doctrine-border: rgba(100, 116, 139, 0.25);
+
+  --oztp-badge-guide-bg: rgba(14, 165, 233, 0.1);
+  --oztp-badge-guide-text: #0284c7;
+  --oztp-badge-guide-border: rgba(14, 165, 233, 0.25);
+
+  --oztp-badge-curriculum-bg: rgba(147, 51, 234, 0.1);
+  --oztp-badge-curriculum-text: #7e22ce;
+  --oztp-badge-curriculum-border: rgba(147, 51, 234, 0.25);
+
   --oztp-card-shadow: 0 2px 8px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.04);
   --oztp-card-shadow-hover: 0 12px 24px -4px rgba(15, 23, 42, 0.08), 0 4px 8px -2px rgba(15, 23, 42, 0.04);
 }
@@ -710,6 +738,34 @@ a.framework-badge:hover {
   --oztp-badge-deep-bg: rgba(99, 102, 241, 0.15);
   --oztp-badge-deep-text: #a5b4fc;
   --oztp-badge-deep-border: rgba(99, 102, 241, 0.3);
+
+  --oztp-badge-blog-bg: rgba(129, 140, 248, 0.15);
+  --oztp-badge-blog-text: #a5b4fc;
+  --oztp-badge-blog-border: rgba(129, 140, 248, 0.3);
+
+  --oztp-badge-advisory-bg: rgba(248, 113, 113, 0.18);
+  --oztp-badge-advisory-text: #fca5a5;
+  --oztp-badge-advisory-border: rgba(248, 113, 113, 0.35);
+
+  --oztp-badge-tools-bg: rgba(56, 184, 154, 0.18);
+  --oztp-badge-tools-text: #5eead4;
+  --oztp-badge-tools-border: rgba(56, 184, 154, 0.35);
+
+  --oztp-badge-labs-bg: rgba(45, 212, 191, 0.18);
+  --oztp-badge-labs-text: #5eead4;
+  --oztp-badge-labs-border: rgba(45, 212, 191, 0.35);
+
+  --oztp-badge-doctrine-bg: rgba(148, 163, 184, 0.15);
+  --oztp-badge-doctrine-text: #cbd5e1;
+  --oztp-badge-doctrine-border: rgba(148, 163, 184, 0.3);
+
+  --oztp-badge-guide-bg: rgba(56, 189, 248, 0.15);
+  --oztp-badge-guide-text: #7dd3fc;
+  --oztp-badge-guide-border: rgba(56, 189, 248, 0.3);
+
+  --oztp-badge-curriculum-bg: rgba(192, 132, 252, 0.15);
+  --oztp-badge-curriculum-text: #e879f9;
+  --oztp-badge-curriculum-border: rgba(192, 132, 252, 0.3);
 
   --oztp-card-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
   --oztp-card-shadow-hover: 0 14px 28px rgba(0, 0, 0, 0.45);
@@ -823,12 +879,16 @@ html.oztp-homepage .md-main__inner {
   margin-right: auto;
 }
 
-/* 3-Column Article Card Grid */
+/* 3-Column Article Card Grid & Responsive Layout */
 .oztp-card-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1.75rem;
   margin: 2rem 0;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-x: hidden;
 }
 
 @media (max-width: 992px) {
@@ -844,6 +904,15 @@ html.oztp-homepage .md-main__inner {
   }
 }
 
+@media (max-width: 390px) {
+  .oztp-card-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+
 .oztp-card {
   display: flex;
   flex-direction: column;
@@ -854,16 +923,16 @@ html.oztp-homepage .md-main__inner {
   text-decoration: none !important;
   color: inherit !important;
   box-shadow: var(--oztp-card-shadow);
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-              box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-              border-color 0.25s ease;
+  transition: transform 0.2s ease,
+              box-shadow 0.2s ease,
+              border-color 0.2s ease;
   position: relative;
   height: 100%;
   box-sizing: border-box;
 }
 
 .oztp-card:hover {
-  transform: translateY(-3px);
+  transform: translateY(-2px);
   border-color: var(--oztp-wintergreen);
   box-shadow: var(--oztp-card-shadow-hover);
 }
@@ -877,7 +946,8 @@ html.oztp-homepage .md-main__inner {
   flex-wrap: wrap;
 }
 
-.oztp-card__read-time {
+.oztp-card__read-time,
+.oztp-card__readtime {
   font-size: 0.78rem;
   color: var(--oztp-text-muted);
   font-weight: 500;
@@ -926,8 +996,16 @@ html.oztp-homepage .md-main__inner {
 }
 
 /* Badge Pills */
+.oztp-badge,
 .oztp-badge--basics,
-.oztp-badge--deep {
+.oztp-badge--deep,
+.oztp-badge--blog,
+.oztp-badge--advisory,
+.oztp-badge--tools,
+.oztp-badge--labs,
+.oztp-badge--doctrine,
+.oztp-badge--guide,
+.oztp-badge--curriculum {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
@@ -950,6 +1028,48 @@ html.oztp-homepage .md-main__inner {
   background: var(--oztp-badge-deep-bg);
   color: var(--oztp-badge-deep-text);
   border: 1px solid var(--oztp-badge-deep-border);
+}
+
+.oztp-badge--blog {
+  background: var(--oztp-badge-blog-bg);
+  color: var(--oztp-badge-blog-text);
+  border: 1px solid var(--oztp-badge-blog-border);
+}
+
+.oztp-badge--advisory {
+  background: var(--oztp-badge-advisory-bg);
+  color: var(--oztp-badge-advisory-text);
+  border: 1px solid var(--oztp-badge-advisory-border);
+}
+
+.oztp-badge--tools {
+  background: var(--oztp-badge-tools-bg);
+  color: var(--oztp-badge-tools-text);
+  border: 1px solid var(--oztp-badge-tools-border);
+}
+
+.oztp-badge--labs {
+  background: var(--oztp-badge-labs-bg);
+  color: var(--oztp-badge-labs-text);
+  border: 1px solid var(--oztp-badge-labs-border);
+}
+
+.oztp-badge--doctrine {
+  background: var(--oztp-badge-doctrine-bg);
+  color: var(--oztp-badge-doctrine-text);
+  border: 1px solid var(--oztp-badge-doctrine-border);
+}
+
+.oztp-badge--guide {
+  background: var(--oztp-badge-guide-bg);
+  color: var(--oztp-badge-guide-text);
+  border: 1px solid var(--oztp-badge-guide-border);
+}
+
+.oztp-badge--curriculum {
+  background: var(--oztp-badge-curriculum-bg);
+  color: var(--oztp-badge-curriculum-text);
+  border: 1px solid var(--oztp-badge-curriculum-border);
 }
 
 /* Button Component (.oztp-btn) */

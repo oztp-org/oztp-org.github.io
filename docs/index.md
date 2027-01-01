@@ -54,7 +54,7 @@ page_type: home
       <!-- Primer 1: No Root Zero Trust -->
       <a href="no-root-zero-trust/" class="oztp-card">
         <div class="oztp-card__meta">
-          <span class="oztp-badge--basics">Basics</span>
+          <span class="oztp-badge oztp-badge--doctrine">Doctrine</span>
           <span class="oztp-card__read-time">&#9201; 6 min read</span>
         </div>
         <h3 class="oztp-card__title">No Root Zero Trust (NRZT)</h3>
@@ -69,7 +69,7 @@ page_type: home
       <!-- Primer 2: EZ Start & Top 10 Controls -->
       <a href="ez-start/" class="oztp-card">
         <div class="oztp-card__meta">
-          <span class="oztp-badge--basics">Basics</span>
+          <span class="oztp-badge oztp-badge--guide">Guide</span>
           <span class="oztp-card__read-time">&#9201; 8 min read</span>
         </div>
         <h3 class="oztp-card__title">EZ Start &amp; Top 10 Controls</h3>
@@ -84,7 +84,7 @@ page_type: home
       <!-- Primer 3: Stop the SPOF -->
       <a href="blog/2026/05/09/stop-the-spof/" class="oztp-card">
         <div class="oztp-card__meta">
-          <span class="oztp-badge--basics">Basics</span>
+          <span class="oztp-badge oztp-badge--advisory">Advisory</span>
           <span class="oztp-card__read-time">&#9201; 7 min read</span>
         </div>
         <h3 class="oztp-card__title">Stop the SPOF: Incident Post-Mortems</h3>
@@ -115,7 +115,7 @@ page_type: home
       <!-- Deep Card 1: Device Agent & OS Controls -->
       <a href="products/device-agent/" class="oztp-card">
         <div class="oztp-card__meta">
-          <span class="oztp-badge--deep">Deep Study</span>
+          <span class="oztp-badge oztp-badge--tools">Tools</span>
           <span class="oztp-card__read-time">&#9201; 10 min read</span>
         </div>
         <h3 class="oztp-card__title">Device Agent &amp; OS-Native Controls</h3>
@@ -130,7 +130,7 @@ page_type: home
       <!-- Deep Card 2: Control Platform Architecture -->
       <a href="products/control-platform/" class="oztp-card">
         <div class="oztp-card__meta">
-          <span class="oztp-badge--deep">Deep Study</span>
+          <span class="oztp-badge oztp-badge--tools">Tools</span>
           <span class="oztp-card__read-time">&#9201; 8 min read</span>
         </div>
         <h3 class="oztp-card__title">Control Platform Architecture</h3>
@@ -145,7 +145,7 @@ page_type: home
       <!-- Deep Card 3: Absolute Zero Academy -->
       <a href="absolute-zero-academy/" class="oztp-card">
         <div class="oztp-card__meta">
-          <span class="oztp-badge--deep">Deep Study</span>
+          <span class="oztp-badge oztp-badge--curriculum">Curriculum</span>
           <span class="oztp-card__read-time">&#9201; 12 min read</span>
         </div>
         <h3 class="oztp-card__title">Absolute Zero Academy Curriculum</h3>
@@ -160,7 +160,7 @@ page_type: home
       <!-- Deep Card 4: Hands-On Linux Labs -->
       <a href="labs/" class="oztp-card">
         <div class="oztp-card__meta">
-          <span class="oztp-badge--deep">Hands-On Labs</span>
+          <span class="oztp-badge oztp-badge--labs">Labs</span>
           <span class="oztp-card__read-time">&#9201; 10 Labs &bull; Cloud Run</span>
         </div>
         <h3 class="oztp-card__title">10 Hands-On Linux Labs</h3>
