@@ -2200,7 +2200,9 @@ html.oztp-homepage .md-main__inner {
   .oztp-connector--optional {
     padding-left: 2.15rem;
   }
-  /* Keep top navigation tabs visible below 1220px (down to 768px, or lower if you want) */
+ 
+}
+ /* Keep top navigation tabs visible below 1220px (down to 768px, or lower if you want) */
 @media screen and (max-width: 76.234375em) and (min-width: 48em) {
   .md-tabs {
     display: block !important;
@@ -2231,5 +2233,4 @@ html.oztp-homepage .md-main__inner {
     padding: 0.55rem 0.5rem;
     margin-top: 0;
   }
-}
 }
