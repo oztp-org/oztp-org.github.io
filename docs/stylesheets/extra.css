@@ -2200,4 +2200,36 @@ html.oztp-homepage .md-main__inner {
   .oztp-connector--optional {
     padding-left: 2.15rem;
   }
+  /* Keep top navigation tabs visible below 1220px (down to 768px, or lower if you want) */
+@media screen and (max-width: 76.234375em) and (min-width: 48em) {
+  .md-tabs {
+    display: block !important;
+  }
+
+  /* Keep the tab list on one clean scrollable row if items get tight */
+  .md-tabs__list {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none; /* Firefox */
+    white-space: nowrap;
+    gap: 0.25rem;
+  }
+
+  .md-tabs__list::-webkit-scrollbar {
+    display: none; /* Chrome/Safari */
+  }
+
+  /* Slightly tighten spacing so more links fit without scrolling */
+  .md-tabs__item {
+    height: auto;
+    padding: 0;
+  }
+
+  .md-tabs__link {
+    font-size: 0.68rem;
+    padding: 0.55rem 0.5rem;
+    margin-top: 0;
+  }
+}
 }
