@@ -102,6 +102,7 @@ nav:
   - Tools & Platform:
     - Overview: products/index.md
     - Control Platform: products/control-platform.md
+    - Log In: login.md
     - "Privilege Monitor (NRZT)": products/privilege-monitor.md
     - Device Agent: products/device-agent.md
     - Agent Zeta: products/agent-zeta.md
@@ -149,7 +150,6 @@ nav:
     - Contact: contact.md
     - Privacy: privacy.md
     - Terms of Use: terms.md
-    - Log In: login.md
 
 copyright: >
   &copy; 2026 Some Technologists LLC &mdash;
