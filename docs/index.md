@@ -24,11 +24,6 @@ page_type: home
         <a class="framework-badge" href="frameworks/#iso-27001">ISO/IEC 27001</a>
       </div>
 
-      <div class="cta-row">
-        <a href="#basics" class="md-button btn-wintergreen">Start with the Basics &darr;</a>
-        <a href="#deep-study" class="md-button md-button--primary">Deep Technical Study &darr;</a>
-      </div>
-
       <div class="hero-secondary-links">
         <a href="https://github.com/oztp-org" target="_blank" rel="noopener">View on GitHub &nearr;</a>
         <span class="hero-link-sep">&bull;</span>
@@ -38,15 +33,14 @@ page_type: home
   </div>
 </section>
 
-<!-- Band 1: Track 01 • Foundations: Start with the Basics (Alternating Surface) -->
-<section class="oztp-band oztp-band--alt" id="basics-track">
-  <span id="basics" class="oztp-anchor-target"></span>
+<!-- Band: Core Architecture & Guidance -->
+<section class="oztp-band oztp-band--alt">
   <div class="oztp-container">
     <div class="oztp-section-header">
-      <span class="oztp-section-eyebrow">Track 01 &bull; Foundational Primers</span>
-      <h2 class="oztp-section-title">Start with the Basics</h2>
+      <span class="oztp-section-eyebrow">PRACTITIONER RESOURCES &amp; SPECIFICATIONS</span>
+      <h2 class="oztp-section-title">Core Architecture &amp; Guidance</h2>
       <p class="oztp-section-desc">
-        Essential primers that demystify Zero Trust and replace vendor theater with actionable, high-leverage controls.
+        Actionable Zero Trust primers, OS-native enforcement controls, containerized control platforms, and hands-on training curricula.
       </p>
     </div>
 
@@ -95,23 +89,7 @@ page_type: home
           <span class="oztp-card__action">Read Incident Analysis &rarr;</span>
         </div>
       </a>
-    </div>
-  </div>
-</section>
 
-<!-- Band 3: Track 02 • Engineering & Labs: Deep Technical Study (Base Surface) -->
-<section class="oztp-band" id="deep-study-track">
-  <span id="deep-study" class="oztp-anchor-target"></span>
-  <div class="oztp-container">
-    <div class="oztp-section-header">
-      <span class="oztp-section-eyebrow">Track 02 &bull; Architecture &amp; Labs</span>
-      <h2 class="oztp-section-title">Deep Technical Study</h2>
-      <p class="oztp-section-desc">
-        Rigorous architectural specifications, OS-native policy enforcement mechanisms, and practitioner certification curricula.
-      </p>
-    </div>
-
-    <div class="oztp-card-grid">
       <!-- Deep Card 1: Device Agent & OS Controls -->
       <a href="products/device-agent/" class="oztp-card">
         <div class="oztp-card__meta">
@@ -175,54 +153,7 @@ page_type: home
   </div>
 </section>
 
-<!-- Band 4: Core Principles & Long Haul (Alternating Surface) -->
-<section class="oztp-band oztp-band--alt">
-  <div class="oztp-container">
-    <div class="oztp-section-header">
-      <span class="oztp-section-eyebrow">PHILOSOPHY &amp; GOVERNANCE</span>
-      <h2 class="oztp-section-title">Core Principles</h2>
-      <p class="oztp-section-desc">
-        Zero Trust is an ongoing operational commitment, not a product SKU. Everything we produce adheres to four open engineering standards.
-      </p>
-    </div>
-
-    <div class="principle-grid">
-      <div class="principle-card">
-        <div class="icon">🛡️</div>
-        <h3>Positive Focus</h3>
-        <p>Zero Trust is a journey, not a destination. Every improvement — a new control deployed, a gap identified, a team better informed — is a step in the right direction. OZTP builds tools to support that pursuit at every stage.</p>
-      </div>
-      <div class="principle-card">
-        <div class="icon">🔓</div>
-        <h3>Open Source</h3>
-        <p>All apps are free to download and open source. Run them on your own infrastructure, or use OZTP-hosted services.</p>
-      </div>
-      <div class="principle-card">
-        <div class="icon">🔗</div>
-        <h3>No Vendor Lock-in</h3>
-        <p>Products are designed to be infrastructure-agnostic. Organizations choose their own cloud, AI provider, and tooling. OZTP works with what you have.</p>
-      </div>
-      <div class="principle-card">
-        <div class="icon">📐</div>
-        <h3>Framework Aligned</h3>
-        <p>Every control and recommendation maps to a recognized Zero Trust framework — NIST, CISA, CIS, or ISO. No proprietary maturity models.</p>
-      </div>
-    </div>
-
-    <div style="margin-top: 3rem; padding: 2rem; border-radius: 12px; background: var(--oztp-surface-card); border: 1px solid var(--oztp-surface-border); text-align: center;">
-      <h3 style="margin: 0 0 0.5rem; font-size: 1.3rem;">Built for the Long Haul</h3>
-      <p style="max-width: 680px; margin: 0 auto 1.5rem; color: var(--oztp-text-muted); line-height: 1.6;">
-        Zero Trust is not a product you buy — it's a security posture you build over time. OZTP exists to support that journey for all organizations, no matter the size of their cybersecurity budget or number of devices.
-      </p>
-      <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
-        <a href="products/device-agent/" class="oztp-btn oztp-btn--primary">Get Started with Device Agent &rarr;</a>
-        <a href="products/" class="oztp-btn oztp-btn--secondary">Explore All Products &rarr;</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Band 5: Emerging Incidents & Zero Trust Lessons Learned (Base Surface) -->
+<!-- Band: Cyber News Journal Widget -->
 <section class="oztp-band" id="cyber-news-journal">
   <div class="oztp-container">
     <div class="oztp-section-header">
@@ -243,149 +174,93 @@ page_type: home
 
 <style>
   .journal-feed-wrap {
-    margin: 24px 0 36px 0;
+    margin: 20px 0 32px 0;
   }
-  .journal-card {
+  .journal-widget-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .journal-widget-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 18px;
     background: #ffffff;
     border: 1px solid #e2e8f0;
-    border-radius: 12px;
-    padding: 24px;
-    margin-bottom: 20px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
   }
-  .journal-card:hover {
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  .journal-widget-item:hover {
+    border-color: #0284c7;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
   }
-  .journal-badge-row {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-    margin-bottom: 10px;
-    flex-wrap: wrap;
-  }
-  .badge-pill {
-    display: inline-block;
-    padding: 2px 10px;
-    border-radius: 9999px;
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-  }
-  .badge-pill-hi-ai {
-    background: #dcfce7;
-    color: #166534;
-    border: 1px solid #bbf7d0;
-  }
-  .badge-pill-comb {
-    background: #f3e8ff;
-    color: #6b21a8;
-    border: 1px solid #e9d5ff;
-  }
-  .journal-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 16px;
-    margin-bottom: 12px;
-  }
-  .journal-headline {
-    margin: 0;
-    font-size: 1.25rem;
-    font-weight: 700;
-    color: #0f172a;
-    line-height: 1.35;
-  }
-  .journal-date {
+  .journal-widget-date {
     font-size: 0.82rem;
     color: #64748b;
     white-space: nowrap;
+    font-weight: 500;
+    min-width: 90px;
   }
-  .journal-summary {
-    font-size: 0.95rem;
-    line-height: 1.6;
-    color: #334155;
-    background: #f8fafc;
-    border-left: 3px solid #0284c7;
-    border-radius: 6px;
-    padding: 12px 16px;
-    margin: 14px 0;
+  .journal-widget-title {
+    flex: 1;
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: #0f172a;
+    text-decoration: none;
+    line-height: 1.4;
   }
-  .journal-dan-box {
-    background: #f0fdf4;
-    border: 1px solid #bbf7d0;
-    border-radius: 8px;
-    padding: 14px 16px;
-    margin: 14px 0;
-  }
-  .journal-dan-title {
-    font-size: 0.78rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    font-weight: 700;
-    color: #15803d;
-    margin-bottom: 6px;
-  }
-  .journal-dan-text {
-    font-size: 0.92rem;
-    line-height: 1.55;
-    color: #14532d;
-    font-style: italic;
-    margin: 0;
-  }
-  .journal-citations {
-    margin-top: 14px;
-    padding-top: 12px;
-    border-top: 1px solid #f1f5f9;
-    font-size: 0.82rem;
-    color: #64748b;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    align-items: center;
-  }
-  .journal-citations strong {
-    color: #475569;
-  }
-  .journal-citations a {
+  .journal-widget-title:hover {
     color: #0284c7;
     text-decoration: underline;
-    margin-right: 8px;
+  }
+  .journal-widget-tag {
+    display: inline-block;
+    padding: 2px 10px;
+    background: #dcfce7;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+    border-radius: 9999px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    white-space: nowrap;
   }
 
   /* Adaptive dark mode support for MkDocs Material slate theme */
-  [data-md-color-scheme="slate"] .journal-card {
+  [data-md-color-scheme="slate"] .journal-widget-item {
     background: #1e293b;
     border-color: #334155;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
   }
-  [data-md-color-scheme="slate"] .journal-headline {
-    color: #f8fafc;
+  [data-md-color-scheme="slate"] .journal-widget-item:hover {
+    border-color: #38bdf8;
   }
-  [data-md-color-scheme="slate"] .journal-summary {
-    background: #0f172a;
-    color: #cbd5e1;
-    border-left-color: #38bdf8;
-  }
-  [data-md-color-scheme="slate"] .journal-dan-box {
-    background: rgba(20, 83, 45, 0.2);
-    border-color: rgba(34, 197, 94, 0.3);
-  }
-  [data-md-color-scheme="slate"] .journal-dan-title {
-    color: #86efac;
-  }
-  [data-md-color-scheme="slate"] .journal-dan-text {
-    color: #dcfce7;
-  }
-  [data-md-color-scheme="slate"] .journal-citations {
-    border-top-color: #334155;
+  [data-md-color-scheme="slate"] .journal-widget-date {
     color: #94a3b8;
   }
-  [data-md-color-scheme="slate"] .journal-citations strong {
-    color: #cbd5e1;
+  [data-md-color-scheme="slate"] .journal-widget-title {
+    color: #f8fafc;
   }
-  [data-md-color-scheme="slate"] .journal-citations a {
+  [data-md-color-scheme="slate"] .journal-widget-title:hover {
     color: #38bdf8;
+  }
+  [data-md-color-scheme="slate"] .journal-widget-tag {
+    background: rgba(20, 83, 45, 0.3);
+    color: #86efac;
+    border-color: rgba(34, 197, 94, 0.3);
+  }
+
+  @media (max-width: 768px) {
+    .journal-widget-item {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .journal-widget-date {
+      min-width: auto;
+    }
   }
 </style>
 
@@ -440,41 +315,19 @@ page_type: home
         return;
       }
 
+      const list = document.createElement("div");
+      list.className = "journal-widget-list";
+
       for (const entry of entries) {
         if (!entry || typeof entry !== "object") continue;
 
-        const card = document.createElement("article");
-        card.className = "journal-card";
+        const item = document.createElement("div");
+        item.className = "journal-widget-item";
 
-        // 1. Badge Row
-        const badgeRow = document.createElement("div");
-        badgeRow.className = "journal-badge-row";
-
-        const attrBadge = document.createElement("span");
-        attrBadge.className = "badge-pill badge-pill-hi-ai";
-        attrBadge.textContent = entry.attribution || "HI + AI";
-        badgeRow.appendChild(attrBadge);
-
-        if (entry.is_comb) {
-          const combBadge = document.createElement("span");
-          combBadge.className = "badge-pill badge-pill-comb";
-          combBadge.textContent = "⚡ Multi-Source Comb";
-          badgeRow.appendChild(combBadge);
-        }
-        card.appendChild(badgeRow);
-
-        // 2. Header: Headline & Date
-        const header = document.createElement("div");
-        header.className = "journal-header";
-
-        const headline = document.createElement("h3");
-        headline.className = "journal-headline";
-        headline.textContent = entry.headline || "Untitled Brief";
-        header.appendChild(headline);
-
+        // Date
         if (entry.published_at) {
           const dateSpan = document.createElement("span");
-          dateSpan.className = "journal-date";
+          dateSpan.className = "journal-widget-date";
           try {
             dateSpan.textContent = new Date(entry.published_at).toLocaleDateString(undefined, {
               year: "numeric", month: "short", day: "numeric"
@@ -482,74 +335,31 @@ page_type: home
           } catch (_) {
             dateSpan.textContent = String(entry.published_at).slice(0, 10);
           }
-          header.appendChild(dateSpan);
-        }
-        card.appendChild(header);
-
-        // 3. Executive Summary (Concise Brief)
-        if (entry.executive_summary) {
-          const summary = document.createElement("div");
-          summary.className = "journal-summary";
-          summary.textContent = entry.executive_summary;
-          card.appendChild(summary);
+          item.appendChild(dateSpan);
         }
 
-        // 4. Dan's Take (Practitioner Note)
-        const dansTake = entry.human_note || entry.dans_take;
-        if (dansTake) {
-          const danBox = document.createElement("div");
-          danBox.className = "journal-dan-box";
+        // Linked Title
+        const linkUrl = entry.zt_advisory_url || "advisories/";
+        const a = createSafeLink(linkUrl, entry.headline || "Untitled Brief") || document.createElement("a");
+        if (!a.href) {
+          a.href = linkUrl;
+          a.textContent = entry.headline || "Untitled Brief";
+        }
+        a.className = "journal-widget-title";
+        item.appendChild(a);
 
-          const danTitle = document.createElement("div");
-          danTitle.className = "journal-dan-title";
-          danTitle.textContent = "Dan's Take — Practitioner Note";
-          danBox.appendChild(danTitle);
-
-          const danText = document.createElement("p");
-          danText.className = "journal-dan-text";
-          danText.textContent = `“${dansTake}”`;
-          danBox.appendChild(danText);
-
-          card.appendChild(danBox);
+        // Optional HI + AI tag
+        const tagText = entry.attribution || "HI + AI";
+        if (tagText) {
+          const tag = document.createElement("span");
+          tag.className = "journal-widget-tag";
+          tag.textContent = tagText;
+          item.appendChild(tag);
         }
 
-        // 5. Corroborating Source Link(s) & Advisory Link
-        const citationsBox = document.createElement("div");
-        citationsBox.className = "journal-citations";
-
-        const label = document.createElement("strong");
-        label.textContent = "Sources:";
-        citationsBox.appendChild(label);
-
-        let hasLinks = false;
-        if (Array.isArray(entry.citations)) {
-          for (const c of entry.citations) {
-            if (c && c.url) {
-              const srcName = c.source || "Advisory";
-              const titleText = c.title ? `${srcName}: ${c.title} ↗` : `${srcName} ↗`;
-              const a = createSafeLink(c.url, titleText);
-              if (a) {
-                citationsBox.appendChild(a);
-                hasLinks = true;
-              }
-            }
-          }
-        }
-
-        if (entry.zt_advisory_url) {
-          const advLink = createSafeLink(entry.zt_advisory_url, "OZTP Advisory Reference →");
-          if (advLink) {
-            citationsBox.appendChild(advLink);
-            hasLinks = true;
-          }
-        }
-
-        if (hasLinks) {
-          card.appendChild(citationsBox);
-        }
-
-        container.appendChild(card);
+        list.appendChild(item);
       }
+      container.appendChild(list);
     }
 
     if (document.readyState === "loading") {
